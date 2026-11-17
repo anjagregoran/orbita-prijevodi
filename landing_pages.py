@@ -167,6 +167,15 @@ def lp_nav(wa=None):
     <a class="lp-phone" href="tel:+{PHONES[1][2]}"><span>Zagreb</span>{PHONES[1][1]}</a>
     <a class="pill pill-ink" href="https://wa.me/{n}?text={wa}" target="_blank" rel="noopener">{"Pošaljite poruku" if wa != WA_TEXT else "Pošaljite dokument"}</a>
   </div>
+  <nav class="nav-links" id="navLinks">
+    <a href="../usluge/">Usluge</a>
+    <a href="../#jezici">Jezici</a>
+    <a href="../cesta-pitanja/">Česta pitanja</a>
+    <a href="../blog/">Blog</a>
+    <a href="../#o-nama">O nama</a>
+    <a href="../kontakt/">Kontakt</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Izbornik" aria-expanded="false"><span></span><span></span></button>
 </header>
 '''
 

@@ -657,3 +657,13 @@ mark.todo { background: #ffe58a; color: #5a4300; padding: 1px 6px; border-radius
 .lp-hero .lp-hook { font-family: var(--sans); font-size: clamp(18px, 1.45vw, 21px); font-weight: 500; line-height: 1.35; letter-spacing: 0; margin-bottom: 8px; color: #fbf5ec; }
 .lp-hero .lp-lead { color: rgba(251, 245, 236, 0.82); }
 .lp-hero .lp-quote { font-family: var(--sans); font-style: normal; font-weight: 500; font-size: clamp(15.5px, 1.15vw, 17.5px); line-height: 1.5; margin: 12px 0 24px; padding-left: 12px; border-left: 2px solid var(--accent); color: #fbf5ec; }
+
+/* Ad pages: the same ☰ menu as the rest of the site on phones (computers keep the phone numbers instead) */
+@media (min-width: 901px) { .nav-lp .nav-links, .nav-lp .burger { display: none; } }
+@media (max-width: 900px) { .nav-lp .lp-actions { margin-left: auto; } .nav-lp .burger { flex: none; } }
+/* Phones: WhatsApp, Viber and call look the same in the bottom bar */
+.lp-bar a:first-child { background: none; }
+/* The form link's arrow follows the text */
+.lp-hero .lp-formbtn { display: block; }
+@media (max-width: 900px) { .nav-lp { padding-right: 8px; } .nav-lp .lp-actions { gap: 8px; } }
+@media (max-width: 520px) { .nav-lp .lp-actions { display: none; } .nav-lp .burger { margin-left: auto; } }
