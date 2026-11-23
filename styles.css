@@ -685,3 +685,22 @@ mark.todo { background: #ffe58a; color: #5a4300; padding: 1px 6px; border-radius
 .hero.warm h1 em::after { background: #ff8a66; }
 @keyframes penStroke { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @media (prefers-reduced-motion: reduce) { .hero h1 em::after { animation: none; } }
+
+/* Homepage hero, calmer (23 Nov): smaller headline, offices as a quiet aligned block under a hairline */
+body:not(.subpage) .hero h1 { font-size: clamp(40px, min(4.9vw, 9.4vh), 82px); line-height: 1.08; max-width: 12.5em; }
+body:not(.subpage) .hero .typed { font-size: clamp(12px, 1vw, 14px); margin-bottom: 14px; opacity: 0.9; }
+body:not(.subpage) .hero .hero-cta + .lp-offices {
+  display: grid; grid-template-columns: auto auto auto auto; justify-content: start; gap: 8px 22px;
+  margin-top: clamp(28px, 4.5vh, 44px); padding-top: 18px; border-top: 1px solid rgba(251,245,236,0.16);
+  font-size: 13px; color: rgba(251,245,236,0.72); width: max-content; max-width: 100%;
+}
+body:not(.subpage) .hero .lp-offices div { display: contents; }
+body:not(.subpage) .hero .lp-offices strong { font-size: 11px; letter-spacing: 0.16em; color: rgba(251,245,236,0.92); align-self: center; }
+body:not(.subpage) .hero .lp-offices span { opacity: 0.75; }
+body:not(.subpage) .hero .lp-offices a { text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .2s, color .2s; }
+body:not(.subpage) .hero .lp-offices a:hover { color: #fff; border-bottom-color: rgba(251,245,236,0.6); }
+@media (max-width: 1100px) { body:not(.subpage) .hero .lp-offices span { display: none; } body:not(.subpage) .hero .hero-cta + .lp-offices { grid-template-columns: auto auto auto; } }
+@media (max-width: 560px) {
+  body:not(.subpage) .hero .hero-cta + .lp-offices { grid-template-columns: auto 1fr; gap: 6px 16px; width: auto; }
+  body:not(.subpage) .hero .lp-offices a[href^="mailto"] { display: none; }
+}

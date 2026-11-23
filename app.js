@@ -207,9 +207,15 @@ function placeLamp() {
     if (cord.offsetHeight + lineBox.top - 10 - glass.bottom >= 40) bottom = lineBox.top - 10;
     else glassLeft = clear;
   }
-  bulb.style.left = `${glassLeft - (glass.left - box.left) - nav.getBoundingClientRect().left}px`;
   // Lengthen the cord so the glass ends just above that line, clear of tall letters in every language
-  cord.style.height = `${Math.max(40, cord.offsetHeight + bottom - glass.bottom)}px`;
+  const cordH = Math.max(40, cord.offsetHeight + bottom - glass.bottom);
+  // On short screens the shortest cord still reaches the headline: then hang the glass just right of the text on that line
+  const gTop = glass.top + cordH - cord.offsetHeight, gBottom = gTop + glass.height;
+  const all = document.createRange(); all.selectNodeContents($("#hHead"));
+  const hit = [...all.getClientRects()].filter(r => r.width && r.bottom > gTop && r.top < gBottom && r.right > glassLeft && r.left < glassLeft + glass.width);
+  if (hit.length) glassLeft = Math.max(...hit.map(r => r.right)) + 24;
+  bulb.style.left = `${glassLeft - (glass.left - box.left) - nav.getBoundingClientRect().left}px`;
+  cord.style.height = `${cordH}px`;
 }
 
 // Keep the coffee cup just right of the headline on every desktop screen shape (MacBooks crop the photo more)
