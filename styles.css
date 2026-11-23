@@ -668,6 +668,6 @@ mark.todo { background: #ffe58a; color: #5a4300; padding: 1px 6px; border-radius
 @media (max-width: 900px) { .nav-lp { padding-right: 8px; } .nav-lp .lp-actions { gap: 8px; } }
 @media (max-width: 520px) { .nav-lp .lp-actions { display: none; } .nav-lp .burger { margin-left: auto; } }
 
-/* Service pages with subheadings (Pribavljanje i priprema dokumenata) */
+/* Service pages with subheadings (Ishođenje dokumenata) */
 .prose h3 { font-family: var(--serif, inherit); font-size: clamp(21px, 1.9vw, 26px); line-height: 1.25; margin: 34px 0 12px; color: var(--ink); }
 .prose .prose-cta { margin-top: 26px; }

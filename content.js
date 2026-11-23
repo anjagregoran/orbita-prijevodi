@@ -30,8 +30,8 @@ const SERVICES = [
     items: ["Lektura izvornih tekstova", "Pregled prijevoda", "Korektura prije tiska"]
   },
   {
-    name: "Pribavljanje i priprema dokumenata",
-    slug: "pribavljanje-i-priprema-dokumenata",
+    name: "Ishođenje dokumenata",
+    slug: "ishodenje-dokumenata",
     short: "Zahtjev, prijevod, Apostille i dostava",
     text: "Trebate dokument iz Hrvatske ili ga pripremate za uporabu u inozemstvu? Pomažemo pri predaji zahtjeva i preuzimanju dokumenata te po potrebi organiziramo ovjereni prijevod, nadovjeru i dostavu.",
     items: ["Rodni listovi i potvrde", "Predaja zahtjeva i preuzimanje dokumenata", "Punomoć", "Ovjereni prijevod", "Apostille i nadovjera", "Dostava u Hrvatskoj i inozemstvu"]

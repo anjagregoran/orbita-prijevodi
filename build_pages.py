@@ -8,7 +8,7 @@ import json, os, html, re
 from urllib.parse import quote
 
 SITE = "https://www.orbitaprijevodi.com"
-V = "130"  # bump together with ?v= in index.html
+V = "131"  # bump together with ?v= in index.html
 
 BLOG_NAV = '\n    <a href="../blog/">Blog</a>'
 BLOG_LI = '<li><a href="../blog/">Blog</a></li>'
@@ -80,10 +80,10 @@ SERVICES = [
     items=["Lektura izvornih tekstova", "Pregled prijevoda", "Korektura prije tiska"],
     faq=[("Koja je razlika između lekture i korekture?", "*Lektura* obuhvaća jezično i stilsko dotjerivanje teksta kako bi bio jasan, tečan i izražajno ujednačen. Pritom se posebna pozornost posvećuje izboru riječi, oblikovanju rečenica te gramatičkoj i pravopisnoj ispravnosti.\n\n*Korektura* je završna provjera teksta kojom se uklanjaju preostale pravopisne, interpunkcijske i tipografske pogreške, najčešće neposredno prije tiska ili objave."), Q_PRICE, Q_SEND]),
   # Diana's text (email 20 Nov 2026, Orbita_pribavljanje_i_priprema_dokumenata.docx), kept word for word; "## " = subheading, "-> " = button
-  dict(slug="pribavljanje-i-priprema-dokumenata", name="Pribavljanje i priprema dokumenata",
-    title="Pribavljanje i priprema dokumenata, Apostille i dostava | Orbita",
+  dict(slug="ishodenje-dokumenata", name="Ishođenje dokumenata",
+    title="Ishođenje dokumenata, Apostille i dostava | Orbita prijevodi",
     desc="Pomažemo pri predaji zahtjeva i preuzimanju dokumenata iz Hrvatske te organiziramo ovjereni prijevod, nadovjeru (Apostille) i dostavu u Hrvatskoj i inozemstvu.",
-    h1=("Pribavljanje i priprema ", "dokumenata"),
+    h1=("Ishođenje ", "dokumenata"),
     lead="Trebate dokument iz Hrvatske ili ga pripremate za uporabu u inozemstvu? Pomažemo pri predaji zahtjeva i preuzimanju dokumenata te po potrebi organiziramo ovjereni prijevod, nadovjeru i dostavu.",
     body=[
       "Trebate dokument iz Hrvatske, a živite u drugom gradu ili u inozemstvu? Možda Vam treba rodni list za sklapanje braka ili potvrda s fakulteta za novog poslodavca. Javite se našem sjedištu u Kastvu ili uredu u Zagrebu. Provjerit ćemo gdje možete dobiti dokument, morate li doći osobno i što možemo obaviti za Vas.",
@@ -165,6 +165,7 @@ SERVICE_PHOTOS = {
   "pisanje-dokumentacije-za-studij-i-zaposlenje-u-inozemstvu": ("local:usluge/pisanje-dokumentacije-za-studij-i-zaposlenje-u-inozemstvu.webp", "50% 0%"),
   "pisanje-u-raznim-profesionalnim-podrucjima": ("local:usluge/pisanje-u-raznim-profesionalnim-podrucjima.webp", "40% 50%"),
   "marketinski-tekstovi": ("local:usluge/marketinski-tekstovi.webp", "5% 55%"),
+  "ishodenje-dokumenata": ("local:usluge/ishodenje-dokumenata.webp", "70% 50%"),
 }
 
 def photo_url(pid):
