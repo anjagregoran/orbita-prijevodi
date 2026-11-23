@@ -8,7 +8,7 @@ import json, os, html, re
 from urllib.parse import quote
 
 SITE = "https://www.orbitaprijevodi.com"
-V = "129"  # bump together with ?v= in index.html
+V = "130"  # bump together with ?v= in index.html
 
 BLOG_NAV = '\n    <a href="../blog/">Blog</a>'
 BLOG_LI = '<li><a href="../blog/">Blog</a></li>'
@@ -79,6 +79,27 @@ SERVICES = [
     ],
     items=["Lektura izvornih tekstova", "Pregled prijevoda", "Korektura prije tiska"],
     faq=[("Koja je razlika između lekture i korekture?", "*Lektura* obuhvaća jezično i stilsko dotjerivanje teksta kako bi bio jasan, tečan i izražajno ujednačen. Pritom se posebna pozornost posvećuje izboru riječi, oblikovanju rečenica te gramatičkoj i pravopisnoj ispravnosti.\n\n*Korektura* je završna provjera teksta kojom se uklanjaju preostale pravopisne, interpunkcijske i tipografske pogreške, najčešće neposredno prije tiska ili objave."), Q_PRICE, Q_SEND]),
+  # Diana's text (email 20 Nov 2026, Orbita_pribavljanje_i_priprema_dokumenata.docx), kept word for word; "## " = subheading, "-> " = button
+  dict(slug="pribavljanje-i-priprema-dokumenata", name="Pribavljanje i priprema dokumenata",
+    title="Pribavljanje i priprema dokumenata, Apostille i dostava | Orbita",
+    desc="Pomažemo pri predaji zahtjeva i preuzimanju dokumenata iz Hrvatske te organiziramo ovjereni prijevod, nadovjeru (Apostille) i dostavu u Hrvatskoj i inozemstvu.",
+    h1=("Pribavljanje i priprema ", "dokumenata"),
+    lead="Trebate dokument iz Hrvatske ili ga pripremate za uporabu u inozemstvu? Pomažemo pri predaji zahtjeva i preuzimanju dokumenata te po potrebi organiziramo ovjereni prijevod, nadovjeru i dostavu.",
+    body=[
+      "Trebate dokument iz Hrvatske, a živite u drugom gradu ili u inozemstvu? Možda Vam treba rodni list za sklapanje braka ili potvrda s fakulteta za novog poslodavca. Javite se našem sjedištu u Kastvu ili uredu u Zagrebu. Provjerit ćemo gdje možete dobiti dokument, morate li doći osobno i što možemo obaviti za Vas.",
+      "## Ako tek trebate pribaviti dokument",
+      "Za početak je dovoljno opisati za što Vam dokument treba. Ako ne znate njegov točan naziv, slobodno nam proslijedite poruku ili popis koji ste dobili. Provjerit ćemo kome se šalje zahtjev, što treba priložiti i može li se sve riješiti na daljinu.",
+      "Možemo Vam pomoći ispuniti zahtjev, a ako ustanova to dopušta, predati ga i preuzeti dokument u Vaše ime. Ponekad nam za to trebate dati punomoć. To je pisano dopuštenje kojim nam povjeravate određeni zadatak, primjerice preuzimanje potvrde. Reći ćemo Vam što u punomoći treba pisati, treba li ovjeriti Vaš potpis i morate li neki korak obaviti osobno.",
+      "## Ako dokument već imate",
+      "Recimo da imate diplomu, a želite je priložiti prijavi za posao u inozemstvu. Pošaljite nam upute poslodavca. Ako traži ovjereni prijevod, naš sudski tumač može prevesti diplomu i potvrditi da prijevod odgovara izvorniku.",
+      "Za neke dokumente koji se predaju u inozemstvu traži se i potvrda Apostille. Njome nadležno tijelo potvrđuje vjerodostojnost službenog potpisa i pečata na dokumentu. Provjerit ćemo je li za Vaš dokument potrebna ta ili druga vrsta nadovjere te možemo li je pribaviti za Vas. Zatim možemo dogovoriti dostavu dokumenata na Vašu adresu u Hrvatskoj ili inozemstvu.",
+      "## Što poslati za ponudu?",
+      "Napišite nam koji dokument trebate ili već imate, gdje ga predajete i do kada Vam treba. Prije nego što odlučite, dobit ćete ponudu s opisom onoga što možemo obaviti, okvirnim rokom i cijenom. Pristojbe i dostavu navest ćemo zasebno.",
+      "-> Pošaljite upit",
+    ],
+    price=None, photo=False,
+    items=["Rodni listovi i potvrde", "Predaja zahtjeva i preuzimanje dokumenata", "Punomoć", "Ovjereni prijevod", "Apostille i nadovjera", "Dostava u Hrvatskoj i inozemstvu"],
+    faq=[Q_SEND, Q_CERT, Q_WHEN]),
   dict(slug="asistiranje-u-pisanju-teksta", name="Životopisi i motivacijska pisma",
     title="Profesionalno sastavljanje životopisa i motivacijskih pisama | Orbita",
     desc="Pomoć u sastavljanju životopisa (CV) i motivacijskih pisama za posao i stipendije, uz prijevod na strani jezik. Rijeka, Kastav i Zagreb.",
@@ -457,7 +478,11 @@ for s in SERVICES:
         {"@type": "Service", "name": s["name"], "serviceType": s["name"], "description": s["desc"], "areaServed": ["Rijeka", "Kastav", "Zagreb", "Hrvatska"],
          "provider": {"@type": "ProfessionalService", "name": "Orbita prijevodi", "url": SITE + "/", "telephone": "+385981631930"}},
         crumbs_ld([("Početna", ""), ("Usluge", "usluge/"), (s["name"], path)]), faq_ld(s["faq"])]}
-    body_paras = ''.join(f'<p>{rich(p)}</p>' for p in s["body"])
+    def body_part(p):
+        if p.startswith("## "): return f'<h3>{e(p[3:])}</h3>'
+        if p.startswith("-> "): return f'<p class="prose-cta"><a class="pill pill-ink" href="../#ponuda" data-svc="{e(s["name"])}">{e(p[3:])}</a></p>'
+        return f'<p>{rich(p)}</p>'
+    body_paras = ''.join(body_part(p) for p in s["body"])
     price = s.get("price", PRICE)
     price_p = f'<p>{rich(price)}</p>' if price else ''
     note = f'<p class="aside-note">{rich(SEND_PHOTO)}</p>' if s.get("photo", True) else ''
