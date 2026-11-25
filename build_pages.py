@@ -8,7 +8,7 @@ import json, os, html, re
 from urllib.parse import quote
 
 SITE = "https://www.orbitaprijevodi.com"
-V = "134"  # bump together with ?v= in index.html
+V = "135"  # bump together with ?v= in index.html
 
 BLOG_NAV = '\n    <a href="../blog/">Blog</a>'
 BLOG_LI = '<li><a href="../blog/">Blog</a></li>'
@@ -98,8 +98,20 @@ SERVICES = [
       "-> Pošaljite upit",
     ],
     price=None, photo=False,
-    items=["Rodni listovi i potvrde", "Predaja zahtjeva i preuzimanje dokumenata", "Punomoć", "Ovjereni prijevod", "Apostille i nadovjera", "Dostava u Hrvatskoj i inozemstvu"],
-    faq=[Q_SEND, Q_CERT, Q_WHEN]),
+    items=["Ishođenje hrvatskih dokumenata za klijente u inozemstvu, primjerice potvrda o nekažnjavanju, rodnih i vjenčanih listova", "Pomoć pri pribavljanju školskih i fakultetskih potvrda za posao ili studij", "Pomoć tvrtkama pri pribavljanju izvadaka iz sudskog registra za poslovanje u inozemstvu", "Pomoć pri ispunjavanju zahtjeva i upute za sastavljanje punomoći", "Predaja zahtjeva i preuzimanje dokumenata u Vaše ime kada to ustanova dopušta", "Apostille i druge nadovjere za klijente koji žive u drugom gradu ili državi", "Ovjereni prijevod dokumenta i, po potrebi, priloženih ovjera", "Dostava izvornika i ovjerenih prijevoda u Hrvatskoj i inozemstvu"], items_long=True,
+    # Diana's FAQ (email 25 Nov 2026, Orbita_Ishodenje_dokumenata_rubrike.docx), word for word; "• " lines = list, *x* = bold
+    faq=[
+      ("Živim u inozemstvu. Moram li doći u Hrvatsku po dokument?", "Za mnoge dokumente zahtjev možete podnijeti na daljinu i ovlastiti drugu osobu da ih preuzme. Napišite nam što od dokumentacije uređujete, odnosno gdje biste trebali dokument predati i u kakvom obliku. Reći ćemo Vam što možete obaviti sami na daljinu, što možemo preuzeti za Vas i traži li ustanova Vaš osobni dolazak."),
+      ("Ne znam kako se dokument zove na hrvatskom. Što da Vam pošaljem?", "Proslijedite nam poruku ustanove koja traži dokument, čak i ako je na stranom jeziku. Napišite za što Vam dokument treba, u kojoj ga državi predajete i imate li rok. Ako dokument već imate, za početnu procjenu dovoljna je čitljiva fotografija ili sken."),
+      ("Trebam li Vam dati punomoć?", "Ako zahtjev predajemo ili dokument preuzimamo u Vaše ime, ustanova može zatražiti pisanu punomoć. Prije potpisivanja punomoći dobit ćete upute što u njoj treba navesti, je li potrebno ovjeriti potpis i trebate li nam poslati izvornik."),
+      ("Koji dokument mi je potreban ako u inozemstvu traže „potvrdu o nekažnjavanju”?", "U praksi se pod pojmom „potvrda o nekažnjavanju” u Hrvatskoj najčešće misli na dvije različite isprave:\n\n*1. Uvjerenje da se ne vodi kazneni postupak*\n• *Tko izdaje:* Općinski sudovi (ili putem sustava e-Građani).\n• *Što dokazuje:* Da se protiv vas trenutačno ne vodi kazneni postupak za kaznena djela koja se progone po službenoj dužnosti (nema pravomoćnog rješenja o istrazi, potvrđene optužnice, kaznenog naloga ni nepravomoćne presude).\n• *Kada se traži:* Najčešće pri zapošljavanju, natječajima i sličnim postupcima.\n\n*2. Potvrda / uvjerenje iz kaznene evidencije*\n• *Tko izdaje:* Ministarstvo pravosuđa, uprave i digitalne transformacije.\n• *Što dokazuje:* Da niste pravomoćno osuđivani za kaznena djela.\n• *Kada se traži:* Često za potrebe u inozemstvu (uz propisane obrasce i ovjere) te u postupcima gdje se provjerava ranija pravomoćna osuđivanost\n\n(Napomena: sudovi izdaju i uvjerenje da se ne vodi prekršajni postupak, što je zasebna isprava od kaznenog postupka i kaznene evidencije.)"),
+      ("Mogu li potvrdu iz kaznene evidencije pribaviti putem sustava e-Građani?", "Da. Ako imate pristup sustavu e-Građani, potvrdu u elektroničkom obliku možete zatražiti i sami, a izdavanje je potpuno besplatno. Nadovjera potvrdom Apostille moguća je samo na ispravi izdanoj u papirnatom obliku, potpisanoj od ovlaštenog službenika i ovjerenoj službenim pečatom. Ako je za Vaš slučaj potrebna potvrda Apostille, papirnatu potvrdu s potpisom i pečatom trebate zatražiti u sjedištu Ministarstva pravosuđa, uprave i digitalne transformacije. Treba također imati na umu da za određene javne isprave koje se koriste unutar Europske unije, kao i u državama s kojima Hrvatska ima odgovarajuće međunarodne ugovore, Apostille nije potreban."),
+      ("Ako nisam hrvatski državljanin, mogu li koristiti portal e-Građani?", "Svi strani državljani mogu koristiti portal e-Građani ako posjeduju Osobni Identifikacijski Broj (OIB), temeljem kojeg mogu pribaviti jednu od vjerodajnica u Republici Hrvatskoj s liste prihvaćenih vjerodajnica. Također EU/EEA građani mogu koristiti usluge ukoliko posjeduju neku od vjerodajnica iz EU/EEA država koje su priznate za prekogranično korištenje elektroničkih usluga."),
+      ("Treba li mi Apostille ili prijevod za predaju dokumenta u inozemstvu?", "Ovisi o dokumentu, državi i ustanovi kojoj ga predajete. Primjerice, ako ste hrvatski državljanin i španjolskom javnom tijelu predajete hrvatsku potvrdu da niste osuđivani, Apostille nije potreban. Potreba za nadovjerom potvrdom Apostille i/ili prijevodom dokumenta ovisi o državi u kojoj će se dokument koristiti te o zahtjevima nadležnog inozemnog tijela kojem se dokument predaje.\n\n• *Države članice Europske unije:* za javne isprave obuhvaćene Uredbom (EU) 2016/1191 nadovjera potvrdom Apostille nije potrebna. U određenim slučajevima višejezični standardni obrazac može zamijeniti ovjereni prijevod.\n• *Države potpisnice Haške konvencije:* može biti potrebna nadovjera potvrdom Apostille, osim ako je međunarodnim ugovorom propisano drukčije.\n• *Ostale države:* može biti potreban postupak pune legalizacije isprave.\n• *Prijevod dokumenta:* ako inozemno tijelo zahtijeva ovjereni prijevod, potrebno ga je pribaviti kod ovlaštenog sudskog tumača.\n\n*Napomena:* prije podnošenja zahtjeva za izdavanje dokumenta preporučuje se provjeriti kod inozemnog tijela kojem se dokument predaje je li potrebna nadovjera potvrdom Apostille, ovjereni prijevod ili oboje.\n\nViše informacija dostupno je na mrežnim stranicama Ministarstva vanjskih i europskih poslova."),
+      ("Dokument već imam. Možete li za mene pribaviti samo Apostille u drugom gradu?", "Naravno, možemo organizirati i samo taj dio postupka. Pošaljite nam presliku dokumenta iz koje se vidi tko ga je izdao te navedite državu u kojoj ćete ga upotrijebiti. Provjerit ćemo koje je tijelo nadležno i s Vama dogovoriti dostavu izvornika ako je potreban."),
+      ("Možete li mi poslati izvornik i prijevod na kućnu adresu?", "Izvornik i ovjereni prijevod možemo zajedno poslati poštom ili kurirskom službom na bilo koju adresu u Hrvatskoj ili inozemstvu. Način slanja i trošak dostave dogovorit ćemo s Vama unaprijed."),
+      ("Koliko košta Vaša usluga i koliko ti postupci traju?", "Prije odluke dobit ćete ponudu s cijenom dogovorenih usluga i okvirnim rokom. Pristojbe i dostavu iskazujemo zasebno. Ako imate krajnji rok, navedite ga odmah kako bismo uračunali vrijeme za izdavanje dokumenta, eventualnu nadovjeru, prijevod i dostavu. S radom započinjemo kad prihvatite ponudu."),
+    ]),
   dict(slug="asistiranje-u-pisanju-teksta", name="Životopisi i motivacijska pisma",
     title="Profesionalno sastavljanje životopisa i motivacijskih pisama | Orbita",
     desc="Pomoć u sastavljanju životopisa (CV) i motivacijskih pisama za posao i stipendije, uz prijevod na strani jezik. Rijeka, Kastav i Zagreb.",
@@ -239,7 +251,15 @@ def rich(t):
 def plain(t):
     return t.replace("*", "")
 def paras(t):
-    return "".join(f"<p>{rich(p)}</p>" for p in t.split("\n\n"))
+    out = []
+    for block in t.split("\n\n"):
+        lines, buf = block.split("\n"), []
+        for ln in lines + [None]:
+            if ln is not None and ln.startswith("• "):
+                buf.append(f"<li>{rich(ln[2:])}</li>"); continue
+            if buf: out.append(f'<ul class="faq-list">{"".join(buf)}</ul>'); buf = []
+            if ln: out.append(f"<p>{rich(ln)}</p>")
+    return "".join(out)
 
 def head(title, desc, path, ld):
     return f'''<!doctype html>
@@ -464,7 +484,7 @@ def crumbs_ld(items):
 
 def faq_ld(items):
     return {"@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a).replace("\n\n", " ")}} for q, a in items]}
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": " ".join(plain(a).split())}} for q, a in items]}
 
 def write(path, content):
     os.makedirs(path, exist_ok=True)
@@ -498,7 +518,7 @@ for s in SERVICES:
       </div>
       <aside class="page-aside">
         <p class="label">Što obuhvaća</p>
-        <ul class="chips-list">{items}</ul>
+        <ul class="chips-list{' long' if s.get('items_long') else ''}">{items}</ul>
         {note}
         <a class="pill pill-ink" href="../#ponuda" data-svc="{e(s["name"])}">Zatražite ponudu</a>
         {aside_contacts()}

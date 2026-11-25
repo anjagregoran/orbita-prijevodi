@@ -704,3 +704,13 @@ body:not(.subpage) .hero .lp-offices a:hover { color: #fff; border-bottom-color:
   body:not(.subpage) .hero .hero-cta + .lp-offices { grid-template-columns: auto 1fr; gap: 6px 16px; width: auto; }
   body:not(.subpage) .hero .lp-offices a[href^="mailto"] { display: none; }
 }
+
+/* Ishođenje dokumenata: long "Što obuhvaća" items as a tidy list instead of pills; lists inside FAQ answers */
+.chips-list.long { display: block; margin: 4px 0 22px; }
+.chips-list.long li { position: relative; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 11px 0 11px 20px; font-size: 14.5px; line-height: 1.45; }
+.chips-list.long li:last-child { border-bottom: 0; }
+.chips-list.long li::before { content: ""; position: absolute; left: 2px; top: 19px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.faq-item p + p { margin-top: -8px; }
+.faq-list { max-width: 70ch; margin: -8px 0 24px; padding-left: 0; list-style: none; color: var(--ink-soft); }
+.faq-list li { position: relative; padding: 3px 0 3px 20px; }
+.faq-list li::before { content: ""; position: absolute; left: 2px; top: 0.85em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
