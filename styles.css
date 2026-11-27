@@ -715,3 +715,4 @@ body:not(.subpage) .hero .lp-offices a:hover { color: #fff; border-bottom-color:
 .faq-list li { position: relative; padding: 3px 0 3px 20px; }
 .faq-list li::before { content: ""; position: absolute; left: 2px; top: 0.85em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 .faq-list.dash li::before { content: "-"; width: auto; height: auto; border-radius: 0; background: none; color: var(--accent); top: 3px; left: 3px; font-weight: 600; }
+#usluge .section-head h2 { font-size: clamp(30px, 4.2vw, 60px); }
