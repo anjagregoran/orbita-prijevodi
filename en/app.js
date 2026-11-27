@@ -1,0 +1,253 @@
+const $ = (s) => document.querySelector(s);
+
+// Always start at the top after a refresh
+history.scrollRestoration = "manual";
+if (location.hash) history.replaceState(null, "", location.pathname);
+scrollTo(0, 0);
+
+// Typewriter line above the headline
+const typed = $("#typed"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let typeTimer;
+function typeLine(text) {
+  clearTimeout(typeTimer);
+  typed.textContent = "";
+  if (calm) { typed.textContent = text; return; }
+  (function type() {
+    typed.textContent = text.slice(0, typed.textContent.length + 1);
+    if (typed.textContent.length < text.length) typeTimer = setTimeout(type, 40 + Math.random() * 50);
+  })();
+}
+
+// The light bulb in the header: each press lights it and retypes the first screen in the next language
+const bulb = $("#bulb"), hero = $(".hero"), heroLangs = Object.keys(HERO_I18N);
+if (location.search.includes("warm")) hero.classList.add("warm");
+// Each language version of the page starts the first screen in its own language
+const startLang = Math.max(0, heroLangs.indexOf(document.documentElement.lang));
+let heroLang = startLang;
+typeTimer = setTimeout(() => typeLine(HERO_I18N[heroLangs[heroLang]].typed), 700);
+bulb.addEventListener("click", () => {
+  bulb.classList.remove("pull"); void bulb.offsetWidth; bulb.classList.add("pull");
+  heroLang = (heroLang + 1) % heroLangs.length;
+  const code = heroLangs[heroLang], t = HERO_I18N[code];
+  bulb.classList.toggle("on", heroLang !== startLang);
+  hero.classList.toggle("lit", heroLang !== startLang);
+  $("#bulbLang").textContent = t.name;
+  if (scrollY > 80) scrollTo({ top: 0, behavior: "smooth" });
+  hero.classList.add("swap");
+  typeLine(t.typed);
+  setTimeout(() => {
+    $("#hLabel").textContent = t.label;
+    $("#hHead").innerHTML = `${t.head[0]}<wbr><em>${t.head[1]}</em>${t.head[2]}`;
+    $("#hHead").lang = code;
+    $("#hCta1").textContent = t.cta1;
+    $("#hCta2").textContent = t.cta2;
+    $("#hF1").textContent = t.f1;
+    $("#hF2").textContent = t.f2;
+    $("#hF3").textContent = t.f3;
+    $("#hF4").textContent = t.f4;
+    hero.classList.remove("swap");
+  }, 260);
+});
+
+// Nav
+const nav = $("#nav"), burger = $("#burger"), navLinks = $("#navLinks");
+const heroEl = $(".hero");
+const onScroll = () => {
+  nav.classList.toggle("scrolled", scrollY > 20);
+  nav.classList.toggle("on-dark", scrollY < heroEl.offsetHeight - 70);
+};
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+burger.addEventListener("click", () => {
+  const open = navLinks.classList.toggle("open");
+  burger.classList.toggle("open", open);
+  burger.setAttribute("aria-expanded", open);
+});
+navLinks.addEventListener("click", () => { navLinks.classList.remove("open"); burger.classList.remove("open"); });
+
+// Services
+const svcList = $("#svcList"), svcPanel = $("#svcPanel");
+const svcHome = svcPanel.parentElement;
+let svcCurrent = 0;
+function showService(i) {
+  svcCurrent = i;
+  const s = SERVICES[i];
+  [...svcList.children].forEach((li, n) => li.classList.toggle("active", n === i));
+  svcPanel.innerHTML = `
+    <p class="label">${String(i + 1).padStart(2, "0")} / ${String(SERVICES.length).padStart(2, "0")}</p>
+    <h3>${s.name}</h3>
+    <p>${s.text}</p>
+    <ul>${s.items.map((x) => `<li>${x}</li>`).join("")}</ul>
+    <a class="svc-more" href="${s.slug}/">More about the service</a><br>
+    <a class="pill pill-ink" href="#ponuda" data-svc="${s.name}">Request a quote for this service</a>`;
+  // On phones the details open right under the tapped service, like an accordion
+  if (innerWidth < 900) svcList.children[i].appendChild(svcPanel);
+  else if (svcPanel.parentElement !== svcHome) svcHome.appendChild(svcPanel);
+  svcPanel.classList.remove("in");
+  void svcPanel.offsetWidth;
+  svcPanel.classList.add("in");
+}
+SERVICES.forEach((s, i) => {
+  const li = document.createElement("li");
+  li.innerHTML = `<button role="tab"><span class="svc-name">${s.name}</span><span class="svc-short">${s.short}</span></button>`;
+  li.firstChild.addEventListener("click", () => {
+    showService(i);
+    if (innerWidth < 900) svcPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  li.firstChild.addEventListener("mouseenter", () => { if (innerWidth >= 900) showService(i); });
+  svcList.appendChild(li);
+});
+showService(0);
+
+// Languages
+const langs = $("#langs"), langInput = $("#langInput"), langEmpty = $("#langEmpty");
+const plain = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
+LANGUAGES.forEach((l) => {
+  const li = document.createElement("li");
+  li.innerHTML = `<button type="button"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/${FLAGS[l]}.svg" alt="" width="24" height="24" loading="lazy">${l}</button>`;
+  li.firstChild.addEventListener("click", () => {
+    form.elements.to.value = l;
+    $("#ponuda").scrollIntoView({ behavior: "smooth" });
+  });
+  langs.appendChild(li);
+  $("#langList").insertAdjacentHTML("beforeend", `<option value="${l}">`);
+});
+langInput.addEventListener("input", () => {
+  const q = plain(langInput.value.trim());
+  let shown = 0;
+  [...langs.children].forEach((li) => {
+    const hit = plain(li.textContent).includes(q);
+    li.hidden = !hit;
+    if (hit) shown++;
+  });
+  langEmpty.hidden = shown > 0;
+});
+
+// Testimonials
+const stage = $("#quoteStage");
+let q = 0, qTimer;
+function showQuote(i) {
+  q = (i + QUOTES.length) % QUOTES.length;
+  const t = QUOTES[q];
+  stage.classList.remove("in");
+  setTimeout(() => {
+    stage.innerHTML = `<blockquote>${t.text}</blockquote><p class="who"><strong>${t.who}</strong>${t.role}</p>`;
+    $("#qCount").textContent = `${q + 1} / ${QUOTES.length}`;
+    stage.classList.add("in");
+  }, 250);
+  clearInterval(qTimer);
+  qTimer = setInterval(() => showQuote(q + 1), 8000);
+}
+$("#qPrev").addEventListener("click", () => showQuote(q - 1));
+$("#qNext").addEventListener("click", () => showQuote(q + 1));
+showQuote(0);
+
+// Quote form
+const form = $("#quoteForm"), chips = $("#svcChips");
+SERVICES.forEach((s) => {
+  chips.insertAdjacentHTML("beforeend", `<label class="chip"><input type="checkbox" name="svc[]" value="${s.name}"><span>${s.name}</span></label>`);
+});
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("[data-svc]");
+  if (!a) return;
+  chips.querySelectorAll("input").forEach((c) => (c.checked = c.value === a.dataset.svc));
+  if (a.dataset.doc) form.elements.msg.value = `Dokument: ${a.dataset.doc}`;
+});
+
+
+// Reveal on scroll
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("shown"); io.unobserve(en.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+// Floating button hides once the form is on screen
+const floatCta = $(".float-cta"), seen = new Set();
+new IntersectionObserver((entries) => {
+  entries.forEach((en) => en.isIntersecting ? seen.add(en.target) : seen.delete(en.target));
+  floatCta.classList.toggle("hide", seen.size > 0);
+}, { threshold: 0.05 }).observe($("#ponuda"));
+// The first screen already has its own button, so the floating one waits until it is passed
+new IntersectionObserver(([en]) => { en.isIntersecting ? seen.add(en.target) : seen.delete(en.target); floatCta.classList.toggle("hide", seen.size > 0); }, { threshold: 0.35 }).observe($(".hero"));
+// Move the service details between accordion and side panel when the window crosses the phone width
+addEventListener("resize", () => { const phone = innerWidth < 900, inSide = svcPanel.parentElement === svcHome; if (phone === inSide) showService(svcCurrent); });
+
+// Decorative letters drift a little as the page scrolls
+const glyphs = [...document.querySelectorAll(".glyph")];
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const drift = () => glyphs.forEach((gl) => {
+    const r = gl.parentElement.getBoundingClientRect();
+    gl.style.transform = `translateY(${(r.top - innerHeight / 2) * gl.dataset.speed}px)`;
+  });
+  addEventListener("scroll", drift, { passive: true });
+  drift();
+}
+
+// Hang the bulb on a longer cord, right above the last "o" of "povezujemo" (the highlighted word)
+function placeLamp() {
+  const cord = bulb.querySelector(".cord");
+  cord.style.height = "";
+  if (innerWidth <= 900) { bulb.style.left = ""; return; }
+  const word = $("#hHead em")?.firstChild;
+  if (!word || !word.length) return;
+  const range = document.createRange();
+  range.setStart(word, word.length - 1);
+  range.setEnd(word, word.length);
+  const o = range.getBoundingClientRect();
+  const glass = bulb.querySelector("svg").getBoundingClientRect(), box = bulb.getBoundingClientRect();
+  // A little left of the letter, but never over the slogan line above the headline in any language
+  const line = typed.parentElement, probe = document.createElement("span");
+  probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap";
+  line.appendChild(probe);
+  let slogan = 0;
+  for (const t of Object.values(HERO_I18N)) { probe.textContent = t.typed; slogan = Math.max(slogan, probe.getBoundingClientRect().width); }
+  probe.remove();
+  const lineBox = line.getBoundingClientRect(), clear = lineBox.left + slogan + 14;
+  let glassLeft = o.left + o.width / 2 - 66 - glass.width / 2, bottom = o.top;
+  // Left of the slogan's end, the glass hangs above the slogan line instead, so it never covers text in any language
+  if (glassLeft < clear) {
+    if (cord.offsetHeight + lineBox.top - 10 - glass.bottom >= 40) bottom = lineBox.top - 10;
+    else glassLeft = clear;
+  }
+  // Lengthen the cord so the glass ends just above that line, clear of tall letters in every language
+  const cordH = Math.max(40, cord.offsetHeight + bottom - glass.bottom);
+  // On short screens the shortest cord still reaches the headline: then hang the glass just right of the text on that line
+  const gTop = glass.top + cordH - cord.offsetHeight, gBottom = gTop + glass.height;
+  const all = document.createRange(); all.selectNodeContents($("#hHead"));
+  const hit = [...all.getClientRects()].filter(r => r.width && r.bottom > gTop && r.top < gBottom && r.right > glassLeft && r.left < glassLeft + glass.width);
+  if (hit.length) glassLeft = Math.max(...hit.map(r => r.right)) + 24;
+  bulb.style.left = `${glassLeft - (glass.left - box.left) - nav.getBoundingClientRect().left}px`;
+  cord.style.height = `${cordH}px`;
+}
+
+// Keep the coffee cup just right of the headline on every desktop screen shape (MacBooks crop the photo more)
+const CUP_LEFT = 0.452, heroBg = $("#heroBg"), heroImg = new Image();
+// Path from the stylesheet link, so it also works on the language versions (/en/ and the rest)
+heroImg.src = document.querySelector('link[href*="styles.css"]').getAttribute("href").replace(/styles\.css.*$/, "") + "assets/hero-desk.webp?v=81";
+function placeHeroBg() {
+  if (!heroBg) return;
+  heroBg.style.backgroundPosition = heroBg.style.maskImage = heroBg.style.webkitMaskImage = "";
+  const em = $("#hHead em");
+  if (innerWidth <= 900 || !em || !heroImg.naturalWidth) return;
+  const W = heroBg.offsetWidth, H = heroBg.offsetHeight, k = 1.1;
+  const dispW = heroImg.naturalWidth * Math.max(W / heroImg.naturalWidth, H / heroImg.naturalHeight);
+  const textRight = e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().right; };
+  const target = Math.max(...[...document.querySelectorAll("#hHead, .hero-cta")].map(textRight)) + 24;
+  // Screen x of a point = W - (W - x) * k, because the layer is scaled 1.1 from its right edge
+  const need = W - (W - target) / k - CUP_LEFT * dispW;
+  // Up to 130px of the photo's left edge may come into view; it fades into the dark wood colour there
+  const left = Math.min(130, Math.max(W - dispW, need));
+  heroBg.style.backgroundPosition = `${left}px 50%`;
+  const fade = left > 0 ? `linear-gradient(90deg, transparent ${left}px, #000 ${left + 140}px)` : "";
+  heroBg.style.maskImage = heroBg.style.webkitMaskImage = fade;
+}
+function placeHero() { placeHeroBg(); placeLamp(); }
+heroImg.addEventListener("load", placeHeroBg);
+document.fonts.ready.then(placeHero);
+addEventListener("resize", placeHero);
+
+$("#year").textContent = new Date().getFullYear();
+
+// Language menu in the header: close it when clicking elsewhere or pressing Escape
+document.addEventListener("click", (e) => { document.querySelectorAll(".lang-switch[open]").forEach((d) => { if (!d.contains(e.target)) d.open = false; }); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".lang-switch[open]").forEach((d) => { d.open = false; }); });

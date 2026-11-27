@@ -33,3 +33,7 @@ document.querySelectorAll(".lp-slider").forEach((box) => {
   box.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
   show(0);
 });
+
+// Language menu in the header: close it when clicking elsewhere or pressing Escape
+document.addEventListener("click", (e) => { document.querySelectorAll(".lang-switch[open]").forEach((d) => { if (!d.contains(e.target)) d.open = false; }); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".lang-switch[open]").forEach((d) => { d.open = false; }); });

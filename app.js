@@ -17,18 +17,20 @@ function typeLine(text) {
     if (typed.textContent.length < text.length) typeTimer = setTimeout(type, 40 + Math.random() * 50);
   })();
 }
-typeTimer = setTimeout(() => typeLine(HERO_I18N.hr.typed), 700);
 
 // The light bulb in the header: each press lights it and retypes the first screen in the next language
 const bulb = $("#bulb"), hero = $(".hero"), heroLangs = Object.keys(HERO_I18N);
 if (location.search.includes("warm")) hero.classList.add("warm");
-let heroLang = 0;
+// Each language version of the page starts the first screen in its own language
+const startLang = Math.max(0, heroLangs.indexOf(document.documentElement.lang));
+let heroLang = startLang;
+typeTimer = setTimeout(() => typeLine(HERO_I18N[heroLangs[heroLang]].typed), 700);
 bulb.addEventListener("click", () => {
   bulb.classList.remove("pull"); void bulb.offsetWidth; bulb.classList.add("pull");
   heroLang = (heroLang + 1) % heroLangs.length;
   const code = heroLangs[heroLang], t = HERO_I18N[code];
-  bulb.classList.toggle("on", heroLang > 0);
-  hero.classList.toggle("lit", heroLang > 0);
+  bulb.classList.toggle("on", heroLang !== startLang);
+  hero.classList.toggle("lit", heroLang !== startLang);
   $("#bulbLang").textContent = t.name;
   if (scrollY > 80) scrollTo({ top: 0, behavior: "smooth" });
   hero.classList.add("swap");
@@ -220,7 +222,8 @@ function placeLamp() {
 
 // Keep the coffee cup just right of the headline on every desktop screen shape (MacBooks crop the photo more)
 const CUP_LEFT = 0.452, heroBg = $("#heroBg"), heroImg = new Image();
-heroImg.src = "assets/hero-desk.webp?v=81";
+// Path from the stylesheet link, so it also works on the language versions (/en/ and the rest)
+heroImg.src = document.querySelector('link[href*="styles.css"]').getAttribute("href").replace(/styles\.css.*$/, "") + "assets/hero-desk.webp?v=81";
 function placeHeroBg() {
   if (!heroBg) return;
   heroBg.style.backgroundPosition = heroBg.style.maskImage = heroBg.style.webkitMaskImage = "";
@@ -244,3 +247,7 @@ document.fonts.ready.then(placeHero);
 addEventListener("resize", placeHero);
 
 $("#year").textContent = new Date().getFullYear();
+
+// Language menu in the header: close it when clicking elsewhere or pressing Escape
+document.addEventListener("click", (e) => { document.querySelectorAll(".lang-switch[open]").forEach((d) => { if (!d.contains(e.target)) d.open = false; }); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".lang-switch[open]").forEach((d) => { d.open = false; }); });
