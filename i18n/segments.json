@@ -3180,7 +3180,7 @@
   ]
  },
  {
-  "hr": "Svi strani državljani mogu koristiti portal e-Građani <strong>ako posjeduju Osobni Identifikacijski Broj (OIB)</strong>, temeljem kojeg mogu pribaviti jednu od vjerodajnica u Republici Hrvatskoj s liste prihvaćenih vjerodajnica.Također EU/EEA građani mogu koristiti usluge ukoliko posjeduju neku od vjerodajnica iz EU/EEA država koje su priznate za prekogranično korištenje elektroničkih usluga.",
+  "hr": "Svi strani državljani mogu koristiti portal e-Građani <strong>ako posjeduju <a href=\"https://porezna-uprava.gov.hr/hr/dodjeljivanje-oib-a/4338\" target=\"_blank\" rel=\"noopener\">Osobni Identifikacijski Broj (OIB)</a></strong>, temeljem kojeg mogu pribaviti jednu od vjerodajnica u Republici Hrvatskoj s <a href=\"https://gov.hr/hr/lista-prihvacenih-vjerodajnica/1792\" target=\"_blank\" rel=\"noopener\">liste prihvaćenih vjerodajnica</a>.Također EU/EEA građani mogu koristiti usluge ukoliko posjeduju neku od vjerodajnica iz EU/EEA država koje su priznate za prekogranično korištenje elektroničkih usluga.",
   "where": [
    "/ishodenje-dokumenata/"
   ]

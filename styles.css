@@ -749,3 +749,7 @@ body:not(.subpage) .hero .lp-offices a:hover { color: #fff; border-bottom-color:
   .nav.on-dark:not(.nav-lp) .nav-links a { color: var(--ink); }
   .nav:not(.nav-lp) .lang-switch { margin-left: auto; }
 }
+
+/* Links to other sites inside answers (e.g. Porezna uprava, gov.hr): blue and underlined, as in Diana's text */
+.faq-item a[href^="https://"]:not([href*="wa.me"]) { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.faq-item a[href^="https://"]:not([href*="wa.me"]):hover { color: var(--accent); }

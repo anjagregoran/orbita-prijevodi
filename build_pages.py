@@ -8,7 +8,7 @@ import json, os, html, re
 from urllib.parse import quote
 
 SITE = "https://www.orbitaprijevodi.com"
-V = "140"  # bump together with ?v= in index.html
+V = "141"  # bump together with ?v= in index.html
 
 BLOG_NAV = '\n    <a href="../blog/">Blog</a>'
 BLOG_LI = '<li><a href="../blog/">Blog</a></li>'
@@ -104,9 +104,9 @@ SERVICES = [
       ("Živim u inozemstvu. Moram li doći u Hrvatsku po dokument?", "Za mnoge dokumente zahtjev možete podnijeti na daljinu i ovlastiti drugu osobu da ih preuzme. Napišite nam što od dokumentacije uređujete, odnosno gdje biste trebali dokument predati i u kakvom obliku. Reći ćemo Vam što možete obaviti sami na daljinu, što možemo preuzeti za Vas i traži li ustanova Vaš osobni dolazak."),
       ("Ne znam kako se dokument zove na hrvatskom. Što da Vam pošaljem?", "Proslijedite nam poruku ustanove koja traži dokument, čak i ako je na stranom jeziku. Napišite za što Vam dokument treba, u kojoj ga državi predajete i imate li rok. Ako dokument već imate, za početnu procjenu dovoljna je čitljiva fotografija ili sken."),
       ("Trebam li Vam dati punomoć?", "Ako zahtjev predajemo ili dokument preuzimamo u Vaše ime, ustanova može zatražiti pisanu punomoć. Prije potpisivanja punomoći dobit ćete upute što u njoj treba navesti, je li potrebno ovjeriti potpis i trebate li nam poslati izvornik."),
-      ("Koji dokument mi je potreban ako u inozemstvu traže „potvrdu o nekažnjavanju”?", "U praksi se pod pojmom „potvrda o nekažnjavanju” u Hrvatskoj najčešće misli na dvije različite isprave:\n\n1. Uvjerenje da se ne vodi kazneni postupak\n• Tko izdaje: Općinski sudovi (ili putem sustava e-Građani).\n• Što dokazuje: Da se protiv vas trenutačno ne vodi kazneni postupak za kaznena djela koja se progone po službenoj dužnosti (nema pravomoćnog rješenja o istrazi, potvrđene optužnice, kaznenog naloga ni nepravomoćne presude).\n• Kada se traži: Najčešće pri zapošljavanju, natječajima i sličnim postupcima.\n\n2. Potvrda / uvjerenje iz kaznene evidencije\n• Tko izdaje: Ministarstvo pravosuđa, uprave i digitalne transformacije.\n• Što dokazuje: Da niste pravomoćno osuđivani za kaznena djela.\n• Kada se traži: Često za potrebe u inozemstvu (uz propisane obrasce i ovjere) te u postupcima gdje se provjerava ranija pravomoćna osuđivanost\n\n(Napomena: sudovi izdaju i uvjerenje da se ne vodi prekršajni postupak, što je zasebna isprava od kaznenog postupka i kaznene evidencije.)"),
+      ("Koji dokument mi je potreban ako u inozemstvu traže „potvrdu o nekažnjavanju”?", "U praksi se pod pojmom „potvrda o nekažnjavanju” u Hrvatskoj najčešće misli na dvije različite isprave:\n\n1. Uvjerenje da se ne vodi kazneni postupak\n• Tko izdaje: Općinski sudovi (ili putem sustava e-Građani).\n• Što dokazuje: Da se protiv vas trenutačno ne vodi kazneni postupak za kaznena djela koja se progone po službenoj dužnosti (nema pravomoćnog rješenja o istrazi, potvrđene optužnice, kaznenog naloga ni nepravomoćne presude).\n• Kada se traži: Najčešće pri zapošljavanju, natječajima i sličnim postupcima.\n\n2. Potvrda / uvjerenje iz kaznene evidencije\n• Tko izdaje: Ministarstvo pravosuđa, uprave i digitalne transformacije.\n• Što dokazuje: Da niste pravomoćno osuđivani za kaznena djela.\n• Kada se traži: Često za potrebe u inozemstvu (uz propisane obrasce i ovjere) te u postupcima gdje se provjerava ranija pravomoćna osuđivanost\n\n~(Napomena: sudovi izdaju i uvjerenje da se ne vodi prekršajni postupak, što je zasebna isprava od kaznenog postupka i kaznene evidencije.)~"),
       ("Mogu li potvrdu iz kaznene evidencije pribaviti putem sustava e-Građani?", "Da. Ako imate pristup sustavu e-Građani, potvrdu u elektroničkom obliku možete zatražiti i sami, a izdavanje je potpuno besplatno. Nadovjera potvrdom Apostille moguća je samo na ispravi izdanoj u papirnatom obliku, potpisanoj od ovlaštenog službenika i ovjerenoj službenim pečatom. Ako je za Vaš slučaj potrebna potvrda Apostille, papirnatu potvrdu s potpisom i pečatom trebate zatražiti u sjedištu Ministarstva pravosuđa, uprave i digitalne transformacije. Treba također imati na umu da za određene javne isprave koje se koriste unutar Europske unije, kao i u državama s kojima Hrvatska ima odgovarajuće međunarodne ugovore, Apostille nije potreban."),
-      ("Ako nisam hrvatski državljanin, mogu li koristiti portal e-Građani?", "Svi strani državljani mogu koristiti portal e-Građani *ako posjeduju Osobni Identifikacijski Broj (OIB)*, temeljem kojeg mogu pribaviti jednu od vjerodajnica u Republici Hrvatskoj s liste prihvaćenih vjerodajnica.Također EU/EEA građani mogu koristiti usluge ukoliko posjeduju neku od vjerodajnica iz EU/EEA država koje su priznate za prekogranično korištenje elektroničkih usluga."),
+      ("Ako nisam hrvatski državljanin, mogu li koristiti portal e-Građani?", "Svi strani državljani mogu koristiti portal e-Građani *ako posjeduju [Osobni Identifikacijski Broj (OIB)](https://porezna-uprava.gov.hr/hr/dodjeljivanje-oib-a/4338)*, temeljem kojeg mogu pribaviti jednu od vjerodajnica u Republici Hrvatskoj s [liste prihvaćenih vjerodajnica](https://gov.hr/hr/lista-prihvacenih-vjerodajnica/1792).Također EU/EEA građani mogu koristiti usluge ukoliko posjeduju neku od vjerodajnica iz EU/EEA država koje su priznate za prekogranično korištenje elektroničkih usluga."),
       ("Treba li mi Apostille ili prijevod za predaju dokumenta u inozemstvu?", "Ovisi o dokumentu, državi i ustanovi kojoj ga predajete. Primjerice, ako ste hrvatski državljanin i španjolskom javnom tijelu predajete hrvatsku potvrdu da niste osuđivani, Apostille nije potreban. Potreba za nadovjerom potvrdom Apostille i/ili prijevodom dokumenta ovisi o državi u kojoj će se dokument koristiti te o zahtjevima nadležnog inozemnog tijela kojem se dokument predaje.\n\n- Države članice Europske unije: za javne isprave obuhvaćene Uredbom (EU) 2016/1191 nadovjera potvrdom Apostille nije potrebna. U određenim slučajevima višejezični standardni obrazac može zamijeniti ovjereni prijevod.\n- Države potpisnice Haške konvencije: može biti potrebna nadovjera potvrdom Apostille, osim ako je međunarodnim ugovorom propisano drukčije.\n- Ostale države: može biti potreban postupak pune legalizacije isprave.\n- Prijevod dokumenta: ako inozemno tijelo zahtijeva ovjereni prijevod, potrebno ga je pribaviti kod ovlaštenog sudskog tumača.\n\nNapomena: prije podnošenja zahtjeva za izdavanje dokumenta preporučuje se provjeriti kod inozemnog tijela kojem se dokument predaje je li potrebna nadovjera potvrdom Apostille, ovjereni prijevod ili oboje.\n\nViše informacija dostupno je na mrežnim stranicama Ministarstva vanjskih i europskih poslova."),
       ("Dokument već imam. Možete li za mene pribaviti samo Apostille u drugom gradu?", "Naravno, možemo organizirati i samo taj dio postupka. Pošaljite nam presliku dokumenta iz koje se vidi tko ga je izdao te navedite državu u kojoj ćete ga upotrijebiti. Provjerit ćemo koje je tijelo nadležno i s Vama dogovoriti dostavu izvornika ako je potreban."),
       ("Možete li mi poslati izvornik i prijevod na kućnu adresu?", "Izvornik i ovjereni prijevod možemo zajedno poslati poštom ili kurirskom službom na bilo koju adresu u Hrvatskoj ili inozemstvu. Način slanja i trošak dostave dogovorit ćemo s Vama unaprijed."),
@@ -233,13 +233,16 @@ ALL_FAQ = [Q_CERT, Q_SEND, Q_PRICE, Q_LANG, Q_WHEN,
 
 e = html.escape
 
-# Body text: Viber, WhatsApp, phone numbers and e-mail addresses become links; *word* is emphasis
+# Body text: Viber, WhatsApp, phone numbers and e-mail addresses become links; *word* is bold, ~words~ italic,
+# [text](https://...) a link to another site
 MAIN_NO = PHONES[0][2]
-LINKS = re.compile(r"\*([^*]+)\*|([\w.]+@orbitaprijevodi\.com)|(098 163 19 30|091 612 6784)|\b(Viber(?:om|a)?)\b|\b(WhatsApp(?:om|a)?)\b")
+LINKS = re.compile(r"\*([^*]+)\*|~([^~]+)~|\[([^\]]+)\]\((https?://[^)\s]+)\)|([\w.]+@orbitaprijevodi\.com)|(098 163 19 30|091 612 6784)|\b(Viber(?:om|a)?)\b|\b(WhatsApp(?:om|a)?)\b")
 def rich(t):
     def rep(m):
-        star, mail, tel, viber, wa = m.groups()
-        if star: return f"<strong>{e(star)}</strong>"
+        star, ital, ltext, lurl, mail, tel, viber, wa = m.groups()
+        if star: return f"<strong>{rich(star)}</strong>"
+        if ital: return f"<em>{rich(ital)}</em>"
+        if ltext: return f'<a href="{e(lurl)}" target="_blank" rel="noopener">{e(ltext)}</a>'
         if mail: return f'<a href="mailto:{mail}">{mail}</a>'
         if tel: return f'<a href="tel:+385{tel.replace(" ", "")[1:]}">{tel}</a>'
         if viber: return f'<a href="viber://chat?number=%2B{MAIN_NO}">{viber}</a>'
@@ -249,7 +252,8 @@ def rich(t):
         out.append(e(t[last:m.start()])); out.append(rep(m)); last = m.end()
     return "".join(out) + e(t[last:])
 def plain(t):
-    return t.replace("*", "")
+    t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r"\1", t)
+    return t.replace("*", "").replace("~", "")
 def paras(t):
     out = []
     for block in t.split("\n\n"):
