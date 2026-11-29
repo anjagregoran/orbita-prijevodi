@@ -254,6 +254,9 @@ $("#year").textContent = new Date().getFullYear();
 document.addEventListener("click", (e) => { document.querySelectorAll(".lang-switch[open]").forEach((d) => { if (!d.contains(e.target)) d.open = false; }); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".lang-switch[open]").forEach((d) => { d.open = false; }); });
 
+// On phones the long client list starts closed
+if (innerWidth < 900) document.querySelectorAll(".client-group[open]").forEach((d) => { d.open = false; });
+
 // Came here from a service page: tick that service in the form and go straight to the linked section
 try {
   const svc = sessionStorage.getItem("orbitaSvc");
