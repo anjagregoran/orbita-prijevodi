@@ -857,6 +857,36 @@
   ]
  },
  {
+  "hr": "Naši klijenti",
+  "where": [
+   "/"
+  ]
+ },
+ {
+  "hr": "Tvrtke i organizacije",
+  "where": [
+   "/"
+  ]
+ },
+ {
+  "hr": "Prevoditeljske i jezične agencije",
+  "where": [
+   "/"
+  ]
+ },
+ {
+  "hr": "Odvjetnici i odvjetnička društva",
+  "where": [
+   "/"
+  ]
+ },
+ {
+  "hr": "Sudovi i državne institucije",
+  "where": [
+   "/"
+  ]
+ },
+ {
   "hr": "Ponuda",
   "where": [
    "/",
@@ -892,7 +922,6 @@
    "/",
    "/ovjereni-prijevodi/",
    "/pisani-prijevodi/",
-   "/lektoriranje/",
    "/pisanje-dokumentacije-za-studij-i-zaposlenje-u-inozemstvu/"
   ]
  },
@@ -1069,6 +1098,48 @@
   ]
  },
  {
+  "hr": "Datum događanja",
+  "where": [
+   "/"
+  ]
+ },
+ {
+  "hr": "Npr. 15. prosinca",
+  "where": [
+   "/"
+  ]
+ },
+ {
+  "hr": "Trajanje",
+  "where": [
+   "/"
+  ]
+ },
+ {
+  "hr": "Npr. 3 sata",
+  "where": [
+   "/"
+  ]
+ },
+ {
+  "hr": "Mjesto održavanja",
+  "where": [
+   "/"
+  ]
+ },
+ {
+  "hr": "Npr. Rijeka",
+  "where": [
+   "/"
+  ]
+ },
+ {
+  "hr": "Za lekturu pošaljite tekst u Wordu ili drugom formatu koji se može uređivati.",
+  "where": [
+   "/"
+  ]
+ },
+ {
   "hr": "Poruka",
   "where": [
    "/"
@@ -1237,7 +1308,7 @@
   ]
  },
  {
-  "hr": "Poslovna zgrada na Kvatrić tržnici, 2. kat (na kojem se nalazi i kafić), staklena vrata preko puta lifta na kojima piše Orbita.",
+  "hr": "Poslovna zgrada smještena uz tržnicu Kvatrić, 2. kat (na kojem se nalazi i kafić), staklena vrata preko puta lifta na kojima piše Orbita.",
   "where": [
    "/",
    "/kontakt/"
@@ -1281,7 +1352,8 @@
    "/cesta-pitanja/",
    "/pravne-informacije/",
    "/zastita-privatnosti/",
-   "content.js"
+   "content.js",
+   "scripts"
   ]
  },
  {
@@ -1302,7 +1374,8 @@
    "/cesta-pitanja/",
    "/pravne-informacije/",
    "/zastita-privatnosti/",
-   "content.js"
+   "content.js",
+   "scripts"
   ]
  },
  {
@@ -2301,7 +2374,7 @@
   ]
  },
  {
-  "hr": "Cijena se obračunava po kartici teksta, a točan iznos dobit ćete u neobvezujućoj ponudi čim izvršimo uvid u dokument.",
+  "hr": "Cijena se obračunava po kartici teksta, a točan iznos dobit ćete u neobvezujućoj ponudi nakon što pregledamo dokument.",
   "where": [
    "/ovjereni-prijevodi/",
    "/pisani-prijevodi/",
@@ -2401,7 +2474,7 @@
   ]
  },
  {
-  "hr": "Za ponudu je dovoljna jasna fotografija ili sken dokumenta. Prijevod se zatim uvezuje s originalom ili ovjerenom kopijom (koje donosite na uvez prilikom preuzimanja prijevoda), odnosno običnom preslikom (elektroničkom verzijom dokumenta), ovisno o tome što traži institucija kojoj ga predajete.",
+  "hr": "Za ponudu je dovoljna jasna fotografija ili sken dokumenta. Prijevod se zatim uvezuje s originalom ili ovjerenom kopijom (koje donosite na uvez prilikom preuzimanja prijevoda), odnosno običnom preslikom (elektroničkom verzijom dokumenta), ovisno o tome što traži institucija kojoj ga predajete. Ako ste na udaljenoj lokaciji, sve možemo obaviti i putem pošte tako da uvežemo s kopijom (koju nam pošaljete u elektroničkom obliku) ili nam poštom pošaljete original (ako je nužno potreban uvez s originalom), a ovjereni uvezani prijevod potom šaljemo na Vašu adresu u Hrvatskoj ili inozemstvu.",
   "where": [
    "/ovjereni-prijevodi/",
    "/cesta-pitanja/"
@@ -2418,12 +2491,10 @@
   ]
  },
  {
-  "hr": "Cijena (ovjerenog) pisanog prijevoda obračunava se po kartici teksta, a točan iznos dobit ćete u neobvezujućoj ponudi čim izvršimo uvid u dokument. Cijena usmenog prevođenja obračunava se za svaki započeti sat, a tome se pridodaje i cijena tehničke opreme, ako je klijent zatraži. Ostale usluge obračunavaju se personalizirano, ovisno o potrebama svakog klijenta.",
+  "hr": "Cijena (ovjerenog) pisanog prijevoda obračunava se po kartici teksta, a točan iznos dobit ćete u neobvezujućoj ponudi nakon što pregledamo dokument. Cijena usmenog prevođenja obračunava se za svaki započeti sat, a tome se pridodaje i cijena tehničke opreme, ako je klijent zatraži. Ostale usluge obračunavaju se personalizirano, ovisno o potrebama svakog klijenta.",
   "where": [
    "/ovjereni-prijevodi/",
    "/pisani-prijevodi/",
-   "/lektoriranje/",
-   "/pisanje-u-raznim-profesionalnim-podrucjima/",
    "/cesta-pitanja/"
   ]
  },
@@ -2445,7 +2516,6 @@
   "where": [
    "/ovjereni-prijevodi/",
    "/pisani-prijevodi/",
-   "/lektoriranje/",
    "/asistiranje-u-pisanju-teksta/",
    "/pisanje-dokumentacije-za-studij-i-zaposlenje-u-inozemstvu/",
    "/pisanje-u-raznim-profesionalnim-podrucjima/",
@@ -2472,11 +2542,10 @@
   ]
  },
  {
-  "hr": "Pošaljite dokument(e), a mi šaljemo ponudu.",
+  "hr": "Pošaljite upit i zatražite ponudu.",
   "where": [
    "/ovjereni-prijevodi/",
    "/pisani-prijevodi/",
-   "/usmeni-prijevodi/",
    "/lektoriranje/",
    "/ishodenje-dokumenata/",
    "/asistiranje-u-pisanju-teksta/",
@@ -2489,11 +2558,10 @@
   ]
  },
  {
-  "hr": "Cijena se obračunava po kartici teksta, a točan iznos dobit ćete u neobvezujućoj ponudi čim izvršimo uvid u dokument. Dokument možete skenirati ili fotografirati mobitelom. Ako ga fotografirate, položite ga na ravnu površinu i fotografirajte odozgo, pazeći da fotografija bude oštra i da sav tekst bude jasno vidljiv (čitljiv).",
+  "hr": "Cijena se obračunava po kartici teksta, a točan iznos dobit ćete u neobvezujućoj ponudi nakon što pregledamo dokument. Dokument možete skenirati ili fotografirati mobitelom. Ako ga fotografirate, položite ga na ravnu površinu i fotografirajte odozgo, pazeći da fotografija bude oštra i da sav tekst bude jasno vidljiv (čitljiv).",
   "where": [
    "/ovjereni-prijevodi/",
    "/pisani-prijevodi/",
-   "/lektoriranje/",
    "/pisanje-dokumentacije-za-studij-i-zaposlenje-u-inozemstvu/",
    "/usluge/",
    "/kontakt/",
@@ -2686,7 +2754,62 @@
   ]
  },
  {
-  "hr": "Slobodno nas u bilo koje doba kontaktirajte u vezi s prijevodom ili nam pošaljite poruku (SMS, <a href=\"viber://chat?number=%2B385981631930\">Viber</a>, <a href=\"https://wa.me/385981631930\" target=\"_blank\" rel=\"noopener\">WhatsApp</a>) ili e-poštu: na <a href=\"mailto:info@orbitaprijevodi.com\">info@orbitaprijevodi.com</a> ili <a href=\"mailto:zagreb@orbitaprijevodi.com\">zagreb@orbitaprijevodi.com</a>, putem obrasca na stranici, ili <a href=\"viber://chat?number=%2B385981631930\">Viberom</a> i <a href=\"https://wa.me/385981631930\" target=\"_blank\" rel=\"noopener\">WhatsAppom</a> na <a href=\"tel:+385981631930\">098 163 19 30</a> ili <a href=\"tel:+385916126784\">091 612 6784</a>.",
+  "hr": "Slobodno nas u bilo koje doba kontaktirajte u vezi bilo koje usluge koju nudimo:",
+  "where": [
+   "/pisani-prijevodi/",
+   "/asistiranje-u-pisanju-teksta/",
+   "/pisanje-dokumentacije-za-studij-i-zaposlenje-u-inozemstvu/",
+   "/pisanje-u-raznim-profesionalnim-podrucjima/",
+   "/marketinski-tekstovi/",
+   "/cesta-pitanja/"
+  ]
+ },
+ {
+  "hr": "nazovite nas na <a href=\"tel:+385981631930\">098 163 19 30</a> ili <a href=\"tel:+385916126784\">091 612 6784</a>,",
+  "where": [
+   "/pisani-prijevodi/",
+   "/asistiranje-u-pisanju-teksta/",
+   "/pisanje-dokumentacije-za-studij-i-zaposlenje-u-inozemstvu/",
+   "/pisanje-u-raznim-profesionalnim-podrucjima/",
+   "/marketinski-tekstovi/",
+   "/cesta-pitanja/"
+  ]
+ },
+ {
+  "hr": "pošaljite nam poruku (SMS, <a href=\"viber://chat?number=%2B385981631930\">Viber</a>, <a href=\"https://wa.me/385981631930\" target=\"_blank\" rel=\"noopener\">WhatsApp</a>),",
+  "where": [
+   "/pisani-prijevodi/",
+   "/asistiranje-u-pisanju-teksta/",
+   "/pisanje-dokumentacije-za-studij-i-zaposlenje-u-inozemstvu/",
+   "/pisanje-u-raznim-profesionalnim-podrucjima/",
+   "/marketinski-tekstovi/",
+   "/cesta-pitanja/"
+  ]
+ },
+ {
+  "hr": "e-poštu: na <a href=\"mailto:info@orbitaprijevodi.com\">info@orbitaprijevodi.com</a> ili <a href=\"mailto:zagreb@orbitaprijevodi.com\">zagreb@orbitaprijevodi.com</a>,",
+  "where": [
+   "/pisani-prijevodi/",
+   "/asistiranje-u-pisanju-teksta/",
+   "/pisanje-dokumentacije-za-studij-i-zaposlenje-u-inozemstvu/",
+   "/pisanje-u-raznim-profesionalnim-podrucjima/",
+   "/marketinski-tekstovi/",
+   "/cesta-pitanja/"
+  ]
+ },
+ {
+  "hr": "putem obrasca na stranici,",
+  "where": [
+   "/pisani-prijevodi/",
+   "/asistiranje-u-pisanju-teksta/",
+   "/pisanje-dokumentacije-za-studij-i-zaposlenje-u-inozemstvu/",
+   "/pisanje-u-raznim-profesionalnim-podrucjima/",
+   "/marketinski-tekstovi/",
+   "/cesta-pitanja/"
+  ]
+ },
+ {
+  "hr": "putem <a href=\"viber://chat?number=%2B385981631930\">Vibera</a>/<a href=\"https://wa.me/385981631930\" target=\"_blank\" rel=\"noopener\">WhatsApp</a>-a na: <a href=\"tel:+385981631930\">098 163 19 30</a> ili <a href=\"tel:+385916126784\">091 612 6784</a>.",
   "where": [
    "/pisani-prijevodi/",
    "/asistiranje-u-pisanju-teksta/",
@@ -2833,6 +2956,12 @@
   ]
  },
  {
+  "hr": "Pošaljite nam detalje Vašeg projekta, a mi šaljemo ponudu.",
+  "where": [
+   "/usmeni-prijevodi/"
+  ]
+ },
+ {
   "hr": "Lektura i korektura tekstova | Orbita prijevodi",
   "where": [
    "/lektoriranje/"
@@ -2903,6 +3032,12 @@
   ]
  },
  {
+  "hr": "Dokument(e) molimo pošaljite u editabilnom elektroničkom obliku.",
+  "where": [
+   "/lektoriranje/"
+  ]
+ },
+ {
   "hr": "Koja je razlika između lekture i korekture?",
   "where": [
    "/lektoriranje/",
@@ -2910,17 +3045,35 @@
   ]
  },
  {
-  "hr": "<strong>Lektura</strong> obuhvaća jezično i stilsko dotjerivanje teksta kako bi bio jasan, tečan i izražajno ujednačen. Pritom se posebna pozornost posvećuje izboru riječi, oblikovanju rečenica te gramatičkoj i pravopisnoj ispravnosti.",
+  "hr": "Lektura obuhvaća jezično i stilsko dotjerivanje teksta kako bi bio jasan, tečan i izražajno ujednačen. Pritom se posebna pozornost posvećuje izboru riječi, oblikovanju rečenica te gramatičkoj i pravopisnoj ispravnosti.",
   "where": [
    "/lektoriranje/",
    "/cesta-pitanja/"
   ]
  },
  {
-  "hr": "<strong>Korektura</strong> je završna provjera teksta kojom se uklanjaju preostale pravopisne, interpunkcijske i tipografske pogreške, najčešće neposredno prije tiska ili objave.",
+  "hr": "Korektura je završna provjera teksta kojom se uklanjaju preostale pravopisne, interpunkcijske i tipografske pogreške, najčešće neposredno prije tiska ili objave.",
   "where": [
    "/lektoriranje/",
    "/cesta-pitanja/"
+  ]
+ },
+ {
+  "hr": "Cijena lekture obračunava se po kartici teksta, a točan iznos dobit ćete u neobvezujućoj ponudi čim pregledamo dokument.",
+  "where": [
+   "/lektoriranje/"
+  ]
+ },
+ {
+  "hr": "Dokument(e) za koji(e) Vam je potrebna lektura trebate obvezno poslati u editabilnom elektroničkom obliku, na jedan od sljedećih načina: e-poštom na <a href=\"mailto:info@orbitaprijevodi.com\">info@orbitaprijevodi.com</a> ili na <a href=\"mailto:zagreb@orbitaprijevodi.com\">zagreb@orbitaprijevodi.com</a>, putem obrasca na stranici, <a href=\"viber://chat?number=%2B385981631930\">Viberom</a> ili <a href=\"https://wa.me/385981631930\" target=\"_blank\" rel=\"noopener\">WhatsAppom</a> na <a href=\"tel:+385981631930\">098 163 19 30</a> ili <a href=\"tel:+385916126784\">091 612 6784</a>.",
+  "where": [
+   "/lektoriranje/"
+  ]
+ },
+ {
+  "hr": "Cijena se obračunava po kartici teksta, a točan iznos dobit ćete u neobvezujućoj ponudi nakon što pregledamo dokument. Dokument(e) za koji(e) Vam je potrebna lektura trebate obvezno poslati u editabilnom elektroničkom obliku, na jedan od sljedećih načina: e-poštom na <a href=\"mailto:info@orbitaprijevodi.com\">info@orbitaprijevodi.com</a> ili na <a href=\"mailto:zagreb@orbitaprijevodi.com\">zagreb@orbitaprijevodi.com</a>, putem obrasca na stranici, <a href=\"viber://chat?number=%2B385981631930\">Viberom</a> ili <a href=\"https://wa.me/385981631930\" target=\"_blank\" rel=\"noopener\">WhatsAppom</a> na <a href=\"tel:+385981631930\">098 163 19 30</a> ili <a href=\"tel:+385916126784\">091 612 6784</a>.",
+  "where": [
+   "/lektoriranje/"
   ]
  },
  {
@@ -2942,7 +3095,7 @@
   ]
  },
  {
-  "hr": "Trebate dokument iz Hrvatske ili ga pripremate za uporabu u inozemstvu? Pomažemo pri predaji zahtjeva i preuzimanju dokumenata te po potrebi organiziramo ovjereni prijevod, nadovjeru i dostavu.",
+  "hr": "Trebate dokument iz Hrvatske ili ga pripremate za uporabu u inozemstvu? Pomažemo prilikom predaje zahtjeva i preuzimanja dokumenata te po potrebi organiziramo ovjereni prijevod, nadovjeru i dostavu.",
   "where": [
    "/ishodenje-dokumenata/",
    "/usluge/",
@@ -2968,7 +3121,7 @@
   ]
  },
  {
-  "hr": "Možemo Vam pomoći ispuniti zahtjev, a ako ustanova to dopušta, predati ga i preuzeti dokument u Vaše ime. Ponekad nam za to trebate dati punomoć. To je pisano dopuštenje kojim nam povjeravate određeni zadatak, primjerice preuzimanje potvrde. Reći ćemo Vam što u punomoći treba pisati, treba li ovjeriti Vaš potpis i morate li neki korak obaviti osobno.",
+  "hr": "Možemo Vam pomoći ispuniti zahtjev, a ako ustanova to dopušta, predati ga i preuzeti dokument u Vaše ime. Ponekad nam za to trebate dati punomoć. To je pisano dopuštenje kojim nam povjeravate određeni zadatak, primjerice preuzimanje potvrde. Reći ćemo Vam što u punomoći treba pisati, treba li ovjeriti Vaš potpis i trebate li neki korak obaviti osobno.",
   "where": [
    "/ishodenje-dokumenata/"
   ]
@@ -2980,13 +3133,7 @@
   ]
  },
  {
-  "hr": "Recimo da imate diplomu, a želite je priložiti prijavi za posao u inozemstvu. Pošaljite nam upute poslodavca. Ako traži ovjereni prijevod, naš sudski tumač može prevesti diplomu i potvrditi da prijevod odgovara izvorniku.",
-  "where": [
-   "/ishodenje-dokumenata/"
-  ]
- },
- {
-  "hr": "Za neke dokumente koji se predaju u inozemstvu traži se i potvrda Apostille. Njome nadležno tijelo potvrđuje vjerodostojnost službenog potpisa i pečata na dokumentu. Provjerit ćemo je li za Vaš dokument potrebna ta ili druga vrsta nadovjere te možemo li je pribaviti za Vas. Zatim možemo dogovoriti dostavu dokumenata na Vašu adresu u Hrvatskoj ili inozemstvu.",
+  "hr": "Za neke dokumente koji se predaju u inozemstvu traži se i potvrda Apostille. Njome nadležno tijelo potvrđuje vjerodostojnost službenog potpisa i pečata na dokumentu. Provjerit ćemo je li za Vaš dokument potrebna ta ili druga vrsta nadovjere te možemo li je pribaviti za Vas. Zatim možemo dogovoriti dostavu dokumenata na Vašu adresu u Hrvatskoj ili inozemstvu. Po potrebi svakako osiguravamo i ovjereni prijevod na traženi jezik.",
   "where": [
    "/ishodenje-dokumenata/"
   ]
@@ -2998,7 +3145,7 @@
   ]
  },
  {
-  "hr": "Napišite nam koji dokument trebate ili već imate, gdje ga predajete i do kada Vam treba. Prije nego što odlučite, dobit ćete ponudu s opisom onoga što možemo obaviti, okvirnim rokom i cijenom. Pristojbe i dostavu navest ćemo zasebno.",
+  "hr": "Napišite nam koji dokument trebate ili već imate, gdje ga predajete i do kada Vam treba. Prije nego što odlučite, dobit ćete ponudu s opisom onoga što za Vas možemo obaviti, okvirnim rokom i cijenom. Pristojbe i dostavu navest ćemo zasebno.",
   "where": [
    "/ishodenje-dokumenata/"
   ]
@@ -3180,7 +3327,7 @@
   ]
  },
  {
-  "hr": "Svi strani državljani mogu koristiti portal e-Građani <strong>ako posjeduju <a href=\"https://porezna-uprava.gov.hr/hr/dodjeljivanje-oib-a/4338\" target=\"_blank\" rel=\"noopener\">Osobni Identifikacijski Broj (OIB)</a></strong>, temeljem kojeg mogu pribaviti jednu od vjerodajnica u Republici Hrvatskoj s <a href=\"https://gov.hr/hr/lista-prihvacenih-vjerodajnica/1792\" target=\"_blank\" rel=\"noopener\">liste prihvaćenih vjerodajnica</a>.Također EU/EEA građani mogu koristiti usluge ukoliko posjeduju neku od vjerodajnica iz EU/EEA država koje su priznate za prekogranično korištenje elektroničkih usluga.",
+  "hr": "Svi strani državljani mogu koristiti portal e-Građani <strong>ako posjeduju <a href=\"https://porezna-uprava.gov.hr/hr/dodjeljivanje-oib-a/4338\" target=\"_blank\" rel=\"noopener\">Osobni Identifikacijski Broj (OIB)</a></strong>, temeljem kojeg mogu pribaviti jednu od vjerodajnica u Republici Hrvatskoj s <a href=\"https://gov.hr/hr/lista-prihvacenih-vjerodajnica/1792\" target=\"_blank\" rel=\"noopener\">liste prihvaćenih vjerodajnica</a>. Također EU/EEA građani mogu koristiti usluge ukoliko posjeduju neku od vjerodajnica iz EU/EEA država koje su priznate za prekogranično korištenje elektroničkih usluga.",
   "where": [
    "/ishodenje-dokumenata/"
   ]
@@ -3518,6 +3665,12 @@
   ]
  },
  {
+  "hr": "Ova usluga obračunava se personalizirano, ovisno o specifičnim potrebama svakog klijenta.",
+  "where": [
+   "/pisanje-u-raznim-profesionalnim-podrucjima/"
+  ]
+ },
+ {
   "hr": "Marketinški i reklamni tekstovi | Orbita prijevodi",
   "where": [
    "/marketinski-tekstovi/"
@@ -3685,7 +3838,7 @@
   ]
  },
  {
-  "hr": "Koliko traje prijevod?",
+  "hr": "Koliko vremena Vam treba za pripremu prijevoda?",
   "where": [
    "/cesta-pitanja/"
   ]
@@ -3703,7 +3856,7 @@
   ]
  },
  {
-  "hr": "Naravno, u našem uredu u Kastvu (Ćikovići 109) ili u Zagrebu (Martićeva ulica 67, na Kvatrić tržnici). Za ponudu i pripremu (ovjerenog) prijevoda nije potrebno dolaziti osobno, dovoljno je poslati fotografiju ili sken dokumen(a)ta.",
+  "hr": "Naravno, u našem uredu u Kastvu (Ćikovići 109) ili u Zagrebu (Martićeva ulica 67, na tržnici Kvatrić). Za ponudu i pripremu (ovjerenog) prijevoda nije potrebno dolaziti osobno, dovoljno je poslati čitljivu fotografiju ili sken svih stranica dokumenta.",
   "where": [
    "/cesta-pitanja/"
   ]
@@ -3805,7 +3958,7 @@
   ]
  },
  {
-  "hr": "2.655 € (20.000 kn), uplaćen u cijelosti",
+  "hr": "2.654,46 € (20.000 kn), uplaćen u cijelosti",
   "where": [
    "/pravne-informacije/"
   ]
@@ -3943,7 +4096,7 @@
   ]
  },
  {
-  "hr": "Imate pravo zatražiti pristup svojim podacima, njihov ispravak ili brisanje, ograničenje obrade i prijenos podataka te uložiti prigovor na obradu. Zahtjev nam možete poslati na info@orbitaprijevodi.com. Ako smatrate da su Vaša prava povrijeđena, možete podnijeti pritužbu Agenciji za zaštitu osobnih podataka (azop.hr).",
+  "hr": "Imate pravo zatražiti pristup svojim podacima, njihov ispravak ili brisanje, ograničenje obrade i prijenos podataka te uložiti prigovor na obradu. Zahtjev nam možete poslati na info@orbitaprijevodi.com.",
   "where": [
    "/zastita-privatnosti/"
   ]
@@ -4004,7 +4157,7 @@
   ]
  },
  {
-  "hr": "Povjerite nam opće i stručne tekstove, rukopise, titlove, internetske stranice i programsku opremu. Na stručnim tekstovima rade prevoditelji koji poznaju područje i njegovu terminologiju, a za engleski, talijanski i slovenski jezik nudimo i rad u CAT alatima.",
+  "hr": "Povjerite nam opće i stručne tekstove, rukopise, titlove, internetske stranice i programsku opremu. Na stručnim tekstovima rade prevoditelji koji poznaju područje i njegovu terminologiju, a za engleski, njemački, talijanski i slovenski jezik nudimo i rad u CAT alatima.",
   "where": [
    "content.js"
   ]

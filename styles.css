@@ -23,7 +23,7 @@ ul, ol { list-style: none; padding: 0; }
 button, input, textarea { font: inherit; color: inherit; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 300; line-height: 1.05; letter-spacing: -0.025em; }
 h1 { font-size: clamp(46px, min(6vw, 11.5vh), 100px); }
-h2 { font-size: clamp(34px, 4.8vw, 68px); max-width: 18ch; }
+h2 { font-size: clamp(30px, 3.9vw, 54px); max-width: 18ch; }
 h1 em, h2 em { font-style: italic; color: var(--accent); }
 .label { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; color: var(--ink-soft); margin-bottom: 22px; }
 .label::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 12px; vertical-align: 2px; }
@@ -546,7 +546,8 @@ mark.todo { background: #ffe58a; color: #5a4300; padding: 1px 6px; border-radius
 
 /* Offer and form sections: light blue instead of near-black (Diana, 7 Nov) */
 .dark { background: #e4eef6; color: var(--ink); }
-.dark .label, .dark .sub { color: var(--ink-soft); }
+.dark .label { color: var(--ink-soft); }
+.dark .sub { color: var(--ink); } /* Diana, 29 Nov: text in the enquiry section black, not grey */
 .dark .quick-lead { color: var(--ink); }
 .dark .contact-row p span { color: var(--ink-soft); }
 .dark .pill-cream { border-color: var(--ink); color: var(--ink); }
@@ -715,7 +716,6 @@ body:not(.subpage) .hero .lp-offices a:hover { color: #fff; border-bottom-color:
 .faq-list li { position: relative; padding: 3px 0 3px 20px; }
 .faq-list li::before { content: ""; position: absolute; left: 2px; top: 0.85em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 .faq-list.dash li::before { content: "-"; width: auto; height: auto; border-radius: 0; background: none; color: var(--accent); top: 3px; left: 3px; font-weight: 600; }
-#usluge .section-head h2 { font-size: clamp(30px, 4.2vw, 60px); }
 
 /* Language menu in the header: flag and code, opens a small list of the five languages */
 .lang-switch { position: relative; flex: none; }
@@ -753,3 +753,20 @@ body:not(.subpage) .hero .lp-offices a:hover { color: #fff; border-bottom-color:
 /* Links to other sites inside answers (e.g. Porezna uprava, gov.hr): blue and underlined, as in Diana's text */
 .faq-item a[href^="https://"]:not([href*="wa.me"]) { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .faq-item a[href^="https://"]:not([href*="wa.me"]):hover { color: var(--accent); }
+
+/* Client names under the testimonials */
+.clients { margin-top: clamp(56px, 7vw, 100px); }
+.clients > .label { margin-bottom: 18px; }
+.client-group { border-top: 1px solid var(--line, rgba(28, 31, 36, 0.14)); }
+.client-group:last-child { border-bottom: 1px solid var(--line, rgba(28, 31, 36, 0.14)); }
+.client-group summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 0; cursor: pointer; list-style: none; font-family: var(--serif); font-weight: 300; font-size: clamp(20px, 1.8vw, 25px); }
+.client-group summary::-webkit-details-marker { display: none; }
+.client-group summary::after { content: "+"; color: var(--accent); font-family: var(--sans, inherit); }
+.client-group[open] summary::after { content: "\2212"; }
+.client-group ul { list-style: none; margin: 0; padding: 0 0 28px; columns: 4 210px; column-gap: 36px; }
+.client-group li { break-inside: avoid; padding: 4px 0; font-size: 14px; line-height: 1.4; color: var(--ink-soft); }
+
+/* Questions in the enquiry form that depend on the chosen service */
+.ask-interp { display: grid; gap: inherit; }
+.ask-interp[hidden], .ask-note[hidden] { display: none; }
+.ask-note { font-size: 15px; color: var(--ink); background: #f3ede2; border-radius: 14px; padding: 12px 16px; }

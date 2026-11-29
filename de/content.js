@@ -12,7 +12,7 @@ const SERVICES = [
     name: "Schriftliche Übersetzungen",
     slug: "pisani-prijevodi",
     short: "Allgemeine Texte und Fachtexte aus allen Bereichen",
-    text: "Vertrauen Sie uns allgemeine Texte und Fachtexte, Manuskripte, Untertitel, Websites und Software an. Fachtexte übernehmen Übersetzer, die das jeweilige Gebiet und seine Terminologie kennen, und für Englisch, Italienisch und Slowenisch bieten wir auch die Arbeit mit CAT-Tools an.",
+    text: "Vertrauen Sie uns allgemeine Texte und Fachtexte, Manuskripte, Untertitel, Websites und Software an. Fachtexte übernehmen Übersetzer, die das jeweilige Gebiet und seine Terminologie kennen, und für Englisch, Deutsch, Italienisch und Slowenisch bieten wir auch die Arbeit mit CAT-Tools an.",
     items: ["Fachtexte und technische Texte", "Websites", "Software", "Untertitel", "Manuskripte"]
   },
   {

@@ -3,7 +3,7 @@
 # one page in 2 hours for the main languages, office hours 9 to 17, phones 24 hours.
 
 LP_PHONE = PHONES[0]  # Rijeka mobile is the main WhatsApp/Viber number on landing pages
-HOURS = "U uredu smo svakim radnim danom od 8-9 do 16-17 sati (ili prema dogovoru), a na mobitel smo Vam dostupni u bilo koje doba dana. Ako dolazite u ured, molimo da se svakako prethodno najavite."
+HOURS = "U uredu smo svakim radnim danom od 8-16 ili od 9-17 sati - ovisno o danu (ili prema dogovoru), a na mobitel smo Vam dostupni u bilo koje doba dana. Ako dolazite u ured, molimo da se svakako prethodno najavite kako bismo točno dogovorili termin."
 
 QUOTES_LP = [
   ("Imali smo dosta obiman tekst za prijevod, korisničke upute i jamstvene listove. Odabrali smo ih po preporuci i jako smo zadovoljni obavljenim poslom.", "Primož Prosen", "Product Manager, Euroton d.o.o."),
@@ -24,11 +24,13 @@ STEPS_TR = [
   ("Vaš prijevod je spreman :-)", "Kraći prijevodi mogu biti gotovi već za 1 do 2 sata, a opsežniji istoga ili sljedećeg dana odmah ujutro. Gotov prijevod šaljemo Vam e-mailom, putem Vibera ili WhatsAppa (ako je potreban samo u elektroničkom obliku) ili ga preuzimate u našem uredu u fizičkom obliku. Naravno, možemo ga poslati i običnom poštom na Vašu adresu. U slučaju hitnoće i isti dan bike expressom (vrijedi za grad Zagreb)."),
 ]
 # Pages for the other languages (all languages, German, Italian) keep the one-hour quote (Diana, 8 Nov)
-STEPS_TR_SLOW = [STEPS_TR[0], (STEPS_TR[1][0], STEPS_TR[1][1].replace("u roku od pola sata", "u roku od sat vremena"))] + STEPS_TR[2:]
+STEPS_TR_SLOW = [STEPS_TR[0], (STEPS_TR[1][0].replace("pola sata", "sat vremena"), STEPS_TR[1][1].replace("u roku od pola sata", "u roku od sat vremena"))] + STEPS_TR[2:]
 # Hero text for the court interpreter pages: Diana's text (31 Oct 2026), shortened by Anja 17 Nov; "> " marks the closing line shown as a quote
 TR_INTRO = ("Trebate prijevod? Riješite to već danas!", [
   "Ponudu dobivate unutar sat vremena, kraći prijevodi gotovi su za 1 do 2 sata, a hitne i opsežnije dokumente isporučujemo isti dan ili sljedeće jutro.",
   "> Vi šaljete dokument, mi se brinemo za sve ostalo!"])
+# All-languages page: the quote deadline and the translation deadline stand apart (Diana, 29 Nov)
+TR_INTRO_SLOW = (TR_INTRO[0], ["Ponudu dobivate unutar sat vremena.", "Kraći prijevodi gotovi su za 1 do 2 sata, a hitne i opsežnije dokumente isporučujemo isti dan ili sljedeće jutro.", TR_INTRO[1][1]])
 TR_STEPS_HEAD = ("Jednostavno do prijevoda", "U tri koraka. Bez nepotrebnih dolazaka.")
 # English, Slovenian and Serbian pages: quote within half an hour, one page in 1 hour (Diana, 7 Nov)
 TR_INTRO_FAST = (TR_INTRO[0], [p.replace("Ponudu dobivate unutar sat vremena", "Ponudu dobivate unutar pola sata") for p in TR_INTRO[1]])
@@ -37,7 +39,7 @@ def faq_tr(lang_same_day, page_hours="2 sata", quote="pola sata"):
     return [
       ("Mogu li prijevod dobiti isti dan?", f"Izuzetno smo fleksibilni i trudimo se svakoj stranci osigurati prijevod u najkraćem mogućem roku. Prijevod dokumenta od jedne stranice, do jedne kartice teksta, za najtraženije jezike (engleski, njemački, talijanski, slovenski i srpski) moguć je i unutar {page_hours} od Vašeg upita. {lang_same_day}"),
       ("Koliko košta prijevod?", f"Cijena ovisi o broju znakova, ovjeri i zahtjevnosti teksta. Obračunava se po kartici teksta od 1800 znakova s razmacima, a ponudu s točnom cijenom šaljemo Vam unutar {quote} od upita."),
-      ("Kako Vam mogu poslati dokument(e)?", "Skenirajte ga ili fotografirajte mobitelom i pošaljite nam ga Viberom, WhatsAppom ili Messengerom, na info@orbitaprijevodi.com ili zagreb@orbitaprijevodi.com, ili ga donesite osobno u ured. Šaljemo ga i običnom poštom. Pazite da je fotografija oštra i da se vidi sav tekst."),
+      ("Kako Vam mogu poslati dokument(e)?", "Skenirajte ga ili fotografirajte mobitelom i pošaljite nam ga Viberom, WhatsAppom ili Messengerom (098 163 19 30, 091 612 6784), na info@orbitaprijevodi.com ili zagreb@orbitaprijevodi.com, ili ga donesite osobno u ured. Šaljemo ga i običnom poštom. Pazite da je fotografija oštra i da se vidi sav tekst."),
       ("Kako ću dobiti gotov prijevod?", "Onako kako Vam najviše odgovara: šaljemo ga e-poštom ili poštom na Vašu kućnu adresu, a možete ga preuzeti i u jednom od naših ureda."),
       ("Kada ste dostupni?", HOURS),
       ("Gdje se nalazite?", "Zagrebački ured nalazi se u Martićevoj 67 na Kvaternikovu trgu, na sjecištu tramvajskih i autobusnih linija, a ako dolazite automobilom, parkirati možete u dvorištu ili u garaži u sklopu zgrade. Riječki ured nalazi se u Kastvu, na adresi Ćikovići 109."),
@@ -105,7 +107,7 @@ LANDINGS = [
     desc="Ovjereni prijevodi sudskih tumača za engleski, njemački, talijanski, slovenski, srpski i sve ostale jezike. Ponuda unutar sat vremena, uredi u Zagrebu i Kastvu.",
     kicker="Ovjereni prijevodi s pečatom", h1=("Sudski tumači ", "za sve jezike"),
     lead="Od engleskog, njemačkog i talijanskog do japanskog i arapskog: ovjereni prijevod na jezik koji Vam treba, uz ponudu unutar sat vremena od upita.",
-    trust=TRUST_TR, steps=STEPS_TR_SLOW, intro=TR_INTRO, steps_head=TR_STEPS_HEAD, chips=("Jezici koje najčešće prevodimo", ["Engleski", "Njemački", "Talijanski", "Slovenski", "Srpski", "Francuski", "Španjolski", "Ruski", "Ukrajinski", "Mađarski", "Arapski", "Kineski", "Japanski"]),
+    trust=TRUST_TR, steps=STEPS_TR_SLOW, intro=TR_INTRO_SLOW, steps_head=TR_STEPS_HEAD, chips=("Jezici koje najčešće prevodimo", ["Engleski", "Njemački", "Talijanski", "Slovenski", "Srpski", "Francuski", "Španjolski", "Ruski", "Ukrajinski", "Mađarski", "Arapski", "Kineski", "Japanski"]),
     sections=[certified_section("traženi", "traženom"),
       ("Široka mreža sudskih tumača", ["Zahvaljujući širokoj mreži iskusnih prevoditelja i ovlaštenih sudskih tumača, pružamo stručne i pouzdane prijevode s/sa i na *više od 30 svjetskih jezika*. Bilo da trebate prijevod na engleski, njemački, talijanski, francuski, španjolski, ruski, ukrajinski, slovenski, srpski ili neki drugi jezik, možete računati na našu stručnost, preciznost i profesionalnost.", "*U slučaju da u Republici Hrvatskoj nema tumača za jezik koji trebate*, osigurat ćemo tumača u inozemstvu i pobrinuti se za kvalitetan prijevod na željeni jezik."], [])],
     faq=faq_tr("Opsežniji prijevod na slovenski ili srpski jezik kod nas možete dobiti isti dan.", quote="sat vremena")),
@@ -126,7 +128,7 @@ LANDINGS = [
   dict(slug="lektura",
     title="Lektura i korektura: akademski radovi, knjige, web | Orbita prijevodi",
     desc="Stručna lektura seminarskih, završnih i diplomskih radova, disertacija, knjiga, internetskih stranica i marketinških tekstova. Lektura jedne stranice već za 2 sata.",
-    kicker="Lektura i korektura", micro="Pošaljite nam tekst i javljamo Vam cijenu i rok, bez obveze.", h1=("Lektura koja tekst čini ", "besprijekornim"),
+    kicker="Lektura i korektura", form_note="Dokument(e) molimo pošaljite u editabilnom elektroničkom obliku.", micro="Pošaljite nam tekst i javljamo Vam cijenu i rok, bez obveze.", h1=("Lektura koja tekst čini ", "besprijekornim"),
     lead="Seminarski, završni i diplomski radovi, disertacije, knjige, internetske stranice ili marketinški tekstovi: pobrinut ćemo se da svaki tekst bude jezično besprijekoran i stilski dotjeran.",
     trust=[("Lekture obavljamo u vrlo kratkim rokovima", ""), ("Vrše ih profesori jezika", ""), ("Za obrazovne institucije izdajemo potvrdu o lekturi", ""), ("Dostupni na mobitel u bilo koje doba dana", "")],
     steps_head=("Put do dotjeranog teksta", "Tri koraka do lekture."),
@@ -194,8 +196,8 @@ def lp_form(d):
     <div class="offer">
       <div class="offer-intro">
         <p class="label">Upit za ponudu</p>
-        <h2>Pošaljite dokument i zatražite ponudu.</h2>
-        <p class="sub">{rich(SEND_PHOTO)}</p>
+        <h2>Pošaljite dokument(e) i zatražite ponudu.</h2>
+        <p class="sub">{rich(d.get("form_note", SEND_PHOTO))}</p>
         <p class="sub">Ponudu dobivate unutar {"sat vremena" if d.get("slow") else "pola sata"}.</p>
       </div>
       {form_html(svc, "../send.php").replace('<form class=', '<form data-quote="sat vremena" class=', 1) if d.get("slow") else form_html(svc, "../send.php")}
@@ -270,7 +272,7 @@ def lp_page(d):
       {office_card("rijeka")}
     </div>
   </section>
-  ''' + cta_band()
+  ''' + cta_band(texts=[])
     bar = f'''<div class="lp-bar">
   <a href="https://wa.me/{n}?text={wa}" target="_blank" rel="noopener">WhatsApp</a>
   <a href="viber://chat?number=%2B{n}">Viber</a>

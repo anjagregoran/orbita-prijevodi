@@ -35,6 +35,7 @@ JS_STRINGS = [
     "Hvala! Upit je poslan, a ponudu ćemo Vam poslati najkasnije unutar ${within}.",
     "pola sata",
     "Slanje trenutačno nije uspjelo. Pošaljite nam dokument na info@orbitaprijevodi.com ili WhatsAppom na 098 163 19 30.",
+    "Usmeno prevođenje", "Lektura i korektura",
     "Kolačići",
     "Pomažu nam vidjeti kako posjetitelji pronalaze stranicu i koliko su uspješni naši oglasi. Analitičke i oglasne kolačiće uključujemo samo uz Vašu privolu.",
     "Više o tome", "Samo nužni", "Prihvaćam sve",

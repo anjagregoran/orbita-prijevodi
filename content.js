@@ -12,7 +12,7 @@ const SERVICES = [
     name: "Pisani prijevodi",
     slug: "pisani-prijevodi",
     short: "Opći i stručni tekstovi iz svih područja",
-    text: "Povjerite nam opće i stručne tekstove, rukopise, titlove, internetske stranice i programsku opremu. Na stručnim tekstovima rade prevoditelji koji poznaju područje i njegovu terminologiju, a za engleski, talijanski i slovenski jezik nudimo i rad u CAT alatima.",
+    text: "Povjerite nam opće i stručne tekstove, rukopise, titlove, internetske stranice i programsku opremu. Na stručnim tekstovima rade prevoditelji koji poznaju područje i njegovu terminologiju, a za engleski, njemački, talijanski i slovenski jezik nudimo i rad u CAT alatima.",
     items: ["Stručni i tehnički tekstovi", "Internetske stranice", "Programska oprema", "Titlovi", "Rukopisi"]
   },
   {
@@ -33,7 +33,7 @@ const SERVICES = [
     name: "Ishođenje dokumenata",
     slug: "ishodenje-dokumenata",
     short: "Zahtjev, prijevod, Apostille i dostava",
-    text: "Trebate dokument iz Hrvatske ili ga pripremate za uporabu u inozemstvu? Pomažemo pri predaji zahtjeva i preuzimanju dokumenata te po potrebi organiziramo ovjereni prijevod, nadovjeru i dostavu.",
+    text: "Trebate dokument iz Hrvatske ili ga pripremate za uporabu u inozemstvu? Pomažemo prilikom predaje zahtjeva i preuzimanja dokumenata te po potrebi organiziramo ovjereni prijevod, nadovjeru i dostavu.",
     items: ["Ishođenje hrvatskih dokumenata za klijente u inozemstvu, primjerice potvrda o nekažnjavanju, rodnih i vjenčanih listova", "Pomoć pri pribavljanju školskih i fakultetskih potvrda za posao ili studij", "Pomoć tvrtkama pri pribavljanju izvadaka iz sudskog registra za poslovanje u inozemstvu", "Pomoć pri ispunjavanju zahtjeva i upute za sastavljanje punomoći", "Predaja zahtjeva i preuzimanje dokumenata u Vaše ime kada to ustanova dopušta", "Apostille i druge nadovjere za klijente koji žive u drugom gradu ili državi", "Ovjereni prijevod dokumenta i, po potrebi, priloženih ovjera", "Dostava izvornika i ovjerenih prijevoda u Hrvatskoj i inozemstvu"]
   },
   {

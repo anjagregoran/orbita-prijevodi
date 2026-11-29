@@ -37,3 +37,9 @@ document.querySelectorAll(".lp-slider").forEach((box) => {
 // Language menu in the header: close it when clicking elsewhere or pressing Escape
 document.addEventListener("click", (e) => { document.querySelectorAll(".lang-switch[open]").forEach((d) => { if (!d.contains(e.target)) d.open = false; }); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".lang-switch[open]").forEach((d) => { d.open = false; }); });
+
+// Remember which service the visitor came from, so the enquiry form on the home page asks the right questions
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("[data-svc]");
+  if (a) try { sessionStorage.setItem("orbitaSvc", a.dataset.svc); } catch {}
+});

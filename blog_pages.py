@@ -80,12 +80,12 @@ if posts:
 else:
     listing = '''<div class="blog-empty">
       <h2>Prvi članci stižu uskoro</h2>
-      <p>Pripremamo praktične vodiče o ovjerenim prijevodima, apostilleu i dokumentima za inozemstvo, i ponešto o jezicima. Dok ih ne objavimo, odgovore na najčešća pitanja pronaći ćete na stranici Česta pitanja.</p>
+      <p>Pripremamo praktične vodiče o ovjerenim prijevodima, potvrdi Apostille, dokumentima za inozemstvo, kao i korisne informacije o jezicima. Dok ih ne objavimo, odgovore na najčešća pitanja pronaći ćete na stranici Česta pitanja.</p>
       <a class="pill pill-line" href="../cesta-pitanja/">Česta pitanja</a>
     </div>'''
 ld = {"@context": "https://schema.org", "@graph": [crumbs_ld([("Početna", ""), ("Blog", path)])]}
 html_out = (head("Blog: savjeti o prijevodima, ovjerama i dokumentima | Orbita prijevodi", "Praktični savjeti o ovjerenim prijevodima, apostilleu i dokumentima za inozemstvo te zanimljivosti o jezicima, iz svakodnevnog rada prevoditeljske agencije Orbita.", path, ld)
-    + NAV + "<main>\n  " + page_hero([("Početna", "../"), ("Blog", None)], ("Savjeti iz ", "prevoditeljskog ureda"), "Praktični vodiči za dokumente, prijevode i ovjere, i ponešto o jezicima, iz našeg svakodnevnog rada.")
+    + NAV + "<main>\n  " + page_hero([("Početna", "../"), ("Blog", None)], ("Savjeti iz ", "prevoditeljskog ureda"), "Praktični vodiči i savjeti vezani uz naše usluge nadahnuti našim svakodnevnim radom kao i odgovori na česta pitanja uz poneku jezičnu zanimljivost iz naše svakodnevne prakse.")
     + f'''  <section class="section">
     {listing}
   </section>

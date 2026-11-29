@@ -12,7 +12,7 @@ const SERVICES = [
     name: "Written translations",
     slug: "pisani-prijevodi",
     short: "General and specialist texts from every field",
-    text: "Entrust us with general and specialist texts, manuscripts, subtitles, websites and software. Specialist texts are handled by translators who know the field and its terminology, and for English, Italian and Slovenian we also offer work in CAT tools.",
+    text: "Entrust us with general and specialist texts, manuscripts, subtitles, websites and software. Specialist texts are handled by translators who know the field and its terminology, and for English, German, Italian and Slovenian we also offer work in CAT tools.",
     items: ["Specialist and technical texts", "Websites", "Software", "Subtitles", "Manuscripts"]
   },
   {

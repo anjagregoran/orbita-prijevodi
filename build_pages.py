@@ -8,7 +8,7 @@ import json, os, html, re
 from urllib.parse import quote
 
 SITE = "https://www.orbitaprijevodi.com"
-V = "141"  # bump together with ?v= in index.html
+V = "143"  # bump together with ?v= in index.html
 
 BLOG_NAV = '\n    <a href="../blog/">Blog</a>'
 BLOG_LI = '<li><a href="../blog/">Blog</a></li>'
@@ -16,16 +16,19 @@ BLOG_LI = '<li><a href="../blog/">Blog</a></li>'
 PHONES = [("Rijeka", "098 163 19 30", "385981631930"), ("Zagreb", "091 612 6784", "385916126784")]
 WA_TEXT = quote("Poštovani, šaljem fotografije dokumenta za ponudu prijevoda.")
 AVAILABLE = "U vezi s prijevodima i ostalim našim uslugama možete s nama stupiti u kontakt u bilo koje doba pozivom ili slanjem SMS, Viber ili WhatsApp poruke ili e-pošte."
-PRICE = "Cijena se obračunava po kartici teksta, a točan iznos dobit ćete u neobvezujućoj ponudi čim izvršimo uvid u dokument."
+PRICE = "Cijena se obračunava po kartici teksta, a točan iznos dobit ćete u neobvezujućoj ponudi nakon što pregledamo dokument."
 SEND_PHOTO = "Dokument možete skenirati ili fotografirati mobitelom. Ako ga fotografirate, položite ga na ravnu površinu i fotografirajte odozgo, pazeći da fotografija bude oštra i da sav tekst bude jasno vidljiv (čitljiv)."
+
+# Diana's wording for proofreading (29 Nov 2026)
+EDITABLE = "Dokument(e) za koji(e) Vam je potrebna lektura trebate obvezno poslati u editabilnom elektroničkom obliku, na jedan od sljedećih načina: e-poštom na info@orbitaprijevodi.com ili na zagreb@orbitaprijevodi.com, putem obrasca na stranici, Viberom ili WhatsAppom na 098 163 19 30 ili 091 612 6784."
 
 # Questions that fit on almost every page
 Q_SEND = ("Kako Vam mogu poslati dokument(e)?", f"E-poštom na info@orbitaprijevodi.com ili na zagreb@orbitaprijevodi.com, putem obrasca na stranici, Viberom ili WhatsAppom na 098 163 19 30 ili 091 612 6784, ili ga možete donijeti osobno u jedan od naših ureda. {SEND_PHOTO}")
-Q_PRICE = ("Kako se obračunava cijena?", "Cijena (ovjerenog) pisanog prijevoda obračunava se po kartici teksta, a točan iznos dobit ćete u neobvezujućoj ponudi čim izvršimo uvid u dokument. Cijena usmenog prevođenja obračunava se za svaki započeti sat, a tome se pridodaje i cijena tehničke opreme, ako je klijent zatraži. Ostale usluge obračunavaju se personalizirano, ovisno o potrebama svakog klijenta.")
+Q_PRICE = ("Kako se obračunava cijena?", "Cijena (ovjerenog) pisanog prijevoda obračunava se po kartici teksta, a točan iznos dobit ćete u neobvezujućoj ponudi nakon što pregledamo dokument. Cijena usmenog prevođenja obračunava se za svaki započeti sat, a tome se pridodaje i cijena tehničke opreme, ako je klijent zatraži. Ostale usluge obračunavaju se personalizirano, ovisno o potrebama svakog klijenta.")
 Q_LANG = ("Na koje jezike prevodite?", "Prevodimo s/na više od 30 jezika, od engleskog, njemačkog, talijanskog i slovenskog do japanskog, kineskog i arapskog. Ako sudskog tumača, odnosno prevoditelja nema u Republici Hrvatskoj, osigurat ćemo ga u inozemstvu.")
-Q_WHEN = ("Kada ste dostupni?", "Slobodno nas u bilo koje doba kontaktirajte u vezi s prijevodom ili nam pošaljite poruku (SMS, Viber, WhatsApp) ili e-poštu: na info@orbitaprijevodi.com ili zagreb@orbitaprijevodi.com, putem obrasca na stranici, ili Viberom i WhatsAppom na 098 163 19 30 ili 091 612 6784.")
+Q_WHEN = ("Kada ste dostupni?", "Slobodno nas u bilo koje doba kontaktirajte u vezi bilo koje usluge koju nudimo:\n• nazovite nas na 098 163 19 30 ili 091 612 6784,\n• pošaljite nam poruku (SMS, Viber, WhatsApp),\n• e-poštu: na info@orbitaprijevodi.com ili zagreb@orbitaprijevodi.com,\n• putem obrasca na stranici,\n• putem Vibera/WhatsApp-a na: 098 163 19 30 ili 091 612 6784.")
 Q_CERT = ("Što je ovjereni prijevod?", "Ovjereni prijevod izrađuje sudski tumač, osoba s diplomom, izvrsnim poznavanjem stranog jezika i položenim ispitom za sudskog tumača, koju imenuje ministar nadležan za poslove pravosuđa u Republici Hrvatskoj. Prijevod se uvezuje s izvornim dokumentom ili njegovom (ovjerenom) preslikom, a tumač pečatom i potpisom jamči da je istovjetan izvorniku.")
-Q_ORIGINAL = ("Trebam li donijeti original dokumenta?", "Za ponudu je dovoljna jasna fotografija ili sken dokumenta. Prijevod se zatim uvezuje s originalom ili ovjerenom kopijom (koje donosite na uvez prilikom preuzimanja prijevoda), odnosno običnom preslikom (elektroničkom verzijom dokumenta), ovisno o tome što traži institucija kojoj ga predajete.")
+Q_ORIGINAL = ("Trebam li donijeti original dokumenta?", "Za ponudu je dovoljna jasna fotografija ili sken dokumenta. Prijevod se zatim uvezuje s originalom ili ovjerenom kopijom (koje donosite na uvez prilikom preuzimanja prijevoda), odnosno običnom preslikom (elektroničkom verzijom dokumenta), ovisno o tome što traži institucija kojoj ga predajete. Ako ste na udaljenoj lokaciji, sve možemo obaviti i putem pošte tako da uvežemo s kopijom (koju nam pošaljete u elektroničkom obliku) ili nam poštom pošaljete original (ako je nužno potreban uvez s originalom), a ovjereni uvezani prijevod potom šaljemo na Vašu adresu u Hrvatskoj ili inozemstvu.")
 
 SERVICES = [
   dict(slug="ovjereni-prijevodi", name="Ovjereni prijevodi",
@@ -63,7 +66,7 @@ SERVICES = [
       "Usmeno prevođenje iznimno je zahtjevno i mogu ga obavljati samo specijalizirane osobe s velikim iskustvom i iznimnim poznavanjem jezika.",
       "Prijevod izgovorene riječi na Vašim poslovnim sastancima, seminarima, simpozijima, međunarodnim i tiskovnim konferencijama, prezentacijama, sajmovima, sjednicama nadzornih odbora, pregovorima, državnim protokolima ili godišnjim skupštinama prepustite našim usmenim prevoditeljima.",
     ],
-    price="Cijena se obračunava po svakom započetom satu prevođenja, a konačnu ponudu, kojoj možemo dodati i osiguravanje cjelokupne potrebne tehničke opreme, pripremamo nakon što se upoznamo s Vašim potrebama i zahtjevima.", photo=False,
+    price="Cijena se obračunava po svakom započetom satu prevođenja, a konačnu ponudu, kojoj možemo dodati i osiguravanje cjelokupne potrebne tehničke opreme, pripremamo nakon što se upoznamo s Vašim potrebama i zahtjevima.", photo=False, cta_head="Pošaljite nam detalje Vašeg projekta, a mi šaljemo ponudu.",
     items=["Konferencije i seminari", "Poslovni sastanci i pregovori", "Sajmovi i prezentacije", "Sjednice i godišnje skupštine", "Javni bilježnik i sud", "Prevođenje uz pratnju"],
     faq=[("Koja je razlika između simultanog i konsekutivnog prevođenja?", "Kod *simultanog prevođenja* prevoditelj prenosi poruku na drugi jezik gotovo istodobno s govornikom, najčešće iz prevoditeljske kabine uz pomoć posebne opreme. Ova vrsta prevođenja idealna je za konferencije, kongrese i veća međunarodna događanja.\n\nKod *konsekutivnog prevođenja* govornik izlaže dio po dio, a prevoditelj prenosi njegove riječi tijekom stanki. Takav način prevođenja osobito je prikladan za poslovne sastanke, pregovore i postupke pred javnim bilježnikom.\n\n*Šaptano prevođenje* posebna je vrsta simultanog prevođenja pri kojoj prevoditelj tihim glasom prevodi izravno jednoj ili dvjema osobama, bez potrebe za posebnom opremom."), ("Kako rezervirati prevoditelja?", f"Javite nam datum, mjesto, trajanje, jezike i vrstu događaja, a mi ćemo Vam poslati ponudu. {AVAILABLE}"), Q_LANG]),
   dict(slug="lektoriranje", name="Lektura i korektura",
@@ -78,23 +81,25 @@ SERVICES = [
       "Također vršimo hitne lekture završnih, diplomskih i doktorskih radova uz priloženu službenu potvrdu o obavljenoj lekturi stručne osobe koju zahtijevaju visoka učilišta u Republici Hrvatskoj.",
     ],
     items=["Lektura izvornih tekstova", "Pregled prijevoda", "Korektura prije tiska"],
-    faq=[("Koja je razlika između lekture i korekture?", "*Lektura* obuhvaća jezično i stilsko dotjerivanje teksta kako bi bio jasan, tečan i izražajno ujednačen. Pritom se posebna pozornost posvećuje izboru riječi, oblikovanju rečenica te gramatičkoj i pravopisnoj ispravnosti.\n\n*Korektura* je završna provjera teksta kojom se uklanjaju preostale pravopisne, interpunkcijske i tipografske pogreške, najčešće neposredno prije tiska ili objave."), Q_PRICE, Q_SEND]),
+    faq=[("Koja je razlika između lekture i korekture?", "Lektura obuhvaća jezično i stilsko dotjerivanje teksta kako bi bio jasan, tečan i izražajno ujednačen. Pritom se posebna pozornost posvećuje izboru riječi, oblikovanju rečenica te gramatičkoj i pravopisnoj ispravnosti.\n\nKorektura je završna provjera teksta kojom se uklanjaju preostale pravopisne, interpunkcijske i tipografske pogreške, najčešće neposredno prije tiska ili objave."),
+      ("Kako se obračunava cijena?", "Cijena lekture obračunava se po kartici teksta, a točan iznos dobit ćete u neobvezujućoj ponudi čim pregledamo dokument."),
+      ("Kako Vam mogu poslati dokument(e)?", EDITABLE)],
+    cta_paras=[f"{PRICE} {EDITABLE}", AVAILABLE], aside_note="Dokument(e) molimo pošaljite u editabilnom elektroničkom obliku."),
   # Diana's text (email 20 Nov 2026, Orbita_pribavljanje_i_priprema_dokumenata.docx), kept word for word; "## " = subheading, "-> " = button
   dict(slug="ishodenje-dokumenata", name="Ishođenje dokumenata",
     title="Ishođenje dokumenata, Apostille i dostava | Orbita prijevodi",
     desc="Pomažemo pri predaji zahtjeva i preuzimanju dokumenata iz Hrvatske te organiziramo ovjereni prijevod, nadovjeru (Apostille) i dostavu u Hrvatskoj i inozemstvu.",
     h1=("Ishođenje ", "dokumenata"),
-    lead="Trebate dokument iz Hrvatske ili ga pripremate za uporabu u inozemstvu? Pomažemo pri predaji zahtjeva i preuzimanju dokumenata te po potrebi organiziramo ovjereni prijevod, nadovjeru i dostavu.",
+    lead="Trebate dokument iz Hrvatske ili ga pripremate za uporabu u inozemstvu? Pomažemo prilikom predaje zahtjeva i preuzimanja dokumenata te po potrebi organiziramo ovjereni prijevod, nadovjeru i dostavu.",
     body=[
       "Trebate dokument iz Hrvatske, a živite u drugom gradu ili u inozemstvu? Možda Vam treba rodni list za sklapanje braka ili potvrda s fakulteta za novog poslodavca. Javite se našem sjedištu u Kastvu ili uredu u Zagrebu. Provjerit ćemo gdje možete dobiti dokument, morate li doći osobno i što možemo obaviti za Vas.",
       "## Ako tek trebate pribaviti dokument",
       "Za početak je dovoljno opisati za što Vam dokument treba. Ako ne znate njegov točan naziv, slobodno nam proslijedite poruku ili popis koji ste dobili. Provjerit ćemo kome se šalje zahtjev, što treba priložiti i može li se sve riješiti na daljinu.",
-      "Možemo Vam pomoći ispuniti zahtjev, a ako ustanova to dopušta, predati ga i preuzeti dokument u Vaše ime. Ponekad nam za to trebate dati punomoć. To je pisano dopuštenje kojim nam povjeravate određeni zadatak, primjerice preuzimanje potvrde. Reći ćemo Vam što u punomoći treba pisati, treba li ovjeriti Vaš potpis i morate li neki korak obaviti osobno.",
+      "Možemo Vam pomoći ispuniti zahtjev, a ako ustanova to dopušta, predati ga i preuzeti dokument u Vaše ime. Ponekad nam za to trebate dati punomoć. To je pisano dopuštenje kojim nam povjeravate određeni zadatak, primjerice preuzimanje potvrde. Reći ćemo Vam što u punomoći treba pisati, treba li ovjeriti Vaš potpis i trebate li neki korak obaviti osobno.",
       "## Ako dokument već imate",
-      "Recimo da imate diplomu, a želite je priložiti prijavi za posao u inozemstvu. Pošaljite nam upute poslodavca. Ako traži ovjereni prijevod, naš sudski tumač može prevesti diplomu i potvrditi da prijevod odgovara izvorniku.",
-      "Za neke dokumente koji se predaju u inozemstvu traži se i potvrda Apostille. Njome nadležno tijelo potvrđuje vjerodostojnost službenog potpisa i pečata na dokumentu. Provjerit ćemo je li za Vaš dokument potrebna ta ili druga vrsta nadovjere te možemo li je pribaviti za Vas. Zatim možemo dogovoriti dostavu dokumenata na Vašu adresu u Hrvatskoj ili inozemstvu.",
+      "Za neke dokumente koji se predaju u inozemstvu traži se i potvrda Apostille. Njome nadležno tijelo potvrđuje vjerodostojnost službenog potpisa i pečata na dokumentu. Provjerit ćemo je li za Vaš dokument potrebna ta ili druga vrsta nadovjere te možemo li je pribaviti za Vas. Zatim možemo dogovoriti dostavu dokumenata na Vašu adresu u Hrvatskoj ili inozemstvu. Po potrebi svakako osiguravamo i ovjereni prijevod na traženi jezik.",
       "## Što poslati za ponudu?",
-      "Napišite nam koji dokument trebate ili već imate, gdje ga predajete i do kada Vam treba. Prije nego što odlučite, dobit ćete ponudu s opisom onoga što možemo obaviti, okvirnim rokom i cijenom. Pristojbe i dostavu navest ćemo zasebno.",
+      "Napišite nam koji dokument trebate ili već imate, gdje ga predajete i do kada Vam treba. Prije nego što odlučite, dobit ćete ponudu s opisom onoga što za Vas možemo obaviti, okvirnim rokom i cijenom. Pristojbe i dostavu navest ćemo zasebno.",
       "-> Pošaljite upit",
     ],
     price=None, photo=False,
@@ -106,7 +111,7 @@ SERVICES = [
       ("Trebam li Vam dati punomoć?", "Ako zahtjev predajemo ili dokument preuzimamo u Vaše ime, ustanova može zatražiti pisanu punomoć. Prije potpisivanja punomoći dobit ćete upute što u njoj treba navesti, je li potrebno ovjeriti potpis i trebate li nam poslati izvornik."),
       ("Koji dokument mi je potreban ako u inozemstvu traže „potvrdu o nekažnjavanju”?", "U praksi se pod pojmom „potvrda o nekažnjavanju” u Hrvatskoj najčešće misli na dvije različite isprave:\n\n1. Uvjerenje da se ne vodi kazneni postupak\n• Tko izdaje: Općinski sudovi (ili putem sustava e-Građani).\n• Što dokazuje: Da se protiv vas trenutačno ne vodi kazneni postupak za kaznena djela koja se progone po službenoj dužnosti (nema pravomoćnog rješenja o istrazi, potvrđene optužnice, kaznenog naloga ni nepravomoćne presude).\n• Kada se traži: Najčešće pri zapošljavanju, natječajima i sličnim postupcima.\n\n2. Potvrda / uvjerenje iz kaznene evidencije\n• Tko izdaje: Ministarstvo pravosuđa, uprave i digitalne transformacije.\n• Što dokazuje: Da niste pravomoćno osuđivani za kaznena djela.\n• Kada se traži: Često za potrebe u inozemstvu (uz propisane obrasce i ovjere) te u postupcima gdje se provjerava ranija pravomoćna osuđivanost\n\n~(Napomena: sudovi izdaju i uvjerenje da se ne vodi prekršajni postupak, što je zasebna isprava od kaznenog postupka i kaznene evidencije.)~"),
       ("Mogu li potvrdu iz kaznene evidencije pribaviti putem sustava e-Građani?", "Da. Ako imate pristup sustavu e-Građani, potvrdu u elektroničkom obliku možete zatražiti i sami, a izdavanje je potpuno besplatno. Nadovjera potvrdom Apostille moguća je samo na ispravi izdanoj u papirnatom obliku, potpisanoj od ovlaštenog službenika i ovjerenoj službenim pečatom. Ako je za Vaš slučaj potrebna potvrda Apostille, papirnatu potvrdu s potpisom i pečatom trebate zatražiti u sjedištu Ministarstva pravosuđa, uprave i digitalne transformacije. Treba također imati na umu da za određene javne isprave koje se koriste unutar Europske unije, kao i u državama s kojima Hrvatska ima odgovarajuće međunarodne ugovore, Apostille nije potreban."),
-      ("Ako nisam hrvatski državljanin, mogu li koristiti portal e-Građani?", "Svi strani državljani mogu koristiti portal e-Građani *ako posjeduju [Osobni Identifikacijski Broj (OIB)](https://porezna-uprava.gov.hr/hr/dodjeljivanje-oib-a/4338)*, temeljem kojeg mogu pribaviti jednu od vjerodajnica u Republici Hrvatskoj s [liste prihvaćenih vjerodajnica](https://gov.hr/hr/lista-prihvacenih-vjerodajnica/1792).Također EU/EEA građani mogu koristiti usluge ukoliko posjeduju neku od vjerodajnica iz EU/EEA država koje su priznate za prekogranično korištenje elektroničkih usluga."),
+      ("Ako nisam hrvatski državljanin, mogu li koristiti portal e-Građani?", "Svi strani državljani mogu koristiti portal e-Građani *ako posjeduju [Osobni Identifikacijski Broj (OIB)](https://porezna-uprava.gov.hr/hr/dodjeljivanje-oib-a/4338)*, temeljem kojeg mogu pribaviti jednu od vjerodajnica u Republici Hrvatskoj s [liste prihvaćenih vjerodajnica](https://gov.hr/hr/lista-prihvacenih-vjerodajnica/1792). Također EU/EEA građani mogu koristiti usluge ukoliko posjeduju neku od vjerodajnica iz EU/EEA država koje su priznate za prekogranično korištenje elektroničkih usluga."),
       ("Treba li mi Apostille ili prijevod za predaju dokumenta u inozemstvu?", "Ovisi o dokumentu, državi i ustanovi kojoj ga predajete. Primjerice, ako ste hrvatski državljanin i španjolskom javnom tijelu predajete hrvatsku potvrdu da niste osuđivani, Apostille nije potreban. Potreba za nadovjerom potvrdom Apostille i/ili prijevodom dokumenta ovisi o državi u kojoj će se dokument koristiti te o zahtjevima nadležnog inozemnog tijela kojem se dokument predaje.\n\n- Države članice Europske unije: za javne isprave obuhvaćene Uredbom (EU) 2016/1191 nadovjera potvrdom Apostille nije potrebna. U određenim slučajevima višejezični standardni obrazac može zamijeniti ovjereni prijevod.\n- Države potpisnice Haške konvencije: može biti potrebna nadovjera potvrdom Apostille, osim ako je međunarodnim ugovorom propisano drukčije.\n- Ostale države: može biti potreban postupak pune legalizacije isprave.\n- Prijevod dokumenta: ako inozemno tijelo zahtijeva ovjereni prijevod, potrebno ga je pribaviti kod ovlaštenog sudskog tumača.\n\nNapomena: prije podnošenja zahtjeva za izdavanje dokumenta preporučuje se provjeriti kod inozemnog tijela kojem se dokument predaje je li potrebna nadovjera potvrdom Apostille, ovjereni prijevod ili oboje.\n\nViše informacija dostupno je na mrežnim stranicama Ministarstva vanjskih i europskih poslova."),
       ("Dokument već imam. Možete li za mene pribaviti samo Apostille u drugom gradu?", "Naravno, možemo organizirati i samo taj dio postupka. Pošaljite nam presliku dokumenta iz koje se vidi tko ga je izdao te navedite državu u kojoj ćete ga upotrijebiti. Provjerit ćemo koje je tijelo nadležno i s Vama dogovoriti dostavu izvornika ako je potreban."),
       ("Možete li mi poslati izvornik i prijevod na kućnu adresu?", "Izvornik i ovjereni prijevod možemo zajedno poslati poštom ili kurirskom službom na bilo koju adresu u Hrvatskoj ili inozemstvu. Način slanja i trošak dostave dogovorit ćemo s Vama unaprijed."),
@@ -151,7 +156,7 @@ SERVICES = [
     ],
     price="Cjenovna ponuda priprema se nakon izvršenog detaljnog uvida u Vaše specifične potrebe.", photo=False,
     items=["Znanstveni i stručni radovi", "Opis metodologije i rezultata", "Molbe i prijave", "Mentorstvo u pisanju"],
-    faq=[Q_SEND, Q_PRICE, Q_WHEN]),
+    faq=[Q_SEND, ("Kako se obračunava cijena?", "Ova usluga obračunava se personalizirano, ovisno o specifičnim potrebama svakog klijenta."), Q_WHEN]),
   dict(slug="marketinski-tekstovi", name="Marketinški tekstovi",
     title="Marketinški i reklamni tekstovi | Orbita prijevodi",
     desc="Pisanje i prijevod marketinških tekstova za tisak, radio, televiziju i internet: reklame, brošure, katalozi, pozivnice i cjenici. Rijeka, Kastav i Zagreb.",
@@ -193,7 +198,7 @@ OFFICES = {
     phones=[("+385 98 163 19 30", "+385981631930"), ("+385 51 223 932", "+38551223932")], email="info@orbitaprijevodi.com",
     map="https://www.google.com/maps/search/?api=1&query=%C4%86ikovi%C4%87i+109+Kastav"),
   "zagreb": dict(label="Ured u Zagrebu", street="Martićeva ulica 67", city="10000 Zagreb",
-    note="Poslovna zgrada na Kvatrić tržnici, 2. kat (na kojem se nalazi i kafić), staklena vrata preko puta lifta na kojima piše Orbita.",
+    note="Poslovna zgrada smještena uz tržnicu Kvatrić, 2. kat (na kojem se nalazi i kafić), staklena vrata preko puta lifta na kojima piše Orbita.",
     phones=[("+385 91 612 6784", "+385916126784"), ("+385 1 2018 053", "+38512018053")], email="zagreb@orbitaprijevodi.com",
     map="https://www.google.com/maps/search/?api=1&query=Marti%C4%87eva+ulica+67+Zagreb"),
 }
@@ -207,19 +212,19 @@ CITIES = [
     body=[
       "Nudimo ovjerene prijevode sudskih tumača, obične pisane prijevode, sve vrste usmenog prevođenja te lekturu, s/na više od 30 jezika.",
       "Najčešće prevodimo službene dokumente, poput svjedodžbi, diploma, rodnih i vjenčanih listova, radnih dozvola, izvadaka iz sudskog registra i medicinskih nalaza, ali i ugovore, upute i stručne tekstove za poslovne subjekte.",
-      "Cijena se obračunava po kartici teksta, a točan iznos dobit ćete u neobvezujućoj ponudi čim izvršimo uvid u dokument(e). U vezi s prijevodom možete u bilo koje doba stupiti s nama u kontakt telefonski ili nam poslati poruku (SMS, Viber, WhatsApp) ili e-poštu.",
+      "Cijena se obračunava po kartici teksta, a točan iznos dobit ćete u neobvezujućoj ponudi nakon što pregledamo dokument(e). U vezi s prijevodom možete u bilo koje doba stupiti s nama u kontakt telefonski ili nam poslati poruku (SMS, Viber, WhatsApp) ili e-poštu.",
       SEND_PHOTO,
       "Ako se ne nalazite u Rijeci ili bližoj okolici, odnosno ne planirate dolazak u Rijeku, sve možemo obaviti putem pošte. Ako je potreban uvez prijevoda s originalom, možete nam ga poslati običnom poštom na našu adresu, u protivnom možemo prijevod uvezati i s elektroničkom verzijom dokumenta, odnosno s kopijom te uvezani ovjereni prijevod poslati na Vašu adresu.",
     ]),
   dict(slug="prijevodi-zagreb", office="zagreb", name="Zagreb", za="za Zagreb", u="u Zagrebu", biz="Orbita prijevodi, ured u Zagrebu",
     title="Prijevodi i sudski tumači u Zagrebu | Orbita prijevodi",
-    desc="Ovjereni prijevodi sudskih tumača, pisani i usmeni prijevodi te lektura u Zagrebu. Ured u Martićevoj ulici 67, na Kvatrić tržnici. Dokument pošaljite i Viberom ili WhatsAppom.",
+    desc="Ovjereni prijevodi sudskih tumača, pisani i usmeni prijevodi te lektura u Zagrebu. Ured u Martićevoj ulici 67, na tržnici Kvatrić. Dokument pošaljite i Viberom ili WhatsAppom.",
     h1=("Prijevodi i sudski tumači ", "u Zagrebu"),
-    lead="Naš zagrebački ured nalazi se u Martićevoj ulici 67, na Kvatrić tržnici, a dokumente nam možete poslati i bez dolaska, e-poštom, Viberom ili WhatsAppom.",
+    lead="Naš zagrebački ured nalazi se u Martićevoj ulici 67, na tržnici Kvatrić, a dokumente nam možete poslati i bez dolaska, e-poštom, Viberom ili WhatsAppom.",
     body=[
       "Nudimo ovjerene prijevode sudskih tumača, obične pisane prijevode, sve vrste usmenog prevođenja te lekturu, s/na više od 30 jezika.",
       "Najčešće prevodimo službene dokumente, poput svjedodžbi, diploma, rodnih i vjenčanih listova, radnih dozvola, izvadaka iz sudskog registra i medicinskih nalaza, ali i ugovore, upute i stručne tekstove za poslovne subjekte.",
-      "Cijena se obračunava po kartici teksta, a točan iznos dobit ćete u neobvezujućoj ponudi čim izvršimo uvid u dokument(e). U vezi s prijevodom možete u bilo koje doba stupiti s nama u kontakt telefonski ili nam poslati poruku (SMS, Viber, WhatsApp) ili e-poštu.",
+      "Cijena se obračunava po kartici teksta, a točan iznos dobit ćete u neobvezujućoj ponudi nakon što pregledamo dokument(e). U vezi s prijevodom možete u bilo koje doba stupiti s nama u kontakt telefonski ili nam poslati poruku (SMS, Viber, WhatsApp) ili e-poštu.",
       SEND_PHOTO,
       "Ako se ne nalazite u Zagrebu ili bližoj okolici, odnosno ne planirate dolazak u Zagreb, sve možemo obaviti putem pošte. Ako je potreban uvez prijevoda s originalom, možete nam ga poslati običnom poštom na našu adresu, u protivnom možemo prijevod uvezati i s elektroničkom verzijom dokumenta, odnosno s kopijom te uvezani ovjereni prijevod poslati na Vašu adresu.",
     ]),
@@ -227,8 +232,8 @@ CITIES = [
 
 ALL_FAQ = [Q_CERT, Q_SEND, Q_PRICE, Q_LANG, Q_WHEN,
   Q_ORIGINAL,
-  ("Koliko traje prijevod?", "U mogućnosti smo dostaviti veće količine prijevoda u vrlo kratkom roku."),
-  ("Mogu li dokument predati osobno?", "Naravno, u našem uredu u Kastvu (Ćikovići 109) ili u Zagrebu (Martićeva ulica 67, na Kvatrić tržnici). Za ponudu i pripremu (ovjerenog) prijevoda nije potrebno dolaziti osobno, dovoljno je poslati fotografiju ili sken dokumen(a)ta."),
+  ("Koliko vremena Vam treba za pripremu prijevoda?", "U mogućnosti smo dostaviti veće količine prijevoda u vrlo kratkom roku."),
+  ("Mogu li dokument predati osobno?", "Naravno, u našem uredu u Kastvu (Ćikovići 109) ili u Zagrebu (Martićeva ulica 67, na tržnici Kvatrić). Za ponudu i pripremu (ovjerenog) prijevoda nije potrebno dolaziti osobno, dovoljno je poslati čitljivu fotografiju ili sken svih stranica dokumenta."),
   SERVICES[2]["faq"][0], SERVICES[3]["faq"][0]]
 
 e = html.escape
@@ -320,7 +325,8 @@ def offices_strip():
         cells += f'''<div><strong>{city}</strong><span>{o["street"]}, {o["city"]}</span><a href="tel:+{no}">{mob}</a><a href="mailto:{o["email"]}">{o["email"]}</a></div>'''
     return f'<div class="lp-offices" aria-label="Naši uredi">{cells}</div>'
 
-def page_hero(crumbs, h1, lead, extra="", photo=None):
+def page_hero(crumbs, h1, lead, extra="", photo=None, svc=None):
+    svc_attr = f' data-svc="{e(svc)}"' if svc else ""
     trail = ' <span>/</span> '.join(f'<a href="{href}">{e(t)}</a>' if href else f'<span aria-current="page">{e(t)}</span>' for t, href in crumbs)
     bg = (f' class="hero-bg lp-photo" style="background-image:url({photo_url(photo[0])});background-position:{photo[1]}"'
           if photo else ' class="hero-bg"')
@@ -332,7 +338,7 @@ def page_hero(crumbs, h1, lead, extra="", photo=None):
       <h1>{e(h1[0])}<em>{e(h1[1])}</em></h1>
       {"".join(f'<p class="lead">{e(t)}</p>' for t in (lead if isinstance(lead, list) else [lead]))}
       <div class="hero-cta">
-        <a class="pill pill-ink" href="../#ponuda">Zatražite ponudu</a>
+        <a class="pill pill-ink" href="../#ponuda"{svc_attr}>Zatražite ponudu</a>
         <a class="pill pill-line" href="https://wa.me/{PHONES[0][2]}?text={WA_TEXT}" target="_blank" rel="noopener">Pošaljite dokument na WhatsApp</a>
       </div>{extra}
     </div>
@@ -351,20 +357,21 @@ def contact_rows():
           </div>''' for c, d, n in PHONES)
     return f'<div class="quick">{rows}\n        </div>'
 
-def cta_band(price=PRICE, photo=True):
-    first = " ".join(rich(t) for t in (price, SEND_PHOTO if photo else "") if t)
-    first_p = f'<p class="sub">{first}</p>' if first else ""
+CTA_HEAD = "Pošaljite upit i zatražite ponudu."  # Diana, 29 Nov 2026
+def cta_band(price=PRICE, photo=True, head=CTA_HEAD, texts=None, svc=None):
+    if texts is None:
+        texts = [" ".join(t for t in (price, SEND_PHOTO if photo else "") if t), AVAILABLE]
+    subs = "".join(f'\n        <p class="sub">{rich(t)}</p>' for t in texts if t)
+    svc_attr = f' data-svc="{e(svc)}"' if svc else ""
     return f'''<section class="section dark">
     <div class="offer">
       <div class="offer-intro">
         <p class="label">Ponuda</p>
-        <h2>Pošaljite dokument(e), a mi šaljemo ponudu.</h2>
-        {first_p}
-        <p class="sub">{rich(AVAILABLE)}</p>
+        <h2>{e(head)}</h2>{subs}
       </div>
       <div>
         {contact_rows()}
-        <p class="cta-more"><a class="pill pill-accent" href="../#ponuda">Ispunite upit za ponudu</a></p>
+        <p class="cta-more"><a class="pill pill-accent" href="../#ponuda"{svc_attr}>Ispunite upit za ponudu</a></p>
       </div>
     </div>
   </section>
@@ -393,6 +400,14 @@ def form_html(service, action):
           <label>S jezika<input name="from" placeholder="Hrvatski"></label>
           <label>Na jezik<input name="to" placeholder="Engleski"></label>
         </div>
+        <div class="ask-interp" hidden>
+          <div class="row">
+            <label>Datum događanja<input name="event_date" placeholder="Npr. 15. prosinca"></label>
+            <label>Trajanje<input name="event_duration" placeholder="Npr. 3 sata"></label>
+          </div>
+          <label>Mjesto održavanja<input name="event_place" placeholder="Npr. Rijeka"></label>
+        </div>
+        <p class="ask-note ask-lektura" hidden>Za lekturu pošaljite tekst u Wordu ili drugom formatu koji se može uređivati.</p>
         <label>Poruka<textarea name="msg" rows="3" placeholder="Vrsta dokumenta, rok i sve što nam može pomoći."></textarea></label>
         <label>Kako ste saznali za nas?<select name="source">
           <option value="">Odaberite</option>
@@ -514,7 +529,8 @@ for s in SERVICES:
     body_paras = ''.join(body_part(p) for p in s["body"])
     price = s.get("price", PRICE)
     price_p = f'<p>{rich(price)}</p>' if price else ''
-    note = f'<p class="aside-note">{rich(SEND_PHOTO)}</p>' if s.get("photo", True) else ''
+    aside = s.get("aside_note", SEND_PHOTO if s.get("photo", True) else "")
+    note = f'<p class="aside-note">{rich(aside)}</p>' if aside else ''
     items = ''.join(f'<li>{e(i)}</li>' for i in s["items"])
     body = f'''<section class="section">
     <div class="page-body">
@@ -534,7 +550,7 @@ for s in SERVICES:
     </div>
   </section>
 '''
-    html_out = head(s["title"], s["desc"], path, ld) + NAV + '<main>\n  ' + page_hero([("Početna", "../"), ("Usluge", "../usluge/"), (s["name"], None)], s["h1"], s["lead"], photo=SERVICE_PHOTOS.get(s["slug"])) + '  ' + body + '  ' + faq_block(s["faq"]) + '  ' + cta_band(price, s.get("photo", True)) + '  ' + related(s["slug"]) + '</main>\n' + footer()
+    html_out = head(s["title"], s["desc"], path, ld) + NAV + '<main>\n  ' + page_hero([("Početna", "../"), ("Usluge", "../usluge/"), (s["name"], None)], s["h1"], s["lead"], photo=SERVICE_PHOTOS.get(s["slug"]), svc=s["name"]) + '  ' + body + '  ' + faq_block(s["faq"]) + '  ' + cta_band(price, s.get("photo", True), s.get("cta_head", CTA_HEAD), s.get("cta_paras"), s["name"]) + '  ' + related(s["slug"]) + '</main>\n' + footer()
     write(s["slug"], html_out); pages.append(path)
 
 for c in CITIES:
@@ -603,10 +619,10 @@ COMPANY_ROWS = [
   ("Robna marka", "Orbita prijevodi"),
   ("Sjedište", "Ćikovići 109, 51215 Kastav"),
   ("Sudski registar", "Trgovački sud u Rijeci, MBS 040366010"),
-  ("Matični broj", "4630327"),
+  ("Matični broj", "04630327"),
   ("OIB", "42140363484"),
   ("Uprava", "Diana Jenul, zastupa društvo samostalno i pojedinačno"),
-  ("Temeljni kapital", "2.655 € (20.000 kn), uplaćen u cijelosti"),
+  ("Temeljni kapital", "2.654,46 € (20.000 kn), uplaćen u cijelosti"),
   ("Banka", "Erste&amp;Steiermärkische Bank d.d., Jadranski trg 3A, 51000 Rijeka"),
   ("IBAN", "HR47 2402 0061 1008 0465 2"),
   ("SWIFT/BIC", "ESBCHR22"),
@@ -628,7 +644,7 @@ PRIVACY = [
   ("Zašto ih obrađujemo", ["Podatke koristimo samo kako bismo Vam izradili ponudu, obavili naručenu uslugu, dostavili Vam gotov prijevod i izdali račun. Pravna osnova je izvršavanje ugovora i radnje prije sklapanja ugovora na Vaš zahtjev, te zakonske obveze, primjerice u računovodstvu."]),
   ("Tko ih vidi", ["Vašim podacima i dokumentima pristupaju samo naši djelatnici i suradnici, prevoditelji, sudski tumači i lektori koji rade na Vašem zahtjevu i obvezani su na povjerljivost. Podatke ne prodajemo i ne ustupamo trećima u marketinške svrhe. Stranica se poslužuje putem pružatelja usluge smještaja (hostinga), a e-pošta putem našeg pružatelja usluge e-pošte. Dokumente poslane putem obrasca na stranici primamo izravno na adrese info@orbitaprijevodi.com i zagreb@orbitaprijevodi.com."]),
   ("Koliko ih čuvamo", ["Podatke čuvamo onoliko dugo koliko je potrebno za obavljanje usluge, a nakon toga samo onoliko koliko nam to nalažu propisi, primjerice za račune i računovodstvene isprave. Dokumente dostavljene na prijevod ne čuvamo dulje nego što je potrebno."]),
-  ("Vaša prava", ["Imate pravo zatražiti pristup svojim podacima, njihov ispravak ili brisanje, ograničenje obrade i prijenos podataka te uložiti prigovor na obradu. Zahtjev nam možete poslati na info@orbitaprijevodi.com. Ako smatrate da su Vaša prava povrijeđena, možete podnijeti pritužbu Agenciji za zaštitu osobnih podataka (azop.hr)."]),
+  ("Vaša prava", ["Imate pravo zatražiti pristup svojim podacima, njihov ispravak ili brisanje, ograničenje obrade i prijenos podataka te uložiti prigovor na obradu. Zahtjev nam možete poslati na info@orbitaprijevodi.com."]),
   ("Kolačići", ["Kako bismo znali kako posjetitelji pronalaze stranicu i koriste je te koliko su uspješni naši oglasi, koristimo Google Analytics i Google Ads tvrtke Google Ireland Limited. Oni postavljaju kolačiće i bilježe, primjerice, koje ste stranice posjetili, s kojeg ste oglasa došli te jeste li nam poslali upit ili nas nazvali.", "Te kolačiće koristimo samo ako ih prihvatite u obavijesti o kolačićima pri prvom posjetu. Ako odaberete samo nužne, analitika i oglasni kolačići ostaju isključeni, a stranica radi jednako. Svoj izbor u svakom trenutku možete promijeniti putem poveznice Postavke kolačića na dnu svake stranice.", "Google podatke može obrađivati i na poslužiteljima izvan Europske unije, uključujući one u Sjedinjenim Američkim Državama. Takav prijenos dopušten je jer je Google uključen u Okvir za privatnost podataka između EU-a i SAD-a (EU-U.S. Data Privacy Framework), za koji je Europska komisija utvrdila da osigurava odgovarajuću razinu zaštite."]),
 ]
 secs = ''.join(f'<h2>{e(h)}</h2>' + ''.join(f'<p>{e(p)}</p>' for p in ps) for h, ps in PRIVACY)
@@ -646,6 +662,10 @@ exec(open("blog_pages.py").read())
 home = open("index.html").read()
 home = re.sub(r"<!--OFFICES-->.*?<!--/OFFICES-->", lambda m: "<!--OFFICES-->" + offices_strip() + "<!--/OFFICES-->", home, flags=re.S)
 home = re.sub(r"<!--LANGS-->.*?<!--/LANGS-->", lambda m: "<!--LANGS-->" + footer_langs("") + "<!--/LANGS-->", home, flags=re.S)
+exec(open("clients.py", encoding="utf-8").read())
+client_groups = "".join(f'<details class="client-group"{" open" if i == 0 else ""}><summary>{e(t)}</summary><ul translate="no">{"".join(f"<li>{e(n)}</li>" for n in names)}</ul></details>' for i, (t, names) in enumerate(CLIENT_GROUPS))
+client_html = f'<div class="clients reveal" id="nasi-klijenti"><p class="label">Naši klijenti</p>{client_groups}</div>'
+home = re.sub(r"<!--CLIENTS-->.*?<!--/CLIENTS-->", lambda m: "<!--CLIENTS-->" + client_html + "<!--/CLIENTS-->", home, flags=re.S)
 open("index.html", "w").write(home)
 
 # Old addresses that now live elsewhere: send people (and Google) to the right place

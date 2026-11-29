@@ -42,6 +42,20 @@ document.querySelectorAll(".send-form").forEach((form) => {
     }
   });
 
+  // The questions follow the chosen service: date, place and duration for interpreting, an editable file for proofreading
+  const interp = form.querySelector(".ask-interp"), lekt = form.querySelector(".ask-lektura");
+  const fit = () => {
+    const chosen = [...form.querySelectorAll('[name="svc[]"]:checked')].map((c) => c.value);
+    const fixed = form.elements.service && form.elements.service.value;
+    if (fixed) chosen.push(fixed);
+    if (interp) interp.hidden = !chosen.includes("Interpreting");
+    if (lekt) lekt.hidden = !chosen.includes("Language editing and proofreading");
+  };
+  form.addEventListener("change", fit);
+  form.addEventListener("svc", fit);
+  form.addEventListener("reset", () => setTimeout(fit));
+  setTimeout(fit);
+
   // Show which files are attached
   const input = form.querySelector('input[type="file"]'), hint = form.querySelector(".file-hint");
   const base = hint.textContent;

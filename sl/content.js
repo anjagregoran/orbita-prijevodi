@@ -12,7 +12,7 @@ const SERVICES = [
     name: "Pisni prevodi",
     slug: "pisani-prijevodi",
     short: "Splošna in strokovna besedila z vseh področij",
-    text: "Zaupajte nam splošna in strokovna besedila, rokopise, podnapise, spletne strani in programsko opremo. Na strokovnih besedilih delajo prevajalci, ki poznajo področje in njegovo terminologijo, za angleščino, italijanščino in slovenščino pa ponujamo tudi delo z orodji CAT.",
+    text: "Zaupajte nam splošna in strokovna besedila, rokopise, podnapise, spletne strani in programsko opremo. Na strokovnih besedilih delajo prevajalci, ki poznajo področje in njegovo terminologijo, za angleščino, nemščino, italijanščino in slovenščino pa ponujamo tudi delo z orodji CAT.",
     items: ["Strokovna in tehnična besedila", "Spletne strani", "Programska oprema", "Podnapisi", "Rokopisi"]
   },
   {
