@@ -8,7 +8,7 @@ import json, os, html, re
 from urllib.parse import quote
 
 SITE = "https://www.orbitaprijevodi.com"
-V = "145"  # bump together with ?v= in index.html
+V = "146"  # bump together with ?v= in index.html
 
 BLOG_NAV = '\n    <a href="../blog/">Blog</a>'
 BLOG_LI = '<li><a href="../blog/">Blog</a></li>'
@@ -644,7 +644,7 @@ PRIVACY = [
   ("Zašto ih obrađujemo", ["Podatke koristimo samo kako bismo Vam izradili ponudu, obavili naručenu uslugu, dostavili Vam gotov prijevod i izdali račun. Pravna osnova je izvršavanje ugovora i radnje prije sklapanja ugovora na Vaš zahtjev, te zakonske obveze, primjerice u računovodstvu."]),
   ("Tko ih vidi", ["Vašim podacima i dokumentima pristupaju samo naši djelatnici i suradnici, prevoditelji, sudski tumači i lektori koji rade na Vašem zahtjevu i obvezani su na povjerljivost. Podatke ne prodajemo i ne ustupamo trećima u marketinške svrhe. Stranica se poslužuje putem pružatelja usluge smještaja (hostinga), a e-pošta putem našeg pružatelja usluge e-pošte. Dokumente poslane putem obrasca na stranici primamo izravno na adrese info@orbitaprijevodi.com i zagreb@orbitaprijevodi.com."]),
   ("Koliko ih čuvamo", ["Podatke čuvamo onoliko dugo koliko je potrebno za obavljanje usluge, a nakon toga samo onoliko koliko nam to nalažu propisi, primjerice za račune i računovodstvene isprave. Dokumente dostavljene na prijevod ne čuvamo dulje nego što je potrebno."]),
-  ("Vaša prava", ["Imate pravo zatražiti pristup svojim podacima, njihov ispravak ili brisanje, ograničenje obrade i prijenos podataka te uložiti prigovor na obradu. Zahtjev nam možete poslati na info@orbitaprijevodi.com."]),
+  ("Vaša prava", ["Imate pravo zatražiti pristup svojim podacima, njihov ispravak ili brisanje, ograničenje obrade i prijenos podataka te uložiti prigovor na obradu. Zahtjev nam možete poslati na info@orbitaprijevodi.com. Za pitanja o zaštiti osobnih podataka možete se obratiti nama, a imate i pravo na pritužbu Agenciji za zaštitu osobnih podataka (azop.hr)."]),
   ("Kolačići", ["Kako bismo znali kako posjetitelji pronalaze stranicu i koriste je te koliko su uspješni naši oglasi, koristimo Google Analytics i Google Ads tvrtke Google Ireland Limited. Oni postavljaju kolačiće i bilježe, primjerice, koje ste stranice posjetili, s kojeg ste oglasa došli te jeste li nam poslali upit ili nas nazvali.", "Te kolačiće koristimo samo ako ih prihvatite u obavijesti o kolačićima pri prvom posjetu. Ako odaberete samo nužne, analitika i oglasni kolačići ostaju isključeni, a stranica radi jednako. Svoj izbor u svakom trenutku možete promijeniti putem poveznice Postavke kolačića na dnu svake stranice.", "Google podatke može obrađivati i na poslužiteljima izvan Europske unije, uključujući one u Sjedinjenim Američkim Državama. Takav prijenos dopušten je jer je Google uključen u Okvir za privatnost podataka između EU-a i SAD-a (EU-U.S. Data Privacy Framework), za koji je Europska komisija utvrdila da osigurava odgovarajuću razinu zaštite."]),
 ]
 secs = ''.join(f'<h2>{e(h)}</h2>' + ''.join(f'<p>{e(p)}</p>' for p in ps) for h, ps in PRIVACY)
