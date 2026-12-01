@@ -23,7 +23,7 @@ ul, ol { list-style: none; padding: 0; }
 button, input, textarea { font: inherit; color: inherit; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 300; line-height: 1.05; letter-spacing: -0.025em; }
 h1 { font-size: clamp(46px, min(6vw, 11.5vh), 100px); }
-h2 { font-size: clamp(30px, 3.9vw, 54px); max-width: 18ch; }
+h2 { font-size: clamp(25px, 2.5vw, 36px); line-height: 1.15; max-width: 24ch; text-wrap: balance; }
 h1 em, h2 em { font-style: italic; color: var(--accent); }
 .label { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; color: var(--ink-soft); margin-bottom: 22px; }
 .label::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 12px; vertical-align: 2px; }
@@ -140,11 +140,8 @@ main { overflow-x: clip; }
 .trust .label { margin: 0; white-space: nowrap; color: var(--ink); }
 .trust .label::before { display: none; }
 .marquee { overflow: hidden; flex: 1; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.marquee-track { display: flex; width: max-content; animation: slide 36s linear infinite; font-family: var(--serif); font-size: clamp(22px, 2.1vw, 29px); color: var(--ink); }
-.marquee-track span, .marquee-track i { font-style: normal; padding-right: 72px; white-space: nowrap; }
-.marquee-track .dup { padding: 0; display: flex; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-@keyframes slide { to { transform: translateX(-50%); } }
+.marquee-track { display: flex; width: max-content; will-change: transform; font-family: var(--serif); font-size: clamp(22px, 2.1vw, 29px); color: var(--ink); }
+.marquee-track span { flex: none; padding-right: 72px; white-space: nowrap; }
 .docs { margin-inline: var(--pad); padding: clamp(50px, 7vw, 90px) 0; }
 .docs h2 { max-width: none; }
 .doc-list { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
@@ -172,7 +169,7 @@ main { overflow-x: clip; }
 .svc-list li.active button { padding-left: 22px; color: var(--accent); }
 .svc-panel { position: sticky; top: 110px; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--paper); border-radius: 32px; padding: clamp(28px, 4vw, 52px); }
 .svc-panel.in { animation: rise 0.45s ease both; }
-.svc-panel h3 { font-size: clamp(28px, 3vw, 42px); margin-bottom: 18px; }
+.svc-panel h3 { font-size: clamp(24px, 2.2vw, 32px); margin-bottom: 18px; }
 .svc-panel p:not(.label) { color: var(--ink-soft); }
 .svc-panel ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 32px; }
 .svc-panel li { border: 1px solid var(--line); border-radius: 999px; padding: 7px 15px; font-size: 14px; }
@@ -261,7 +258,7 @@ blockquote { font-family: var(--serif); font-weight: 300; font-size: clamp(20px,
 .offices { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .office { border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--paper); border-radius: 32px; padding: clamp(28px, 4vw, 52px); }
 .office-note { margin: -14px 0 26px; font-size: 14px; color: var(--ink-soft); max-width: 40ch; }
-.office h3 { font-size: clamp(26px, 2.8vw, 38px); margin-bottom: 26px; }
+.office h3 { font-size: clamp(22px, 2vw, 29px); margin-bottom: 26px; }
 .office ul { margin-bottom: 30px; }
 .office li { border-top: 1px solid var(--line); }
 .office li a { display: block; padding: 13px 0; transition: color 0.2s, padding 0.3s; }
@@ -328,7 +325,7 @@ blockquote { font-family: var(--serif); font-weight: 300; font-size: clamp(20px,
   .lamp { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
-  .marquee-track { animation: none; }
+  .marquee { overflow-x: auto; }
 }
 
 /* Phones: tighter rhythm, shorter page */
@@ -421,7 +418,7 @@ blockquote { font-family: var(--serif); font-weight: 300; font-size: clamp(20px,
 .lp-trust strong { font-family: var(--serif); font-weight: 300; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.1; color: var(--accent); }
 .lp-trust span { font-size: 14px; color: var(--ink-soft); }
 .lp-steps { grid-template-columns: repeat(3, 1fr); }
-.lp-detail .prose h2 { font-size: clamp(28px, 3vw, 42px); margin: 40px 0 18px; }
+.lp-detail .prose h2 { font-size: clamp(25px, 2.3vw, 33px); margin: 40px 0 18px; }
 .lp-detail .prose h2:first-child { margin-top: 0; }
 .lp-bullets { margin: 6px 0 20px; }
 .lp-bullets li { padding: 10px 0; border-bottom: 1px solid var(--line); font-family: var(--serif); font-weight: 300; font-size: 20px; }
@@ -753,18 +750,6 @@ body:not(.subpage) .hero .lp-offices a:hover { color: #fff; border-bottom-color:
 /* Links to other sites inside answers (e.g. Porezna uprava, gov.hr): blue and underlined, as in Diana's text */
 .faq-item a[href^="https://"]:not([href*="wa.me"]) { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .faq-item a[href^="https://"]:not([href*="wa.me"]):hover { color: var(--accent); }
-
-/* Client names under the testimonials */
-.clients { margin-top: clamp(56px, 7vw, 100px); }
-.clients > .label { margin-bottom: 18px; }
-.client-group { border-top: 1px solid var(--line, rgba(28, 31, 36, 0.14)); }
-.client-group:last-child { border-bottom: 1px solid var(--line, rgba(28, 31, 36, 0.14)); }
-.client-group summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 0; cursor: pointer; list-style: none; font-family: var(--serif); font-weight: 300; font-size: clamp(20px, 1.8vw, 25px); }
-.client-group summary::-webkit-details-marker { display: none; }
-.client-group summary::after { content: "+"; color: var(--accent); font-family: var(--sans, inherit); }
-.client-group[open] summary::after { content: "\2212"; }
-.client-group ul { list-style: none; margin: 0; padding: 0 0 28px; columns: 4 210px; column-gap: 36px; }
-.client-group li { break-inside: avoid; padding: 4px 0; font-size: 14px; line-height: 1.4; color: var(--ink-soft); }
 
 /* Questions in the enquiry form that depend on the chosen service */
 .ask-interp { display: grid; gap: inherit; }

@@ -7,3 +7,13 @@ CLIENT_GROUPS = [
   ("Sudovi i državne institucije", """Općinski sud u Rijeci|Općinski sud u Zadru|Trgovački sud u Rijeci|Županijski sud u Rijeci|Općinsko državno odvjetništvo u Rijeci|Ministarstvo državne imovine|Hrvatska matica iseljenika"""),
 ]
 CLIENT_GROUPS = [(t, n.split("|")) for t, n in CLIENT_GROUPS]
+
+# The moving strip at the top of the home page: the eight names that were there before, placed among the first ones of Diana's list, then the rest in her order.
+EARLIER = ["Petrol", "Bureau Veritas", "Trea Trade", "Euroton", "AKTA", "Inspirion", "IAPC", "Edit"]
+def client_strip():
+  names = [n for _, g in CLIENT_GROUPS for n in g]
+  out = []
+  for i, n in enumerate(names):
+    if i % 2 == 0 and i // 2 < len(EARLIER): out.append(EARLIER[i // 2])
+    out.append(n)
+  return out

@@ -410,54 +410,6 @@
   ]
  },
  {
-  "hr": "Petrol",
-  "where": [
-   "/"
-  ]
- },
- {
-  "hr": "Bureau Veritas",
-  "where": [
-   "/"
-  ]
- },
- {
-  "hr": "Trea Trade",
-  "where": [
-   "/"
-  ]
- },
- {
-  "hr": "Euroton",
-  "where": [
-   "/"
-  ]
- },
- {
-  "hr": "AKTA",
-  "where": [
-   "/"
-  ]
- },
- {
-  "hr": "Inspirion",
-  "where": [
-   "/"
-  ]
- },
- {
-  "hr": "IAPC",
-  "where": [
-   "/"
-  ]
- },
- {
-  "hr": "Edit",
-  "where": [
-   "/"
-  ]
- },
- {
   "hr": "Što trebate prevesti?",
   "where": [
    "/"
@@ -852,36 +804,6 @@
  },
  {
   "hr": "Sljedeća preporuka",
-  "where": [
-   "/"
-  ]
- },
- {
-  "hr": "Naši klijenti",
-  "where": [
-   "/"
-  ]
- },
- {
-  "hr": "Tvrtke i organizacije",
-  "where": [
-   "/"
-  ]
- },
- {
-  "hr": "Prevoditeljske i jezične agencije",
-  "where": [
-   "/"
-  ]
- },
- {
-  "hr": "Odvjetnici i odvjetnička društva",
-  "where": [
-   "/"
-  ]
- },
- {
-  "hr": "Sudovi i državne institucije",
   "where": [
    "/"
   ]
@@ -2956,7 +2878,7 @@
   ]
  },
  {
-  "hr": "Pošaljite nam detalje Vašeg projekta, a mi šaljemo ponudu.",
+  "hr": "Pošaljite nam detalje Vašeg projekta i zatražite upit.",
   "where": [
    "/usmeni-prijevodi/"
   ]

@@ -254,8 +254,32 @@ $("#year").textContent = new Date().getFullYear();
 document.addEventListener("click", (e) => { document.querySelectorAll(".lang-switch[open]").forEach((d) => { if (!d.contains(e.target)) d.open = false; }); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".lang-switch[open]").forEach((d) => { d.open = false; }); });
 
-// On phones the long client list starts closed
-if (innerWidth < 900) document.querySelectorAll(".client-group[open]").forEach((d) => { d.open = false; });
+// Client names move along the strip. Only the names near the screen are kept in the page, so a long list stays light.
+{
+  const track = $("#clientTrack"), strip = track.parentElement;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const names = [...track.children].map((s) => s.textContent);
+    const add = () => { const s = document.createElement("span"); s.textContent = names[next++ % names.length]; track.append(s); };
+    let next = 0, x = 0, last = 0, hover = false, seen = true;
+    const fill = () => { while (track.scrollWidth - track.firstElementChild.offsetWidth < strip.clientWidth + 400) add(); };
+    track.replaceChildren(); add(); fill();
+    document.fonts.ready.then(fill);
+    addEventListener("resize", fill);
+    strip.addEventListener("mouseenter", () => { hover = true; });
+    strip.addEventListener("mouseleave", () => { hover = false; });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(strip);
+    requestAnimationFrame(function move(t) {
+      const dt = Math.min(t - last, 50); last = t;
+      if (seen && !hover) {
+        x -= dt * 0.05;
+        const first = track.firstElementChild, w = first.offsetWidth;
+        if (-x >= w) { x += w; first.remove(); fill(); }
+        track.style.transform = `translateX(${x}px)`;
+      }
+      requestAnimationFrame(move);
+    });
+  }
+}
 
 // Came here from a service page: tick that service in the form and go straight to the linked section
 try {
