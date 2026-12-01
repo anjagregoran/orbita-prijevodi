@@ -18,7 +18,7 @@ LANGS = {  # code: (name in its own language, flag, og:locale, word for "languag
     "it": ("Italiano", "it", "it_IT", "Lingua"),
 }
 OTHER = ["en", "de", "sl", "it"]
-SCOPE = [""] + [s["slug"] + "/" for s in SERVICES] + ["usluge/", "kontakt/", "cesta-pitanja/", "pravne-informacije/", "zastita-privatnosti/"]
+SCOPE = [""] + [s["slug"] + "/" for s in SERVICES] + ["usluge/", "kontakt/", "cesta-pitanja/", "pravne-informacije/", "zastita-privatnosti/", "prijevodi-rijeka/", "prijevodi-zagreb/", "blog/"]
 SCOPE_ABS = {"/" + p for p in SCOPE}
 JS_FILES = ["content.js", "app.js", "form.js", "consent.js"]
 FLAG = "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/{}.svg"
@@ -36,6 +36,7 @@ JS_STRINGS = [
     "pola sata",
     "Slanje trenutačno nije uspjelo. Pošaljite nam dokument na info@orbitaprijevodi.com ili WhatsAppom na 098 163 19 30.",
     "Usmeno prevođenje", "Lektura i korektura",
+    "Dokument: ${a.dataset.doc}",
     "Kolačići",
     "Pomažu nam vidjeti kako posjetitelji pronalaze stranicu i koliko su uspješni naši oglasi. Analitičke i oglasne kolačiće uključujemo samo uz Vašu privolu.",
     "Više o tome", "Samo nužni", "Prihvaćam sve",
@@ -45,7 +46,7 @@ WA_HR = "Poštovani, šaljem fotografije dokumenta za ponudu prijevoda."
 
 INLINE = {"a", "strong", "em", "b", "i", "span", "br", "small", "wbr", "sup", "sub", "abbr", "u", "s", "mark", "time"}
 SKIP = {"script", "style", "noscript", "svg", "canvas", "template", "datalist"}
-ATTRS = ("alt", "aria-label", "placeholder", "title", "data-svc")
+ATTRS = ("alt", "aria-label", "placeholder", "title", "data-svc", "data-doc")
 LETTER = re.compile(r"[^\W\d_]", re.U)
 
 
@@ -106,8 +107,6 @@ def lang_target(ab, lang):
         return f"/{lang}{path}{rest}"
     if path.startswith("/sudski-tumac"):  # Croatian ad pages: send to the languages section instead
         return f"/{lang}/#jezici"
-    if path in ("/prijevodi-rijeka/", "/prijevodi-zagreb/"):
-        return f"/{lang}/kontakt/"
     return ab
 
 
@@ -145,7 +144,7 @@ def relink(tree, lang, new_dir):
 
 def walk(el, found):
     """Collect (kind, element, key) for every piece of text: whole blocks keep their inline tags."""
-    if not isinstance(el.tag, str) or el.tag in SKIP or el.get("translate") == "no":
+    if not isinstance(el.tag, str) or (el.tag in SKIP and el.tag != "canvas") or el.get("translate") == "no":
         return
     for a in ATTRS:
         v = el.get(a)
@@ -249,7 +248,7 @@ def switcher(lang, p, here):
     for L in ["hr"] + OTHER:
         if p in SCOPE:
             target = page_dir(p, None if L == "hr" else L)
-        else:  # Croatian-only page (city, blog): other languages go to their home page
+        else:  # Croatian-only page (blog article): other languages go to their home page
             target = page_dir(p) if L == "hr" else page_dir("", L)
         cur = ' aria-current="true"' if L == lang else ""
         items += (f'<li><a href="{relative(target, here)}" hreflang="{L}" lang="{L}"{cur}>'
@@ -392,10 +391,6 @@ for L in OTHER:
         for href, label in NAV_SHORT.get(L, {}).items():
             for a in tree.xpath(f'//nav[@id="navLinks"]/a[@href="{href}"]'):
                 a.text = label
-        # Drop links to the Croatian-only blog
-        for a in tree.xpath('//a[@href="/blog/"]'):
-            par = a.getparent()
-            (par.getparent().remove(par) if par.tag == "li" else par.remove(a))
         # Head: language, canonical, social preview, structured data
         tree.set("lang", L)
         for el in tree.xpath('//link[@rel="canonical"]') + tree.xpath('//meta[@property="og:url"]'):

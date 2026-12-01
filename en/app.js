@@ -153,7 +153,7 @@ document.addEventListener("click", (e) => {
   if (!a) return;
   chips.querySelectorAll("input").forEach((c) => (c.checked = c.value === a.dataset.svc));
   form.dispatchEvent(new Event("svc"));
-  if (a.dataset.doc) form.elements.msg.value = `Dokument: ${a.dataset.doc}`;
+  if (a.dataset.doc) form.elements.msg.value = `Document: ${a.dataset.doc}`;
 });
 
 

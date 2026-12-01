@@ -24,7 +24,7 @@ document.querySelectorAll(".send-form").forEach((form) => {
 
     spent.value = String(Date.now() - openedAt);
     button.disabled = true;
-    say("Anfrage wird gesendet…");
+    say("Anfrage wird gesendet …");
     try {
       const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
       const data = await res.json();
@@ -32,11 +32,11 @@ document.querySelectorAll(".send-form").forEach((form) => {
       form.reset();
       openedAt = Date.now();
       const within = form.dataset.quote || "einer halben Stunde";
-      say(`Vielen Dank! Ihre Anfrage wurde gesendet, und unser Angebot erhalten Sie spätestens innerhalb ${within}.`, true);
+      say(`Vielen Dank! Ihre Anfrage wurde gesendet. Unser Angebot erhalten Sie in spätestens ${within}.`, true);
       if (window.orbitaTrack) window.orbitaTrack("generate_lead", { form: form.id || "landing" });
     } catch (err) {
       say(err.message && err.message !== "send" && !/JSON/.test(err.message) ? err.message
-        : "Das Senden hat gerade leider nicht geklappt. Bitte senden Sie uns Ihr Dokument an info@orbitaprijevodi.com oder per WhatsApp an 098 163 19 30.");
+        : "Ihre Anfrage konnte gerade leider nicht gesendet werden. Bitte senden Sie uns Ihr Dokument an info@orbitaprijevodi.com oder per WhatsApp an 098 163 19 30.");
     } finally {
       button.disabled = false;
     }

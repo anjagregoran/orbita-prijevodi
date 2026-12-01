@@ -20,7 +20,7 @@ document.querySelectorAll(".send-form").forEach((form) => {
     if (email && !form.elements.email.checkValidity()) { say("Preverite e-naslov."); form.elements.email.focus(); return; }
     const files = [...form.querySelector('input[type="file"]').files];
     if (files.length > MAX_FILES) { say(`Priložite lahko največ ${MAX_FILES} datotek.`); return; }
-    if (files.reduce((n, f) => n + f.size, 0) > MAX_BYTES) { say("Datoteke so skupaj večje od 20 MB. Pošljite jih v dveh povpraševanjih ali po e-pošti."); return; }
+    if (files.reduce((n, f) => n + f.size, 0) > MAX_BYTES) { say("Datoteke skupaj presegajo 20 MB. Pošljite jih v dveh povpraševanjih ali po e-pošti."); return; }
 
     spent.value = String(Date.now() - openedAt);
     button.disabled = true;
@@ -36,7 +36,7 @@ document.querySelectorAll(".send-form").forEach((form) => {
       if (window.orbitaTrack) window.orbitaTrack("generate_lead", { form: form.id || "landing" });
     } catch (err) {
       say(err.message && err.message !== "send" && !/JSON/.test(err.message) ? err.message
-        : "Pošiljanje trenutno ni uspelo. Dokument nam pošljite na info@orbitaprijevodi.com ali prek WhatsAppa na 098 163 19 30.");
+        : "Pošiljanje trenutno ni mogoče. Dokument nam pošljite na info@orbitaprijevodi.com ali prek WhatsAppa na številko 098 163 19 30.");
     } finally {
       button.disabled = false;
     }

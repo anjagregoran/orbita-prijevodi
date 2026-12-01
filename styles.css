@@ -232,7 +232,7 @@ blockquote { font-family: var(--serif); font-weight: 300; font-size: clamp(20px,
 .offer { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
 .quick { display: grid; gap: 22px; margin-top: 34px; }
 .contact-row p { font-family: var(--serif); font-weight: 300; font-size: 22px; margin-bottom: 10px; }
-.contact-row p span { display: inline-block; min-width: 82px; font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 255, 255, 0.66); }
+.contact-row p span { display: inline-block; min-width: 82px; margin-right: 10px; font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 255, 255, 0.66); }
 .contact-row div { display: flex; flex-wrap: wrap; gap: 8px; }
 .contact-row .pill { padding: 11px 20px; font-size: 14px; }
 .pill-msg { background: #fbf5ec; color: var(--ink); }
@@ -745,6 +745,11 @@ body:not(.subpage) .hero .lp-offices a:hover { color: #fff; border-bottom-color:
   .nav.on-dark:not(.nav-lp) .nav-links a { color: var(--ink); }
   .nav:not(.nav-lp) .lang-switch { margin-left: auto; }
 }
+
+/* Longer words in the other languages: menu links sit closer on smaller laptops, long buttons may take two lines on phones */
+@media (min-width: 1281px) and (max-width: 1440px) { html:not(:lang(hr)) .nav-links a { padding-inline: 12px; } html:not(:lang(hr)) .nav-links { gap: 0; } }
+@media (max-width: 900px) { .services > *, .offer > *, .page-body > * { min-width: 0; } html:not(:lang(hr)) .pill { white-space: normal; text-align: center; } html:not(:lang(hr)) .nav .pill { white-space: nowrap; } }
+@media (max-width: 560px) { .hero-text { min-width: 0; } .footer-bottom nav { flex-wrap: wrap; row-gap: 8px; } html:not(:lang(hr)) .page-hero h1 { font-size: clamp(30px, 9vw, 42px); overflow-wrap: break-word; } html:not(:lang(hr)) .crumbs { overflow-wrap: anywhere; } }
 
 /* Links to other sites inside answers (e.g. Porezna uprava, gov.hr): blue and underlined, as in Diana's text */
 .faq-item a[href^="https://"]:not([href*="wa.me"]) { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }

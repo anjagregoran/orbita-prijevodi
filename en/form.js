@@ -36,7 +36,7 @@ document.querySelectorAll(".send-form").forEach((form) => {
       if (window.orbitaTrack) window.orbitaTrack("generate_lead", { form: form.id || "landing" });
     } catch (err) {
       say(err.message && err.message !== "send" && !/JSON/.test(err.message) ? err.message
-        : "Your enquiry could not be sent just now. Please send us the document at info@orbitaprijevodi.com or via WhatsApp on 098 163 19 30.");
+        : "Your enquiry could not be sent just now. Please send the document to info@orbitaprijevodi.com or via WhatsApp on 098 163 19 30.");
     } finally {
       button.disabled = false;
     }
