@@ -8,7 +8,7 @@ import json, os, html, re
 from urllib.parse import quote
 
 SITE = "https://www.orbitaprijevodi.com"
-V = "148"  # bump together with ?v= in index.html
+V = "149"  # bump together with ?v= in index.html
 
 BLOG_NAV = '\n    <a href="../blog/">Blog</a>'
 BLOG_LI = '<li><a href="../blog/">Blog</a></li>'
@@ -66,7 +66,7 @@ SERVICES = [
       "Usmeno prevođenje iznimno je zahtjevno i mogu ga obavljati samo specijalizirane osobe s velikim iskustvom i iznimnim poznavanjem jezika.",
       "Prijevod izgovorene riječi na Vašim poslovnim sastancima, seminarima, simpozijima, međunarodnim i tiskovnim konferencijama, prezentacijama, sajmovima, sjednicama nadzornih odbora, pregovorima, državnim protokolima ili godišnjim skupštinama prepustite našim usmenim prevoditeljima.",
     ],
-    price="Cijena se obračunava po svakom započetom satu prevođenja, a konačnu ponudu, kojoj možemo dodati i osiguravanje cjelokupne potrebne tehničke opreme, pripremamo nakon što se upoznamo s Vašim potrebama i zahtjevima.", photo=False, cta_head="Pošaljite nam detalje Vašeg projekta i zatražite upit.",
+    price="Cijena se obračunava po svakom započetom satu prevođenja, a konačnu ponudu, kojoj možemo dodati i osiguravanje cjelokupne potrebne tehničke opreme, pripremamo nakon što se upoznamo s Vašim potrebama i zahtjevima.", photo=False, cta_head="Pošaljite nam detalje Vašeg projekta i zatražite ponudu.",
     items=["Konferencije i seminari", "Poslovni sastanci i pregovori", "Sajmovi i prezentacije", "Sjednice i godišnje skupštine", "Javni bilježnik i sud", "Prevođenje uz pratnju"],
     faq=[("Koja je razlika između simultanog i konsekutivnog prevođenja?", "Kod *simultanog prevođenja* prevoditelj prenosi poruku na drugi jezik gotovo istodobno s govornikom, najčešće iz prevoditeljske kabine uz pomoć posebne opreme. Ova vrsta prevođenja idealna je za konferencije, kongrese i veća međunarodna događanja.\n\nKod *konsekutivnog prevođenja* govornik izlaže dio po dio, a prevoditelj prenosi njegove riječi tijekom stanki. Takav način prevođenja osobito je prikladan za poslovne sastanke, pregovore i postupke pred javnim bilježnikom.\n\n*Šaptano prevođenje* posebna je vrsta simultanog prevođenja pri kojoj prevoditelj tihim glasom prevodi izravno jednoj ili dvjema osobama, bez potrebe za posebnom opremom."), ("Kako rezervirati prevoditelja?", f"Javite nam datum, mjesto, trajanje, jezike i vrstu događaja, a mi ćemo Vam poslati ponudu. {AVAILABLE}"), Q_LANG]),
   dict(slug="lektoriranje", name="Lektura i korektura",

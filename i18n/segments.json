@@ -827,9 +827,10 @@
   ]
  },
  {
-  "hr": "Recite nam što trebate, a mi šaljemo ponudu.",
+  "hr": "Pošaljite nam detalje Vašeg projekta i zatražite ponudu.",
   "where": [
-   "/"
+   "/",
+   "/usmeni-prijevodi/"
   ]
  },
  {
@@ -2873,12 +2874,6 @@
  },
  {
   "hr": "Javite nam datum, mjesto, trajanje, jezike i vrstu događaja, a mi ćemo Vam poslati ponudu. U vezi s prijevodima i ostalim našim uslugama možete s nama stupiti u kontakt u bilo koje doba pozivom ili slanjem SMS, <a href=\"viber://chat?number=%2B385981631930\">Viber</a> ili <a href=\"https://wa.me/385981631930\" target=\"_blank\" rel=\"noopener\">WhatsApp</a> poruke ili e-pošte.",
-  "where": [
-   "/usmeni-prijevodi/"
-  ]
- },
- {
-  "hr": "Pošaljite nam detalje Vašeg projekta i zatražite upit.",
   "where": [
    "/usmeni-prijevodi/"
   ]
