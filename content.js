@@ -6,7 +6,7 @@ const SERVICES = [
     slug: "ovjereni-prijevodi",
     short: "S pečatom i potpisom sudskog tumača",
     text: "Službene dokumente za Vas brzo i uredno pripremaju naši provjereni sudski tumači. Prijevod se uvezuje s izvornikom ili njegovom kopijom, a tumač pečatom i potpisom jamči da je istovjetan izvornom dokumentu.",
-    items: ["Svjedodžbe i diplome", "Rodni i vjenčani listovi", "Radne dozvole", "Izvaci iz sudskog registra", "Stručna i vještačka mišljenja", "Medicinski nalazi"]
+    items: ["Svjedodžbe i diplome", "Rodni i vjenčani listovi", "Radne dozvole", "Izvadci iz sudskog registra", "Stručna i vještačka mišljenja", "Medicinski nalazi"]
   },
   {
     name: "Pisani prijevodi",

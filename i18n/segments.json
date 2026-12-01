@@ -2585,7 +2585,8 @@
  {
   "hr": "Izvadci iz sudskog registra",
   "where": [
-   "/ovjereni-prijevodi/"
+   "/ovjereni-prijevodi/",
+   "content.js"
   ]
  },
  {
@@ -4490,12 +4491,6 @@
  },
  {
   "hr": "Službene dokumente za Vas brzo i uredno pripremaju naši provjereni sudski tumači. Prijevod se uvezuje s izvornikom ili njegovom kopijom, a tumač pečatom i potpisom jamči da je istovjetan izvornom dokumentu.",
-  "where": [
-   "content.js"
-  ]
- },
- {
-  "hr": "Izvaci iz sudskog registra",
   "where": [
    "content.js"
   ]
