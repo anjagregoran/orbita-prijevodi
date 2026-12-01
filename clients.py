@@ -8,12 +8,14 @@ CLIENT_GROUPS = [
 ]
 CLIENT_GROUPS = [(t, n.split("|")) for t, n in CLIENT_GROUPS]
 
-# The moving strip at the top of the home page: the eight names that were there before, placed among the first ones of Diana's list, then the rest in her order.
+# The three moving rows at the top of the home page: all groups mixed evenly, so companies, agencies, lawyers and courts
+# appear regularly in every row. The eight names that were there before stand among the first companies.
 EARLIER = ["Petrol", "Bureau Veritas", "Trea Trade", "Euroton", "AKTA", "Inspirion", "IAPC", "Edit"]
-def client_strip():
-  names = [n for _, g in CLIENT_GROUPS for n in g]
-  out = []
-  for i, n in enumerate(names):
-    if i % 2 == 0 and i // 2 < len(EARLIER): out.append(EARLIER[i // 2])
-    out.append(n)
-  return out
+def client_rows(rows=3):
+  companies = []
+  for i, n in enumerate(CLIENT_GROUPS[0][1]):
+    if i % 2 == 0 and i // 2 < len(EARLIER): companies.append(EARLIER[i // 2])
+    companies.append(n)
+  groups = [companies] + [n for _, n in CLIENT_GROUPS[1:]]
+  mixed = [n for _, _, n in sorted(((i + 0.5) / len(g), k, n) for k, g in enumerate(groups) for i, n in enumerate(g))]
+  return [mixed[r::rows] for r in range(rows)]

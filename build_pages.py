@@ -8,7 +8,7 @@ import json, os, html, re
 from urllib.parse import quote
 
 SITE = "https://www.orbitaprijevodi.com"
-V = "149"  # bump together with ?v= in index.html
+V = "150"  # bump together with ?v= in index.html
 
 BLOG_NAV = '\n    <a href="../blog/">Blog</a>'
 BLOG_LI = '<li><a href="../blog/">Blog</a></li>'
@@ -663,7 +663,7 @@ home = open("index.html").read()
 home = re.sub(r"<!--OFFICES-->.*?<!--/OFFICES-->", lambda m: "<!--OFFICES-->" + offices_strip() + "<!--/OFFICES-->", home, flags=re.S)
 home = re.sub(r"<!--LANGS-->.*?<!--/LANGS-->", lambda m: "<!--LANGS-->" + footer_langs("") + "<!--/LANGS-->", home, flags=re.S)
 exec(open("clients.py", encoding="utf-8").read())
-client_html = '<div class="marquee" translate="no"><div class="marquee-track" id="clientTrack">' + "".join(f"<span>{e(n)}</span>" for n in client_strip()) + "</div></div>"
+client_html = '<div class="marquees" translate="no">' + "".join('<div class="marquee"><div class="marquee-track">' + "".join(f"<span>{e(n)}</span>" for n in row) + "</div></div>" for row in client_rows()) + "</div>"
 home = re.sub(r"<!--CLIENTS-->.*?<!--/CLIENTS-->", lambda m: "<!--CLIENTS-->" + client_html + "<!--/CLIENTS-->", home, flags=re.S)
 open("index.html", "w").write(home)
 
