@@ -132,7 +132,7 @@ def build(code):
             H, T = HERO["hr"], HERO[code]
             em = lambda h: f"{h[0]}<em>{h[1]}</em>{h[2]}"
             for k, (tag, a, b) in enumerate([("ispisuje se iznad naslova", H["typed"], T["typed"]), ("glavni naslov", em(H["head"]), em(T["head"])), ("gumb", H["cta1"], T["cta1"]), ("gumb", H["cta2"], T["cta2"]),
-                                             ("dno prvog zaslona", H["label"], T["label"]), ("dno prvog zaslona", "30+ " + H["f1"], "30+ " + T["f1"]), ("dno prvog zaslona", "8 " + H["f2"], "8 " + T["f2"]),
+                                             ("dno prvog zaslona", H["label"], T["label"]), ("dno prvog zaslona", "30+ " + H["f1"], "30+ " + T["f1"]), ("dno prvog zaslona", "9 " + H["f2"], "9 " + T["f2"]),
                                              ("dno prvog zaslona", H["f3"], T["f3"]), ("dno prvog zaslona", H["f4"], T["f4"])], 1):
                 rows.append(row(f"H{k}", tag, a, b, lang)); count += 1
         hero_hr = {norm(x) for x in (HERO["hr"]["label"], HERO["hr"]["f1"], HERO["hr"]["f2"], HERO["hr"]["f3"], HERO["hr"]["f4"])}
