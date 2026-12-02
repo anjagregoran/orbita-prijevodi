@@ -12,7 +12,7 @@ const SERVICES = [
     name: "Pisani prijevodi",
     slug: "pisani-prijevodi",
     short: "Opći i stručni tekstovi iz svih područja",
-    text: "Povjerite nam opće i stručne tekstove, rukopise, titlove, internetske stranice i programsku opremu. Na stručnim tekstovima rade prevoditelji koji poznaju područje i njegovu terminologiju, a za engleski, njemački, talijanski i slovenski jezik nudimo i rad u CAT alatima.",
+    text: "Povjerite nam opće i stručne tekstove, rukopise, titlove, internetske stranice i programsku opremu. Na stručnim tekstovima rade prevoditelji koji poznaju područje i njegovu terminologiju, a za engleski, njemački, talijanski, slovenski i srpski jezik nudimo i rad u CAT alatima.",
     items: ["Stručni i tehnički tekstovi", "Internetske stranice", "Programska oprema", "Titlovi", "Rukopisi"]
   },
   {

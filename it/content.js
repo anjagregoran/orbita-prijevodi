@@ -12,7 +12,7 @@ const SERVICES = [
     name: "Traduzioni scritte",
     slug: "pisani-prijevodi",
     short: "Testi generali e specialistici di ogni settore",
-    text: "Affidateci testi generali e specialistici, manoscritti, sottotitoli, siti web e software. Sui testi specialistici lavorano traduttori che conoscono il settore e la sua terminologia, e per l’inglese, il tedesco, l’italiano e lo sloveno offriamo anche la traduzione con strumenti CAT.",
+    text: "Affidateci testi generali e specialistici, manoscritti, sottotitoli, siti web e software. Sui testi specialistici lavorano traduttori che conoscono il settore e la sua terminologia, e per l’inglese, il tedesco, l’italiano, lo sloveno e il serbo offriamo anche la traduzione con strumenti CAT.",
     items: ["Testi specialistici e tecnici", "Siti web", "Software", "Sottotitoli", "Manoscritti"]
   },
   {

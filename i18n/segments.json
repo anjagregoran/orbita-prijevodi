@@ -1323,7 +1323,7 @@
   ]
  },
  {
-  "hr": "Poslovna zgrada smještena uz tržnicu Kvatrić, 2. kat (na kojem se nalazi i kafić), staklena vrata preko puta lifta na kojima piše Orbita.",
+  "hr": "Poslovna zgrada smještena na tržnici Kvatrić, 2. kat (na kojem se nalazi i kafić), staklena vrata preko puta lifta na kojima piše Orbita.",
   "where": [
    "/",
    "/kontakt/",
@@ -3471,7 +3471,7 @@
   ]
  },
  {
-  "hr": "Što dokazuje: Da se protiv vas trenutačno ne vodi kazneni postupak za kaznena djela koja se progone po službenoj dužnosti (nema pravomoćnog rješenja o istrazi, potvrđene optužnice, kaznenog naloga ni nepravomoćne presude).",
+  "hr": "Što dokazuje: Da se protiv Vas trenutačno ne vodi kazneni postupak za kaznena djela koja se progone po službenoj dužnosti (nema pravomoćnog rješenja o istrazi, potvrđene optužnice, kaznenog naloga ni nepravomoćne presude).",
   "where": [
    "/ishodenje-dokumenata/"
   ]
@@ -3501,7 +3501,7 @@
   ]
  },
  {
-  "hr": "Kada se traži: Često za potrebe u inozemstvu (uz propisane obrasce i ovjere) te u postupcima gdje se provjerava ranija pravomoćna osuđivanost",
+  "hr": "Kada se traži: Često za potrebe u inozemstvu (uz propisane obrasce i ovjere) te u postupcima gdje se provjerava ranija pravomoćna osuđivanost.",
   "where": [
    "/ishodenje-dokumenata/"
   ]
@@ -3531,7 +3531,7 @@
   ]
  },
  {
-  "hr": "Svi strani državljani mogu koristiti portal e-Građani <strong>ako posjeduju <a href=\"https://porezna-uprava.gov.hr/hr/dodjeljivanje-oib-a/4338\" target=\"_blank\" rel=\"noopener\">Osobni Identifikacijski Broj (OIB)</a></strong>, temeljem kojeg mogu pribaviti jednu od vjerodajnica u Republici Hrvatskoj s <a href=\"https://gov.hr/hr/lista-prihvacenih-vjerodajnica/1792\" target=\"_blank\" rel=\"noopener\">liste prihvaćenih vjerodajnica</a>. Također EU/EEA građani mogu koristiti usluge ukoliko posjeduju neku od vjerodajnica iz EU/EEA država koje su priznate za prekogranično korištenje elektroničkih usluga.",
+  "hr": "Svi strani državljani mogu koristiti portal e-Građani <strong>ako posjeduju <a href=\"https://porezna-uprava.gov.hr/hr/dodjeljivanje-oib-a/4338\" target=\"_blank\" rel=\"noopener\">Osobni identifikacijski broj (OIB)</a></strong>, temeljem kojeg mogu pribaviti jednu od vjerodajnica u Republici Hrvatskoj s <a href=\"https://gov.hr/hr/lista-prihvacenih-vjerodajnica/1792\" target=\"_blank\" rel=\"noopener\">liste prihvaćenih vjerodajnica</a>. Također EU/EGP građani mogu koristiti usluge ukoliko posjeduju neku od vjerodajnica iz EU/EGP država koje su priznate za prekogranično korištenje elektroničkih usluga.",
   "where": [
    "/ishodenje-dokumenata/"
   ]
@@ -4048,7 +4048,7 @@
   ]
  },
  {
-  "hr": "U mogućnosti smo dostaviti veće količine prijevoda u vrlo kratkom roku.",
+  "hr": "U mogućnosti smo dostaviti veće količine prijevoda u vrlo kratkom roku. Molimo da za konkretan projekt pošaljete upit na koji hitno odgovaramo.",
   "where": [
    "/cesta-pitanja/"
   ]
@@ -4394,7 +4394,7 @@
   ]
  },
  {
-  "hr": "Ako se ne nalazite u Rijeci ili bližoj okolici, odnosno ne planirate dolazak u Rijeku, sve možemo obaviti putem pošte. Ako je potreban uvez prijevoda s originalom, možete nam ga poslati običnom poštom na našu adresu, u protivnom možemo prijevod uvezati i s elektroničkom verzijom dokumenta, odnosno s kopijom te uvezani ovjereni prijevod poslati na Vašu adresu.",
+  "hr": "Ako se ne nalazite u Rijeci ili bližoj okolici, odnosno ne planirate dolazak u Rijeku, sve možemo obaviti putem pošte. Ako je potreban uvez prijevoda s originalom ili javnobilježnički ovjerenom kopijom, dokumente nam u takvom obliku možete poslati običnom poštom na našu adresu, u protivnom prijevod možemo uvezati i s elektroničkom verzijom dokumenta, odnosno s kopijom te uvezani ovjereni prijevod poslati na Vašu adresu.",
   "where": [
    "/prijevodi-rijeka/"
   ]
@@ -4436,7 +4436,7 @@
   ]
  },
  {
-  "hr": "Ako se ne nalazite u Zagrebu ili bližoj okolici, odnosno ne planirate dolazak u Zagreb, sve možemo obaviti putem pošte. Ako je potreban uvez prijevoda s originalom, možete nam ga poslati običnom poštom na našu adresu, u protivnom možemo prijevod uvezati i s elektroničkom verzijom dokumenta, odnosno s kopijom te uvezani ovjereni prijevod poslati na Vašu adresu.",
+  "hr": "Ako se ne nalazite u Zagrebu ili bližoj okolici, odnosno ne planirate dolazak u Zagreb, sve možemo obaviti putem pošte. Ako je potreban uvez prijevoda s originalom ili javnobilježnički ovjerenom kopijom, dokumente nam u takvom obliku možete poslati običnom poštom na našu adresu, u protivnom prijevod možemo uvezati i s elektroničkom verzijom dokumenta, odnosno s kopijom te uvezani ovjereni prijevod poslati na Vašu adresu.",
   "where": [
    "/prijevodi-zagreb/"
   ]
@@ -4502,7 +4502,7 @@
   ]
  },
  {
-  "hr": "Povjerite nam opće i stručne tekstove, rukopise, titlove, internetske stranice i programsku opremu. Na stručnim tekstovima rade prevoditelji koji poznaju područje i njegovu terminologiju, a za engleski, njemački, talijanski i slovenski jezik nudimo i rad u CAT alatima.",
+  "hr": "Povjerite nam opće i stručne tekstove, rukopise, titlove, internetske stranice i programsku opremu. Na stručnim tekstovima rade prevoditelji koji poznaju područje i njegovu terminologiju, a za engleski, njemački, talijanski, slovenski i srpski jezik nudimo i rad u CAT alatima.",
   "where": [
    "content.js"
   ]
