@@ -765,3 +765,13 @@ body:not(.subpage) .hero .lp-offices a:hover { color: #fff; border-bottom-color:
 .footer-sister a { text-decoration: underline; text-underline-offset: 3px; }
 .footer-sister a::after { content: " ↗"; }
 .footer-sister a:hover { color: var(--accent); }
+
+/* Abroad Club USA in the phone menu only */
+.nav-links a.nav-sister { display: none; }
+@media (max-width: 900px) {
+  .nav-links a.nav-sister { display: flex; flex-direction: column; gap: 2px; margin-top: 10px; padding-top: 16px; border-top: 1px solid var(--line); border-radius: 0 0 18px 18px; font-family: var(--sans); font-size: 16px; font-weight: 500; color: var(--ink); }
+  .nav-links a.nav-sister span { font-size: 13px; font-weight: 400; color: var(--ink-soft); }
+  .nav-links a.nav-sister span::after { content: " ↗"; }
+  .nav-links a.nav-sister:hover { background: none; color: var(--accent); }
+  .nav.on-dark .nav-links a.nav-sister { color: var(--ink); }
+}

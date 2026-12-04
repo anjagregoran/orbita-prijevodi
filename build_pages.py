@@ -8,7 +8,7 @@ import json, os, html, re
 from urllib.parse import quote
 
 SITE = "https://www.orbitaprijevodi.com"
-V = "159"  # bump together with ?v= in index.html
+V = "160"  # bump together with ?v= in index.html
 
 BLOG_NAV = '\n    <a href="../blog/">Blog</a>'
 BLOG_LI = '<li><a href="../blog/">Blog</a></li>'
@@ -310,6 +310,7 @@ NAV = f'''<header class="nav" id="nav">
     <a href="../cesta-pitanja/">Česta pitanja</a>{BLOG_NAV}
     <a href="../#o-nama">O nama</a>
     <a href="../kontakt/">Kontakt</a>
+    <a class="nav-sister" href="https://abroadclubusa.com/" target="_blank" rel="noopener">Razmjena učenika u SAD-⁠u<span>Abroad Club USA</span></a>
   </nav>
   <!--LANG--><!--/LANG-->
   <a class="pill pill-ink nav-cta" href="../#ponuda">Zatražite ponudu</a>

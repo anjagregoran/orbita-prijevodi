@@ -560,5 +560,6 @@
  "Pripremamo praktične vodiče o ovjerenim prijevodima, potvrdi Apostille, dokumentima za inozemstvo, kao i korisne informacije o jezicima. Dok ih ne objavimo, odgovore na najčešća pitanja pronaći ćete na stranici Česta pitanja.": "Wir bereiten praktische Ratgeber zu beglaubigten Übersetzungen, zur Apostille und zu Dokumenten für das Ausland sowie Wissenswertes über Sprachen vor. Bis dahin finden Sie Antworten auf die häufigsten Fragen auf der Seite „Häufige Fragen“.",
  "Globus po kojem riječ putuje od zemlje do zemlje i u svakoj se pojavljuje na jeziku te zemlje": "Globus, auf dem ein Wort von Land zu Land reist und in jedem Land in dessen Sprache erscheint",
  "Dokument: ${a.dataset.doc}": "Dokument: ${a.dataset.doc}",
- "Razmjena učenika u SAD-⁠u: <a href=\"https://abroadclubusa.com/\" target=\"_blank\" rel=\"noopener\">Abroad Club USA</a>": "Schüleraustausch in den USA: <a href=\"https://abroadclubusa.com/\" target=\"_blank\" rel=\"noopener\">Abroad Club USA</a>"
+ "Razmjena učenika u SAD-⁠u: <a href=\"https://abroadclubusa.com/\" target=\"_blank\" rel=\"noopener\">Abroad Club USA</a>": "Schüleraustausch in den USA: <a href=\"https://abroadclubusa.com/\" target=\"_blank\" rel=\"noopener\">Abroad Club USA</a>",
+ "Razmjena učenika u SAD-⁠u<span>Abroad Club USA</span>": "Schüleraustausch in den USA<span>Abroad Club USA</span>"
 }
