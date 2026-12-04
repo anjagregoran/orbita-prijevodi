@@ -759,3 +759,10 @@ body:not(.subpage) .hero .lp-offices a:hover { color: #fff; border-bottom-color:
 .ask-interp { display: grid; gap: inherit; }
 .ask-interp[hidden], .ask-note[hidden] { display: none; }
 .ask-note { font-size: 15px; color: var(--ink); background: #f3ede2; border-radius: 14px; padding: 12px 16px; }
+
+/* Abroad Club USA box on the study abroad page */
+.sister { margin-top: 34px; padding: 26px 28px; border: 1px solid var(--line); border-radius: 22px; background: #fff; max-width: 62ch; }
+.prose .sister p.sister-label { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; color: var(--accent); margin-bottom: 10px; }
+.prose .sister p.sister-text { color: var(--ink); margin-bottom: 20px; }
+.sister-link::after { content: "↗"; margin-left: 10px; }
+@media (max-width: 640px) { .sister { padding: 22px 20px; } .sister-link { white-space: normal; text-align: center; } }
