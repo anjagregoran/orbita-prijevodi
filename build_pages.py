@@ -310,7 +310,7 @@ NAV = f'''<header class="nav" id="nav">
     <a href="../cesta-pitanja/">Česta pitanja</a>{BLOG_NAV}
     <a href="../#o-nama">O nama</a>
     <a href="../kontakt/">Kontakt</a>
-    <a class="nav-sister" href="https://abroadclubusa.com/" target="_blank" rel="noopener">Razmjena učenika u SAD-⁠u<span>Abroad Club USA</span></a>
+    <a class="nav-sister" href="https://abroadclubusa.com/" target="_blank" rel="noopener">Razmjena i programi u SAD-⁠u<span>Abroad Club USA</span></a>
   </nav>
   <!--LANG--><!--/LANG-->
   <a class="pill pill-ink nav-cta" href="../#ponuda">Zatražite ponudu</a>
@@ -494,7 +494,7 @@ def footer():
     <span>© <span id="year"></span> Orbita prijevodi · OMNIA d.o.o., OIB 42140363484</span>
     <nav><a href="../kontakt/">Kontakt</a><a href="../pravne-informacije/">Pravne informacije</a><a href="../zastita-privatnosti/">Zaštita privatnosti</a><a href="#" data-cookie-settings>Postavke kolačića</a></nav>
   </div>
-  <p class="footer-sister">Razmjena učenika u SAD-⁠u: <a href="https://abroadclubusa.com/" target="_blank" rel="noopener">Abroad Club USA</a></p>
+  <p class="footer-sister">Razmjena i programi u SAD-⁠u: <a href="https://abroadclubusa.com/" target="_blank" rel="noopener">Abroad Club USA</a></p>
 </footer>
 <script src="../page.js?v={V}"></script>
 <script src="../consent.js?v={V}"></script>

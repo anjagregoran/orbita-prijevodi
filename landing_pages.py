@@ -176,7 +176,7 @@ def lp_nav(wa=None):
     <a href="../blog/">Blog</a>
     <a href="../#o-nama">O nama</a>
     <a href="../kontakt/">Kontakt</a>
-    <a class="nav-sister" href="https://abroadclubusa.com/" target="_blank" rel="noopener">Razmjena učenika u SAD-⁠u<span>Abroad Club USA</span></a>
+    <a class="nav-sister" href="https://abroadclubusa.com/" target="_blank" rel="noopener">Razmjena i programi u SAD-⁠u<span>Abroad Club USA</span></a>
   </nav>
   <button class="burger" id="burger" aria-label="Izbornik" aria-expanded="false"><span></span><span></span></button>
 </header>
