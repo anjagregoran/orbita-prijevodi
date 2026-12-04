@@ -517,7 +517,7 @@ def write(path, content):
 # Small box for Abroad Club USA, OMNIA's exchange brand (shown on the study abroad page)
 SISTER = '''<div class="sister">
           <p class="sister-label">Razmjena u SAD-u</p>
-          <p class="sister-text">Želite li srednjoškolsku godinu, semestar ili ljeto provesti u SAD-u? Naš brend Abroad Club USA vodi Vas od prijave do povratka kući.</p>
+          <p class="sister-text">Želite li srednjoškolsku godinu, semestar ili ljeto provesti u SAD-⁠u? Naš brend Abroad Club USA vodi Vas od prijave do povratka kući.</p>
           <a class="pill pill-line sister-link" href="https://abroadclubusa.com/" target="_blank" rel="noopener">Posjetite Abroad Club USA</a>
         </div>'''
 
