@@ -559,5 +559,6 @@
  "Prvi članci stižu uskoro": "Prvi članki bodo kmalu na voljo",
  "Pripremamo praktične vodiče o ovjerenim prijevodima, potvrdi Apostille, dokumentima za inozemstvo, kao i korisne informacije o jezicima. Dok ih ne objavimo, odgovore na najčešća pitanja pronaći ćete na stranici Česta pitanja.": "Pripravljamo praktične vodnike o sodnih prevodih, žigu Apostille in dokumentih za tujino ter koristne informacije o jezikih. Dokler jih ne objavimo, lahko odgovore na najpogostejša vprašanja najdete na strani Pogosta vprašanja.",
  "Globus po kojem riječ putuje od zemlje do zemlje i u svakoj se pojavljuje na jeziku te zemlje": "Globus, na katerem beseda potuje od države do države in se v vsaki pojavi v njenem jeziku",
- "Dokument: ${a.dataset.doc}": "Dokument: ${a.dataset.doc}"
+ "Dokument: ${a.dataset.doc}": "Dokument: ${a.dataset.doc}",
+ "Razmjena učenika u SAD-⁠u: <a href=\"https://abroadclubusa.com/\" target=\"_blank\" rel=\"noopener\">Abroad Club USA</a>": "Dijaška izmenjava v ZDA: <a href=\"https://abroadclubusa.com/\" target=\"_blank\" rel=\"noopener\">Abroad Club USA</a>"
 }

@@ -559,5 +559,6 @@
  "Prvi članci stižu uskoro": "I primi articoli arriveranno presto",
  "Pripremamo praktične vodiče o ovjerenim prijevodima, potvrdi Apostille, dokumentima za inozemstvo, kao i korisne informacije o jezicima. Dok ih ne objavimo, odgovore na najčešća pitanja pronaći ćete na stranici Česta pitanja.": "Stiamo preparando guide pratiche su traduzioni giurate, apostille e documenti per l’estero, oltre a informazioni utili sulle lingue. In attesa della pubblicazione, troverete le risposte alle domande più frequenti nella pagina Domande frequenti.",
  "Globus po kojem riječ putuje od zemlje do zemlje i u svakoj se pojavljuje na jeziku te zemlje": "Globo su cui una parola viaggia di Paese in Paese e in ciascuno appare nella lingua locale",
- "Dokument: ${a.dataset.doc}": "Documento: ${a.dataset.doc}"
+ "Dokument: ${a.dataset.doc}": "Documento: ${a.dataset.doc}",
+ "Razmjena učenika u SAD-⁠u: <a href=\"https://abroadclubusa.com/\" target=\"_blank\" rel=\"noopener\">Abroad Club USA</a>": "Scambio studentesco negli USA: <a href=\"https://abroadclubusa.com/\" target=\"_blank\" rel=\"noopener\">Abroad Club USA</a>"
 }

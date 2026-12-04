@@ -8,7 +8,7 @@ import json, os, html, re
 from urllib.parse import quote
 
 SITE = "https://www.orbitaprijevodi.com"
-V = "157"  # bump together with ?v= in index.html
+V = "159"  # bump together with ?v= in index.html
 
 BLOG_NAV = '\n    <a href="../blog/">Blog</a>'
 BLOG_LI = '<li><a href="../blog/">Blog</a></li>'
@@ -493,6 +493,7 @@ def footer():
     <span>© <span id="year"></span> Orbita prijevodi · OMNIA d.o.o., OIB 42140363484</span>
     <nav><a href="../kontakt/">Kontakt</a><a href="../pravne-informacije/">Pravne informacije</a><a href="../zastita-privatnosti/">Zaštita privatnosti</a><a href="#" data-cookie-settings>Postavke kolačića</a></nav>
   </div>
+  <p class="footer-sister">Razmjena učenika u SAD-⁠u: <a href="https://abroadclubusa.com/" target="_blank" rel="noopener">Abroad Club USA</a></p>
 </footer>
 <script src="../page.js?v={V}"></script>
 <script src="../consent.js?v={V}"></script>
