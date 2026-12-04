@@ -8,7 +8,7 @@ import json, os, html, re
 from urllib.parse import quote
 
 SITE = "https://www.orbitaprijevodi.com"
-V = "158"  # bump together with ?v= in index.html
+V = "157"  # bump together with ?v= in index.html
 
 BLOG_NAV = '\n    <a href="../blog/">Blog</a>'
 BLOG_LI = '<li><a href="../blog/">Blog</a></li>'
@@ -514,13 +514,6 @@ def write(path, content):
     with open(os.path.join(path, "index.html"), "w") as f:
         f.write(content)
 
-# Small box for Abroad Club USA, OMNIA's exchange brand (shown on the study abroad page)
-SISTER = '''<div class="sister">
-          <p class="sister-label">Razmjena u SAD-u</p>
-          <p class="sister-text">Želite li srednjoškolsku godinu, semestar ili ljeto provesti u SAD-u? Naš brend Abroad Club USA vodi Vas od prijave do povratka kući.</p>
-          <a class="pill pill-line sister-link" href="https://abroadclubusa.com/" target="_blank" rel="noopener">Posjetite Abroad Club USA</a>
-        </div>'''
-
 pages = []
 
 for s in SERVICES:
@@ -546,7 +539,6 @@ for s in SERVICES:
         <h2>{e(s["name"])}</h2>
         {body_paras}
         {price_p}
-        {SISTER if s["slug"] == "pisanje-dokumentacije-za-studij-i-zaposlenje-u-inozemstvu" else ""}
       </div>
       <aside class="page-aside">
         <p class="label">Što obuhvaća</p>
