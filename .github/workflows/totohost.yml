@@ -1,0 +1,40 @@
+# Uploads the site to orbitaprijevodi.com (TotoHost) after every push to main.
+# Runs only once the repository variable TOTOHOST_LIVE is set to "true" (launch day),
+# so nothing touches the old WordPress before Anja moves it out of public_html.
+# Secrets (Settings > Secrets and variables > Actions), entered by Anja herself:
+#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD, optional FTP_DIR (default public_html/)
+name: Objava na orbitaprijevodi.com
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: totohost
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.TOTOHOST_LIVE == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload changed files by FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          server-dir: ${{ secrets.FTP_DIR || 'public_html/' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            _blog/**
+            i18n/**
+            *.py
+            *.md
+            hero-options.html
+            photo-options.html

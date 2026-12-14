@@ -1,0 +1,96 @@
+# orbitaprijevodi.com on TotoHost (Apache / cPanel). Uploaded together with the site.
+# Old WordPress addresses forward to the new pages with 301, so Google keeps their ranking.
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset utf-8
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# One address for everything: https and www
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteRule ^ https://www.orbitaprijevodi.com%{REQUEST_URI} [R=301,L,NE]
+
+# WordPress is gone: its admin, feeds and files answer "gone" so bots stop asking
+RewriteRule ^(wp-admin|wp-includes|wp-content|wp-json)(/|$) - [G,L]
+RewriteRule ^(wp-login\.php|xmlrpc\.php|wp-cron\.php|wp-.*\.php)$ - [G,L]
+RewriteRule ^(.*/)?(feed|comments/feed)/?$ /blog/ [R=301,L]
+RewriteRule ^wp-sitemap.*\.xml$ /sitemap.xml [R=301,L]
+
+# Old blog articles, now under /blog/
+RewriteRule ^otvorenje\-tvrtke/?$ /blog/otvorenje-tvrtke/ [R=301,L,NC]
+RewriteRule ^prevoditelj\-kao\-demijurg/?$ /blog/prevoditelj-kao-demijurg/ [R=301,L,NC]
+RewriteRule ^zasto/?$ /blog/zasto-koristiti-cat-alate/ [R=301,L,NC]
+RewriteRule ^prevodenje\-pravnih\-termina/?$ /blog/prevodenje-pravnih-termina/ [R=301,L,NC]
+RewriteRule ^prijevodi\-medicinske\-dokumentacije/?$ /blog/prijevodi-medicinske-dokumentacije/ [R=301,L,NC]
+RewriteRule ^s/?$ /blog/sto-je-ovjera-apostille/ [R=301,L,NC]
+RewriteRule ^postupak\-legaliziranja\-dokumenata/?$ /blog/postupak-legaliziranja-dokumenata/ [R=301,L,NC]
+RewriteRule ^carobni\-stapic\-za\-velike\-male\-bajkovite\-biznise\-u\-turizmu\-ostale\-mas/?$ /blog/carobni-stapic-za-biznise-u-turizmu/ [R=301,L,NC]
+RewriteRule ^daleki\-rodaci\-utjecaj\-drugih\-naroda\-na\-hrvatski\-jezik\-te\-njihova\-sinergija/?$ /blog/utjecaj-drugih-naroda-na-hrvatski-jezik/ [R=301,L,NC]
+RewriteRule ^it.*s-showbusiness-baby.*$ /blog/its-showbusiness-baby/ [R=301,L,NC]
+RewriteRule ^pismo-kratka-povijest-od-zapada.*$ /blog/pismo-kratka-povijest-od-zapada-do-istoka/ [R=301,L,NC]
+RewriteRule ^njemacki\-je\-zbilja\-neozbiljan\-jezik/?$ /blog/njemacki-je-zbilja-neozbiljan-jezik/ [R=301,L,NC]
+RewriteRule ^izmedu\-dvije\-vatre\-osnovno\-o\-nizozemskom\-jeziku/?$ /blog/osnovno-o-nizozemskom-jeziku/ [R=301,L,NC]
+RewriteRule ^audiovizualno\-prevodenje/?$ /blog/audiovizualno-prevodenje/ [R=301,L,NC]
+RewriteRule ^prevodenje\-medicinskih\-teks/?$ /blog/prevodenje-medicinskih-tekstova/ [R=301,L,NC]
+RewriteRule ^2296\-2/?$ /blog/planski-jezici/ [R=301,L,NC]
+RewriteRule ^bajka\-o\-prijevodima/?$ /blog/bajka-o-prijevodima/ [R=301,L,NC]
+RewriteRule ^mitovi/?$ /blog/mitovi-i-stvarnost-prevoditeljskog-posla/ [R=301,L,NC]
+RewriteRule ^motivacijsko\-pismo\-dodatni\-dasak\-osobnosti/?$ /blog/motivacijsko-pismo/ [R=301,L,NC]
+RewriteRule ^odabir\-najprikladnijeg\-modela\-zivotopisa/?$ /blog/odabir-najprikladnijeg-modela-zivotopisa/ [R=301,L,NC]
+
+# Old WordPress pages with a new address
+RewriteRule ^(tag|category|author)(/.*)?$ /blog/ [R=301,L]
+RewriteRule ^novosti/?$ /blog/ [R=301,L]
+RewriteRule ^o-nama/?$ /#o-nama [R=301,L,NE]
+RewriteRule ^(iskustva-nasih-klijenata|mnenja)(/.*)?$ /#klijenti [R=301,L,NE]
+RewriteRule ^individualne-poduke-stranih-jezika-hrvatskog-jezika-za-strance/?$ /usluge/ [R=301,L]
+RewriteRule ^ovjereni-prijevodi-2/?$ /ovjereni-prijevodi/ [R=301,L]
+RewriteRule ^sudski-tumac-za-slovenski-jezik-2/?$ /sudski-tumac-za-slovenski-jezik/ [R=301,L]
+RewriteRule ^(profesionalno-sastavljanje-zivotopisa|motivacijsko-pismo-dodatni-dasak-osobnosti-2)/?$ /profesionalno-sastavljanje-zivotopisa-cv-curriculum-vitae/ [R=301,L]
+RewriteRule ^certified-translations-english/?$ /en/ovjereni-prijevodi/ [R=301,L]
+RewriteRule ^beglaubigte-ubersetzungen-deutsch/?$ /de/ovjereni-prijevodi/ [R=301,L]
+RewriteRule ^traduzioni-asseverate-italiano/?$ /it/ovjereni-prijevodi/ [R=301,L]
+RewriteRule ^cookies/?$ /zastita-privatnosti/ [R=301,L]
+RewriteRule ^(zahvala|pocetna-stranica)/?$ / [R=301,L]
+
+# Folders without the closing slash
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.*[^/])$ /$1/ [R=301,L]
+</IfModule>
+
+# Build files never need to be reachable
+<FilesMatch "\.(py|md|json|yml|yaml|txt\.bak|ini|log)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^(robots|llms)\.txt$">
+  Require all granted
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType image/jpeg "access plus 6 months"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType image/svg+xml "access plus 6 months"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json image/svg+xml application/xml
+</IfModule>

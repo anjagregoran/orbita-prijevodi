@@ -11,6 +11,9 @@ def md_inline(t):
 def md_html(text):
     out = []
     for block in re.split(r"\n\s*\n", text.strip()):
+        if block.strip().startswith('<div class="table-wrap">'):  # tables from the old WordPress articles, kept as HTML
+            out.append(block.strip())
+            continue
         lines = block.strip().split("\n")
         if lines[0].startswith("## "):
             out.append(f"<h2>{md_inline(lines[0][3:])}</h2>")
@@ -76,7 +79,7 @@ for p in posts:
 path = "blog/"
 cards = "".join(f'''<a class="svc-card" href="{p["slug"]}/"><p class="post-date">{p["date_hr"]}</p><h3>{e(p["title"])}</h3><p>{e(p["desc"])}</p><span>Pročitajte</span></a>''' for p in posts)
 if posts:
-    listing = f'<div class="svc-cards">{cards}</div>'
+    listing = f'<div class="svc-cards" lang="hr" translate="no">{cards}</div>'  # articles exist in Croatian only
 else:
     listing = '''<div class="blog-empty">
       <h2>Prvi članci stižu uskoro</h2>
@@ -104,7 +107,7 @@ home_section = f'''
     <div class="svc-cards">{home_cards}</div>
     <p class="blog-more"><a class="pill pill-line" href="blog/">Svi članci</a></p>
   </section>
-  ''' if posts else ""
+  ''' if posts and posts[0]["date"] >= "2026" else ""  # old WordPress articles stay off the home page; it shows up with the first new post
 home = open("index.html").read()
 home = re.sub(r"<!--BLOG-->.*?<!--/BLOG-->", lambda m: "<!--BLOG-->" + home_section + "<!--/BLOG-->", home, flags=re.S)
 open("index.html", "w").write(home)

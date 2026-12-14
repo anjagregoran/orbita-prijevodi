@@ -8,7 +8,7 @@ import json, os, html, re
 from urllib.parse import quote
 
 SITE = "https://www.orbitaprijevodi.com"
-V = "168"  # bump together with ?v= in index.html
+V = "169"  # bump together with ?v= in index.html
 
 BLOG_NAV = '\n    <a href="../blog/">Blog</a>'
 BLOG_LI = '<li><a href="../blog/">Blog</a></li>'
@@ -669,7 +669,7 @@ home = re.sub(r"<!--CLIENTS-->.*?<!--/CLIENTS-->", lambda m: "<!--CLIENTS-->" + 
 open("index.html", "w").write(home)
 
 # Old addresses that now live elsewhere: send people (and Google) to the right place
-REDIRECTS = {"o-nama": "../#o-nama", "novosti": "../", "individualne-poduke-stranih-jezika-hrvatskog-jezika-za-strance": "../usluge/"}
+REDIRECTS = {"o-nama": "../#o-nama", "novosti": "../blog/", "individualne-poduke-stranih-jezika-hrvatskog-jezika-za-strance": "../usluge/"}
 for slug, target in REDIRECTS.items():
     final = SITE + "/" + (target.replace("../", "") or "")
     write(slug, f'''<!doctype html><html lang="hr"><head><meta charset="utf-8"><title>Orbita prijevodi</title>
@@ -688,6 +688,29 @@ with open("sitemap.xml", "w") as f:
     f.write("</urlset>\n")
 with open("robots.txt", "w") as f:
     f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+
+# llms.txt: a plain summary so AI assistants (ChatGPT, Claude, Perplexity) can describe Orbita correctly
+def office_txt(o):
+    return f"- {o['label']}: {o['street']}, {o['city']}; tel. {', '.join(d for d, _ in o['phones'])}; {o['email']}"
+with open("llms.txt", "w") as f:
+    f.write("# Orbita prijevodi\n\n> Prevoditeljska agencija OMNIA d.o.o. s uredima u Kastvu (Rijeka) i Zagrebu: ovjereni prijevodi sudskih tumača, "
+            "pisani i usmeni prijevodi, lektura, pisanje tekstova i ishođenje dokumenata za više od 30 jezika.\n\n"
+            "Ponuda u roku od sat vremena, uredi radnim danom od 8 do 16 sati, mobiteli dostupni 24 sata. Cijena prijevoda računa se po kartici (1800 znakova s razmacima).\n\n"
+            "## Uredi i kontakt\n\n" + "\n".join(office_txt(o) for o in OFFICES.values()) + "\n\n## Usluge\n\n"
+            + "\n".join(f"- [{s_['name']}]({SITE}/{s_['slug']}/): {s_['desc']}" for s_ in SERVICES)
+            + f"\n\n## Korisne stranice\n\n- [Sve usluge]({SITE}/usluge/)\n- [Česta pitanja]({SITE}/cesta-pitanja/)\n- [Kontakt i upit za ponudu]({SITE}/kontakt/)"
+            f"\n- [Sudski tumači za sve jezike]({SITE}/sudski-tumaci-za-sve-jezike/)\n- [Blog]({SITE}/blog/)"
+            f"\n- English: {SITE}/en/ · Deutsch: {SITE}/de/ · Slovenščina: {SITE}/sl/ · Italiano: {SITE}/it/\n")
+
+# 404 page: served by the host at any depth, so every link is absolute from the site root
+NF_LINKS = '<section class="section"><p class="blog-more"><a class="pill" href="../">Početna stranica</a> <a class="pill pill-line" href="../usluge/">Usluge</a> <a class="pill pill-line" href="../kontakt/">Kontakt</a></p></section>\n'
+nf = (head("Stranica nije pronađena | Orbita prijevodi", "Stranica koju tražite ne postoji ili je premještena.", "404.html", {"@context": "https://schema.org"})
+      + NAV + "<main>\n  " + page_hero([("Početna", "../"), ("Stranica nije pronađena", None)], ("Ova stranica ", "ne postoji"),
+      "Možda je premještena ili je adresa pogrešno upisana. Sve naše usluge pronaći ćete na početnoj stranici, a rado ćemo Vam pomoći i telefonom.")
+      + "  " + NF_LINKS + "</main>\n" + footer())
+nf = nf.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1).replace('"../', '"/')
+nf = re.sub(r'<link rel="canonical"[^>]*>', "", nf)
+open("404.html", "w").write(nf)
 
 exec(open("i18n.py").read())
 
