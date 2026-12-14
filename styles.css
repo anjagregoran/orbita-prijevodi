@@ -785,3 +785,16 @@ body:not(.subpage) .hero .lp-offices a:hover { color: #fff; border-bottom-color:
   .nav:not(.nav-lp) .nav-links a.nav-sister span::after { content: " ↗"; }
   .nav:not(.nav-lp) .nav-links a.nav-sister:hover { background: none; color: var(--accent); }
 }
+
+/* 14 Dec: the slogan sits under the globe like a caption, not above the headline */
+body:not(.subpage) .hero .globe-wrap .typed { position: absolute; left: 0; right: 0; bottom: -4px; margin: 0; min-height: 1.3em; text-align: center; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(18px, 1.6vw, 24px); letter-spacing: 0; text-transform: none; color: #fbf5ec; text-shadow: 0 1px 2px rgba(20, 12, 6, 0.55), 0 0 18px rgba(20, 12, 6, 0.6); opacity: 1; pointer-events: none; }
+@media (max-width: 900px) { body:not(.subpage) .hero .globe-wrap .typed { position: static; margin-top: 6px; font-size: 18px; } }
+/* 14 Dec: on wide screens the Abroad link sits behind a thin line, in italic, as an addition (Anja chose idea 3) */
+@media (min-width: 1421px) {
+  .nav:not(.nav-lp) .nav-links a.nav-sister { display: flex; flex-direction: column; justify-content: center; gap: 1px; margin-left: 10px; padding: 4px 6px 4px 20px; border-left: 1px solid rgba(28, 31, 36, 0.22); border-radius: 0; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 16px; line-height: 1.1; }
+  .nav.on-dark:not(.nav-lp) .nav-links a.nav-sister { border-left-color: rgba(255, 255, 255, 0.35); }
+  .nav:not(.nav-lp) .nav-links a.nav-sister::after { content: none; }
+  .nav:not(.nav-lp) .nav-links a.nav-sister span { display: block; font-family: var(--sans); font-style: normal; font-weight: 400; font-size: 11px; letter-spacing: 0.04em; opacity: 0.75; }
+  .nav:not(.nav-lp) .nav-links a.nav-sister span::after { content: " ↗"; }
+  .nav:not(.nav-lp) .nav-links a.nav-sister:hover { background: none; color: var(--accent); }
+}
