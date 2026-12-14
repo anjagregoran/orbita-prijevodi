@@ -32,11 +32,11 @@ document.querySelectorAll(".send-form").forEach((form) => {
       form.reset();
       openedAt = Date.now();
       const within = form.dataset.quote || "einer halben Stunde";
-      say(`Vielen Dank! Ihre Anfrage wurde gesendet. Unser Angebot erhalten Sie in spätestens ${within}.`, true);
+      say(`Vielen Dank! Ihre Anfrage wurde gesendet. Unser Angebot erhalten Sie spätestens nach ${within}.`, true);
       if (window.orbitaTrack) window.orbitaTrack("generate_lead", { form: form.id || "landing" });
     } catch (err) {
       say(err.message && err.message !== "send" && !/JSON/.test(err.message) ? err.message
-        : "Ihre Anfrage konnte gerade leider nicht gesendet werden. Bitte senden Sie uns Ihr Dokument an info@orbitaprijevodi.com oder per WhatsApp an 098 163 19 30.");
+        : "Ihre Anfrage konnte gerade nicht gesendet werden. Bitte senden Sie uns Ihr Dokument per E-Mail an info@orbitaprijevodi.com oder per WhatsApp an 098 163 19 30.");
     } finally {
       button.disabled = false;
     }
@@ -48,7 +48,7 @@ document.querySelectorAll(".send-form").forEach((form) => {
     const chosen = [...form.querySelectorAll('[name="svc[]"]:checked')].map((c) => c.value);
     const fixed = form.elements.service && form.elements.service.value;
     if (fixed) chosen.push(fixed);
-    if (interp) interp.hidden = !chosen.includes("Dolmetschen");
+    if (interp) interp.hidden = !chosen.includes("Mündliche Übersetzungen");
     if (lekt) lekt.hidden = !chosen.includes("Lektorat und Korrektorat");
   };
   form.addEventListener("change", fit);

@@ -43,7 +43,7 @@
     if (document.getElementById("cookieBar")) return;
     var d = document.createElement("div");
     d.className = "cookie-bar"; d.id = "cookieBar"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Piškotki");
-    d.innerHTML = '<p><strong>Piškotki</strong> Pomagajo nam razumeti, kako obiskovalci najdejo stran in kako uspešni so naši oglasi. Analitične in oglaševalske piškotke vklopimo le z vašo privolitvijo. <a href="' + root + lp + 'zastita-privatnosti/">Več o tem</a></p>' +
+    d.innerHTML = '<p><strong>Piškotki</strong> Pomagajo nam ugotoviti, kako obiskovalci najdejo našo spletno stran in kako uspešni so naši oglasi. Analitične in oglaševalske piškotke omogočimo le z vašo privolitvijo. <a href="' + root + lp + 'zastita-privatnosti/">Več o tem</a></p>' +
       '<div><button type="button" class="pill pill-line" data-c="necessary">Samo nujni</button><button type="button" class="pill pill-ink" data-c="all">Sprejmem vse</button></div>';
     d.addEventListener("click", function (e) {
       var b = e.target.closest("button[data-c]");

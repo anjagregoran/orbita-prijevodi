@@ -15,12 +15,12 @@ document.querySelectorAll(".send-form").forEach((form) => {
     const name = form.elements.name.value.trim();
     const email = form.elements.email.value.trim();
     const phone = form.elements.phone.value.trim();
-    if (!name) { say("Vpišite ime in priimek, da bomo vedeli, komu odgovarjamo."); form.elements.name.focus(); return; }
-    if (!email && !phone) { say("Vpišite e-naslov ali telefonsko številko, da vam bomo lahko poslali ponudbo."); form.elements.email.focus(); return; }
+    if (!name) { say("Vnesite ime in priimek, da bomo vedeli, komu naj odgovorimo."); form.elements.name.focus(); return; }
+    if (!email && !phone) { say("Vnesite e-naslov ali telefonsko številko, da vam bomo lahko poslali ponudbo."); form.elements.email.focus(); return; }
     if (email && !form.elements.email.checkValidity()) { say("Preverite e-naslov."); form.elements.email.focus(); return; }
     const files = [...form.querySelector('input[type="file"]').files];
     if (files.length > MAX_FILES) { say(`Priložite lahko največ ${MAX_FILES} datotek.`); return; }
-    if (files.reduce((n, f) => n + f.size, 0) > MAX_BYTES) { say("Datoteke skupaj presegajo 20 MB. Pošljite jih v dveh povpraševanjih ali po e-pošti."); return; }
+    if (files.reduce((n, f) => n + f.size, 0) > MAX_BYTES) { say("Skupna velikost datotek presega 20 MB. Pošljite jih v dveh ločenih povpraševanjih ali po e-pošti."); return; }
 
     spent.value = String(Date.now() - openedAt);
     button.disabled = true;
@@ -32,11 +32,11 @@ document.querySelectorAll(".send-form").forEach((form) => {
       form.reset();
       openedAt = Date.now();
       const within = form.dataset.quote || "pol ure";
-      say(`Hvala! Povpraševanje je poslano, ponudbo pa vam bomo poslali najpozneje v ${within}.`, true);
+      say(`Hvala! Vaše povpraševanje je bilo poslano. Ponudbo vam bomo poslali najpozneje v ${within}.`, true);
       if (window.orbitaTrack) window.orbitaTrack("generate_lead", { form: form.id || "landing" });
     } catch (err) {
       say(err.message && err.message !== "send" && !/JSON/.test(err.message) ? err.message
-        : "Pošiljanje trenutno ni mogoče. Dokument nam pošljite na info@orbitaprijevodi.com ali prek WhatsAppa na številko 098 163 19 30.");
+        : "Pošiljanje trenutno ni uspelo. Dokument nam pošljite na info@orbitaprijevodi.com ali prek WhatsAppa na številko 098 163 19 30.");
     } finally {
       button.disabled = false;
     }
@@ -48,7 +48,7 @@ document.querySelectorAll(".send-form").forEach((form) => {
     const chosen = [...form.querySelectorAll('[name="svc[]"]:checked')].map((c) => c.value);
     const fixed = form.elements.service && form.elements.service.value;
     if (fixed) chosen.push(fixed);
-    if (interp) interp.hidden = !chosen.includes("Tolmačenje");
+    if (interp) interp.hidden = !chosen.includes("Ustno prevajanje");
     if (lekt) lekt.hidden = !chosen.includes("Lektoriranje in korektura");
   };
   form.addEventListener("change", fit);

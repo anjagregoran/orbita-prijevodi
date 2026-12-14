@@ -20,7 +20,7 @@ document.querySelectorAll(".send-form").forEach((form) => {
     if (email && !form.elements.email.checkValidity()) { say("Please check your e-mail address."); form.elements.email.focus(); return; }
     const files = [...form.querySelector('input[type="file"]').files];
     if (files.length > MAX_FILES) { say(`You can attach up to ${MAX_FILES} files.`); return; }
-    if (files.reduce((n, f) => n + f.size, 0) > MAX_BYTES) { say("Your files are larger than 20 MB in total. Please send them in two enquiries or by e-mail."); return; }
+    if (files.reduce((n, f) => n + f.size, 0) > MAX_BYTES) { say("Your files exceed the 20 MB limit in total. Please split them between two enquiries or send them by e-mail."); return; }
 
     spent.value = String(Date.now() - openedAt);
     button.disabled = true;
@@ -32,7 +32,7 @@ document.querySelectorAll(".send-form").forEach((form) => {
       form.reset();
       openedAt = Date.now();
       const within = form.dataset.quote || "half an hour";
-      say(`Thank you! Your enquiry has been sent, and we will send you a quote within ${within} at the latest.`, true);
+      say(`Thank you! Your enquiry has been sent, and we will send you a quote within ${within}.`, true);
       if (window.orbitaTrack) window.orbitaTrack("generate_lead", { form: form.id || "landing" });
     } catch (err) {
       say(err.message && err.message !== "send" && !/JSON/.test(err.message) ? err.message

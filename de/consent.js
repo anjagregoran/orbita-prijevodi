@@ -44,7 +44,7 @@
     var d = document.createElement("div");
     d.className = "cookie-bar"; d.id = "cookieBar"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Cookies");
     d.innerHTML = '<p><strong>Cookies</strong> Cookies helfen uns zu sehen, wie Besucher die Website finden und wie erfolgreich unsere Anzeigen sind. Analyse- und Werbe-Cookies aktivieren wir nur mit Ihrer Einwilligung. <a href="' + root + lp + 'zastita-privatnosti/">Mehr dazu</a></p>' +
-      '<div><button type="button" class="pill pill-line" data-c="necessary">Nur notwendige</button><button type="button" class="pill pill-ink" data-c="all">Alle akzeptieren</button></div>';
+      '<div><button type="button" class="pill pill-line" data-c="necessary">Nur notwendige Cookies</button><button type="button" class="pill pill-ink" data-c="all">Alle annehmen</button></div>';
     d.addEventListener("click", function (e) {
       var b = e.target.closest("button[data-c]");
       if (!b) return;
