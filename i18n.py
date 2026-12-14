@@ -418,6 +418,7 @@ for L in OTHER:
         out = etree.tostring(tree.getroottree(), encoding=str, method="html", doctype="<!doctype html>")
         out = out.replace(_q(WA_HR), _q(tr(WA_HR)))
         out = put_switcher(out, L, p, here)
+        out = out.replace("abroadclubusa.com/lista.html?lang=hr", "abroadclubusa.com/lista.html?lang=en")
         save(f"{L}/{html_path(p)}", out + "\n")
         new_urls.append(f"{L}/{p}")
 

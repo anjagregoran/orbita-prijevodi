@@ -8,7 +8,7 @@ import json, os, html, re
 from urllib.parse import quote
 
 SITE = "https://www.orbitaprijevodi.com"
-V = "165"  # bump together with ?v= in index.html
+V = "166"  # bump together with ?v= in index.html
 
 BLOG_NAV = '\n    <a href="../blog/">Blog</a>'
 BLOG_LI = '<li><a href="../blog/">Blog</a></li>'
@@ -310,7 +310,7 @@ NAV = f'''<header class="nav" id="nav">
     <a href="../cesta-pitanja/">Česta pitanja</a>{BLOG_NAV}
     <a href="../#o-nama">O nama</a>
     <a href="../kontakt/">Kontakt</a>
-    <a class="nav-sister" href="https://abroadclubusa.com/" target="_blank" rel="noopener">Školovanje u SAD-⁠u<span>Abroad Club USA</span></a>
+    <a class="nav-sister" href="https://abroadclubusa.com/lista.html?lang=hr" target="_blank" rel="noopener">Školovanje u SAD-⁠u<span>Abroad Club USA</span></a>
   </nav>
   <!--LANG--><!--/LANG-->
   <a class="pill pill-ink nav-cta" href="../#ponuda">Zatražite ponudu</a>
@@ -485,7 +485,7 @@ def footer():
     <p>Riječima povezujemo svjetove.</p>
   </div>
   <div class="footer-links">
-    <div><p class="label">Usluge</p><ul>{svc}</ul></div>
+    <div><p class="label">Usluge</p><ul>{svc}</ul><p class="footer-sister">Razmjena i programi u SAD-⁠u <a href="https://abroadclubusa.com/lista.html?lang=hr" target="_blank" rel="noopener">Abroad Club USA</a></p></div>
     <div><p class="label">Gradovi</p><ul><li><a href="../prijevodi-rijeka/">Prijevodi Rijeka i Kastav</a></li><li><a href="../prijevodi-zagreb/">Prijevodi Zagreb</a></li></ul></div>
     <div><p class="label">Orbita</p><ul><li><a href="../cesta-pitanja/">Česta pitanja</a></li>{BLOG_LI}<li><a href="../kontakt/">Kontakt</a></li><li><a href="../#o-nama">O nama</a></li><li><a href="../#ponuda">Zatražite ponudu</a></li></ul></div>
   </div>
@@ -494,7 +494,6 @@ def footer():
     <span>© <span id="year"></span> Orbita prijevodi · OMNIA d.o.o., OIB 42140363484</span>
     <nav><a href="../kontakt/">Kontakt</a><a href="../pravne-informacije/">Pravne informacije</a><a href="../zastita-privatnosti/">Zaštita privatnosti</a><a href="#" data-cookie-settings>Postavke kolačića</a></nav>
   </div>
-  <p class="footer-sister">Školovanje u SAD-⁠u: <a href="https://abroadclubusa.com/" target="_blank" rel="noopener">Abroad Club USA</a></p>
 </footer>
 <script src="../page.js?v={V}"></script>
 <script src="../consent.js?v={V}"></script>
