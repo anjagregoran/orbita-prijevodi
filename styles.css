@@ -748,6 +748,7 @@ body:not(.subpage) .hero .lp-offices a:hover { color: #fff; border-bottom-color:
 
 /* Longer words in the other languages: menu links sit closer on smaller laptops, long buttons may take two lines on phones */
 @media (min-width: 1421px) { .nav-links a { padding-inline: 12px; } .nav-links { gap: 0; } }
+@media (min-width: 1421px) { html:lang(de) .nav-links a { padding-inline: 9px; } }
 @media (max-width: 900px) { .services > *, .offer > *, .page-body > * { min-width: 0; } html:not(:lang(hr)) .pill { white-space: normal; text-align: center; } html:not(:lang(hr)) .nav .pill { white-space: nowrap; } }
 @media (max-width: 560px) { .hero-text { min-width: 0; } .footer-bottom nav { flex-wrap: wrap; row-gap: 8px; } html:not(:lang(hr)) .page-hero h1 { font-size: clamp(30px, 9vw, 42px); overflow-wrap: break-word; } html:not(:lang(hr)) .crumbs { overflow-wrap: anywhere; } }
 

@@ -34,7 +34,7 @@ const SERVICES = [
     slug: "ishodenje-dokumenata",
     short: "Zahtjev, prijevod, Apostille i dostava",
     text: "Trebate dokument iz Hrvatske ili ga pripremate za uporabu u inozemstvu? Pomažemo prilikom predaje zahtjeva i preuzimanja dokumenata te po potrebi organiziramo ovjereni prijevod, nadovjeru i dostavu.",
-    items: ["Ishođenje hrvatskih dokumenata za klijente u inozemstvu, primjerice potvrda o nekažnjavanju, rodnih i vjenčanih listova", "Pomoć pri pribavljanju školskih i fakultetskih potvrda za posao ili studij", "Pomoć tvrtkama pri pribavljanju izvadaka iz sudskog registra za poslovanje u inozemstvu", "Pomoć pri ispunjavanju zahtjeva i upute za sastavljanje punomoći", "Predaja zahtjeva i preuzimanje dokumenata u Vaše ime kada to ustanova dopušta", "Apostille i druge nadovjere za klijente koji žive u drugom gradu ili državi", "Ovjereni prijevod dokumenta i, po potrebi, priloženih ovjera", "Dostava izvornika i ovjerenih prijevoda u Hrvatskoj i inozemstvu"]
+    items: ["Ishođenje hrvatskih dokumenata za klijente u inozemstvu, primjerice potvrda o nekažnjavanju, rodnih i vjenčanih listova", "Pomoć pri pribavljanju školskih i fakultetskih potvrda za posao ili studij", "Pomoć poslovnim subjektima pri pribavljanju izvadaka iz sudskog registra za poslovanje u inozemstvu", "Pomoć pri ispunjavanju zahtjeva i upute za sastavljanje punomoći", "Predaja zahtjeva i preuzimanje dokumenata u Vaše ime kada to ustanova dopušta", "Apostille i druge nadovjere za klijente koji žive u drugom gradu ili državi", "Ovjereni prijevod dokumenta i, po potrebi, priloženih ovjera", "Dostava izvornika i ovjerenih prijevoda u Hrvatskoj i inozemstvu"]
   },
   {
     name: "Životopisi i motivacijska pisma",
@@ -61,7 +61,7 @@ const SERVICES = [
     name: "Marketinški tekstovi",
     slug: "marketinski-tekstovi",
     short: "Za tisak, radio, televiziju i internet",
-    text: "Tekstove pišemo s pažnjom prema identitetu Vaše tvrtke i mediju u kojem se objavljuju. Poslovnim subjektima pomažemo i u daljnjem predstavljanju na tržištu, od pisanja projekata do reklamnih tekstova.",
+    text: "Tekstove pišemo s pažnjom prema identitetu Vašeg poslovnog subjekta i mediju u kojem se objavljuju. Poslovnim subjektima pomažemo i u daljnjem predstavljanju na tržištu, od pisanja projekata do reklamnih tekstova.",
     items: ["Reklame", "Brošure i katalozi", "Pozivnice i cjenici", "Tekstovi za mrežne stranice"]
   }
 ];

@@ -32,7 +32,7 @@ JS_STRINGS = [
     "Možete priložiti najviše ${MAX_FILES} datoteka.",
     "Datoteke su zajedno veće od 20 MB. Pošaljite ih u dva upita ili e-poštom.",
     "Šaljemo upit…",
-    "Hvala! Upit je poslan, a ponudu ćemo Vam poslati najkasnije unutar ${within}.",
+    "Hvala! Upit je poslan, a ponudu ćemo Vam poslati u roku od ${within}.",
     "pola sata",
     "Slanje trenutačno nije uspjelo. Pošaljite nam dokument na info@orbitaprijevodi.com ili WhatsAppom na 098 163 19 30.",
     "Usmeno prevođenje", "Lektura i korektura",

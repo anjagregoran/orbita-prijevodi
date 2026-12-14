@@ -1262,12 +1262,6 @@
   ]
  },
  {
-  "hr": "Web stranica",
-  "where": [
-   "/"
-  ]
- },
- {
   "hr": "Pošaljite upit",
   "where": [
    "/",
@@ -3050,7 +3044,7 @@
   ]
  },
  {
-  "hr": "putem obrasca na stranici,",
+  "hr": "ispunite obrazac na stranici,",
   "where": [
    "/pisani-prijevodi/",
    "/asistiranje-u-pisanju-teksta/",
@@ -3063,7 +3057,7 @@
   ]
  },
  {
-  "hr": "putem <a href=\"viber://chat?number=%2B385981631930\">Vibera</a>/<a href=\"https://wa.me/385981631930\" target=\"_blank\" rel=\"noopener\">WhatsAppa</a> na <a href=\"tel:+385981631930\">098 163 19 30</a> ili <a href=\"tel:+385916126784\">091 612 6784</a>.",
+  "hr": "javite nam se <a href=\"viber://chat?number=%2B385981631930\">Viberom</a> ili <a href=\"https://wa.me/385981631930\" target=\"_blank\" rel=\"noopener\">WhatsAppom</a> na <a href=\"tel:+385981631930\">098 163 19 30</a> ili <a href=\"tel:+385916126784\">091 612 6784</a>.",
   "where": [
    "/pisani-prijevodi/",
    "/asistiranje-u-pisanju-teksta/",
@@ -3082,7 +3076,7 @@
   ]
  },
  {
-  "hr": "Simultano, konsekutivno i šaptano prevođenje na sastancima, konferencijama i sajmovima, te sudski tumač kod javnog bilježnika ili na sudu. Rijeka i Zagreb.",
+  "hr": "Simultano, konsekutivno i šaptano prevođenje na sastancima, konferencijama i sajmovima te sudski tumač kod javnog bilježnika ili na sudu. Rijeka i Zagreb.",
   "where": [
    "/usmeni-prijevodi/"
   ]
@@ -3230,7 +3224,7 @@
   ]
  },
  {
-  "hr": "Vašim tekstovima dajemo završni sjaj, kako bi tekst koji izlazi u javnost bio jezično besprijekoran i stilski dotjeran.",
+  "hr": "Vašim tekstovima dajemo završni sjaj kako bi tekst koji izlazi u javnost bio jezično besprijekoran i stilski dotjeran.",
   "where": [
    "/lektoriranje/",
    "/usluge/"
@@ -3415,7 +3409,7 @@
   ]
  },
  {
-  "hr": "Pomoć tvrtkama pri pribavljanju izvadaka iz sudskog registra za poslovanje u inozemstvu",
+  "hr": "Pomoć poslovnim subjektima pri pribavljanju izvadaka iz sudskog registra za poslovanje u inozemstvu",
   "where": [
    "/ishodenje-dokumenata/",
    "content.js"
@@ -3511,19 +3505,19 @@
   ]
  },
  {
-  "hr": "Tko izdaje: Općinski sudovi (ili putem sustava e-Građani).",
+  "hr": "Tko izdaje: općinski sudovi (ili putem sustava e-Građani).",
   "where": [
    "/ishodenje-dokumenata/"
   ]
  },
  {
-  "hr": "Što dokazuje: Da se protiv Vas trenutačno ne vodi kazneni postupak za kaznena djela koja se progone po službenoj dužnosti (nema pravomoćnog rješenja o istrazi, potvrđene optužnice, kaznenog naloga ni nepravomoćne presude).",
+  "hr": "Što dokazuje: da se protiv Vas trenutačno ne vodi kazneni postupak za kaznena djela koja se progone po službenoj dužnosti (nema pravomoćnog rješenja o istrazi, potvrđene optužnice, kaznenog naloga ni nepravomoćne presude).",
   "where": [
    "/ishodenje-dokumenata/"
   ]
  },
  {
-  "hr": "Kada se traži: Najčešće pri zapošljavanju, natječajima i sličnim postupcima.",
+  "hr": "Kada se traži: najčešće pri zapošljavanju, natječajima i sličnim postupcima.",
   "where": [
    "/ishodenje-dokumenata/"
   ]
@@ -3541,19 +3535,19 @@
   ]
  },
  {
-  "hr": "Što dokazuje: Da niste pravomoćno osuđivani za kaznena djela.",
+  "hr": "Što dokazuje: da niste pravomoćno osuđivani za kaznena djela.",
   "where": [
    "/ishodenje-dokumenata/"
   ]
  },
  {
-  "hr": "Kada se traži: Često za potrebe u inozemstvu (uz propisane obrasce i ovjere) te u postupcima gdje se provjerava ranija pravomoćna osuđivanost.",
+  "hr": "Kada se traži: često za potrebe u inozemstvu (uz propisane obrasce i ovjere) te u postupcima gdje se provjerava ranija pravomoćna osuđivanost.",
   "where": [
    "/ishodenje-dokumenata/"
   ]
  },
  {
-  "hr": "(Napomena: sudovi izdaju i uvjerenje da se ne vodi prekršajni postupak, što je zasebna isprava od kaznenog postupka i kaznene evidencije.)",
+  "hr": "(Napomena: sudovi izdaju i uvjerenje da se ne vodi prekršajni postupak. Ono se razlikuje i od uvjerenja da se ne vodi kazneni postupak i od potvrde iz kaznene evidencije.)",
   "where": [
    "/ishodenje-dokumenata/"
   ]
@@ -3565,7 +3559,7 @@
   ]
  },
  {
-  "hr": "Da. Ako imate pristup sustavu e-Građani, potvrdu u elektroničkom obliku možete zatražiti i sami, a izdavanje je potpuno besplatno. Nadovjera potvrdom Apostille moguća je samo na ispravi izdanoj u papirnatom obliku, potpisanoj od ovlaštenog službenika i ovjerenoj službenim pečatom. Ako je za Vaš slučaj potrebna potvrda Apostille, papirnatu potvrdu s potpisom i pečatom trebate zatražiti u sjedištu Ministarstva pravosuđa, uprave i digitalne transformacije. Treba također imati na umu da za određene javne isprave koje se koriste unutar Europske unije, kao i u državama s kojima Hrvatska ima odgovarajuće međunarodne ugovore, Apostille nije potreban.",
+  "hr": "Da. Ako imate pristup sustavu e-Građani, potvrdu u elektroničkom obliku možete zatražiti i sami, a izdavanje je potpuno besplatno. Ako Vam za ovu potvrdu treba Apostille, u sjedištu Ministarstva zatražite papirnati primjerak s potpisom ovlaštenog službenika i službenim pečatom. Treba također imati na umu da za određene javne isprave koje se koriste unutar Europske unije, kao i u državama s kojima Hrvatska ima odgovarajuće međunarodne ugovore, Apostille nije potreban.",
   "where": [
    "/ishodenje-dokumenata/"
   ]
@@ -3577,7 +3571,7 @@
   ]
  },
  {
-  "hr": "Svi strani državljani mogu koristiti portal e-Građani <strong>ako posjeduju <a href=\"https://porezna-uprava.gov.hr/hr/dodjeljivanje-oib-a/4338\" target=\"_blank\" rel=\"noopener\">Osobni identifikacijski broj (OIB)</a></strong>, temeljem kojeg mogu pribaviti jednu od vjerodajnica u Republici Hrvatskoj s <a href=\"https://gov.hr/hr/lista-prihvacenih-vjerodajnica/1792\" target=\"_blank\" rel=\"noopener\">liste prihvaćenih vjerodajnica</a>. Također EU/EGP građani mogu koristiti usluge ukoliko posjeduju neku od vjerodajnica iz EU/EGP država koje su priznate za prekogranično korištenje elektroničkih usluga.",
+  "hr": "Svi strani državljani mogu koristiti portal e-Građani <strong>ako posjeduju <a href=\"https://porezna-uprava.gov.hr/hr/dodjeljivanje-oib-a/4338\" target=\"_blank\" rel=\"noopener\">osobni identifikacijski broj (OIB)</a></strong>, temeljem kojeg mogu pribaviti jednu od vjerodajnica u Republici Hrvatskoj s <a href=\"https://gov.hr/hr/lista-prihvacenih-vjerodajnica/1792\" target=\"_blank\" rel=\"noopener\">liste prihvaćenih vjerodajnica</a>. Također državljani država članica EU-a i ostalih država EGP-a mogu koristiti usluge ukoliko posjeduju neku od vjerodajnica iz država članica EU-a i ostalih država EGP-a koje su priznate za prekogranično korištenje elektroničkih usluga.",
   "where": [
    "/ishodenje-dokumenata/"
   ]
@@ -3595,7 +3589,7 @@
   ]
  },
  {
-  "hr": "Države članice Europske unije: za javne isprave obuhvaćene Uredbom (EU) 2016/1191 nadovjera potvrdom Apostille nije potrebna. U određenim slučajevima višejezični standardni obrazac može zamijeniti ovjereni prijevod.",
+  "hr": "Države članice Europske unije: za javne isprave obuhvaćene Uredbom (EU) 2016/1191 nadovjera potvrdom Apostille nije potrebna. Za određene javne isprave prijevod nije potreban ako je ispravi priložen višejezični standardni obrazac i tijelo kojem se isprava podnosi smatra da su podaci u obrascu dostatni.",
   "where": [
    "/ishodenje-dokumenata/"
   ]
@@ -3716,13 +3710,13 @@
   ]
  },
  {
-  "hr": "Potrebno je poslati kopije potvrda o školovanju, popis poslova i radnih mjesta i osobne podatke (kontakt podaci, hobiji, vještine, interesi i sl.) na naš e-mail: <a href=\"mailto:info@orbitaprijevodi.com\">info@orbitaprijevodi.com</a>.",
+  "hr": "Potrebno je poslati kopije potvrda o školovanju, popis poslova i radnih mjesta te osobne podatke (podatke za kontakt, hobije, vještine, interese i sl.) na naš e-mail: <a href=\"mailto:info@orbitaprijevodi.com\">info@orbitaprijevodi.com</a>.",
   "where": [
    "/asistiranje-u-pisanju-teksta/"
   ]
  },
  {
-  "hr": "Također trebate javiti na kojem jeziku Vam je potreban životopis (hrvatski i/ili želite li izradu/prijevod na neki jezik).",
+  "hr": "Navedite trebate li životopis na hrvatskom, na drugom jeziku ili na više jezika. Ako ga trebate na drugom jeziku, navedite jezik i želite li izradu ili prijevod životopisa.",
   "where": [
    "/asistiranje-u-pisanju-teksta/"
   ]
@@ -4004,7 +3998,7 @@
   ]
  },
  {
-  "hr": "Da. Marketinške tekstove prevodimo i prilagođavamo tako da na stranom jeziku zvuče prirodno i zadrže ton Vaše tvrtke.",
+  "hr": "Da. Marketinške tekstove prevodimo i prilagođavamo tako da na stranom jeziku zvuče prirodno i zadrže ton Vašeg poslovnog subjekta.",
   "where": [
    "/marketinski-tekstovi/"
   ]
@@ -4124,7 +4118,7 @@
   ]
  },
  {
-  "hr": "Podaci o tvrtki OMNIA d.o.o., koja pruža usluge pod nazivom Orbita prijevodi: sjedište, sudski registar, OIB i kontakt.",
+  "hr": "Podaci o poslovnom subjektu OMNIA d.o.o., koji pruža usluge pod nazivom Orbita prijevodi: sjedište, sudski registar, OIB i kontakt.",
   "where": [
    "/pravne-informacije/"
   ]
@@ -4136,7 +4130,7 @@
   ]
  },
  {
-  "hr": "Orbita prijevodi usluga je tvrtke OMNIA d.o.o. iz Kastva.",
+  "hr": "Orbita prijevodi usluga je poslovnog subjekta OMNIA d.o.o. iz Kastva.",
   "where": [
    "/pravne-informacije/"
   ]
@@ -4196,7 +4190,7 @@
   ]
  },
  {
-  "hr": "Diana Jenul, zastupa društvo samostalno i pojedinačno",
+  "hr": "Diana Jenul zastupa društvo samostalno i pojedinačno",
   "where": [
    "/pravne-informacije/"
   ]
@@ -4310,7 +4304,7 @@
   ]
  },
  {
-  "hr": "Podatke koristimo samo kako bismo Vam izradili ponudu, obavili naručenu uslugu, dostavili Vam gotov prijevod i izdali račun. Pravna osnova je izvršavanje ugovora i radnje prije sklapanja ugovora na Vaš zahtjev, te zakonske obveze, primjerice u računovodstvu.",
+  "hr": "Podatke koristimo samo kako bismo Vam izradili ponudu, obavili naručenu uslugu, dostavili Vam gotov prijevod i izdali račun. Pravne su osnove izvršavanje ugovora, poduzimanje radnji na Vaš zahtjev prije sklapanja ugovora te ispunjavanje zakonskih obveza, primjerice računovodstvenih.",
   "where": [
    "/zastita-privatnosti/"
   ]
@@ -4359,7 +4353,7 @@
   ]
  },
  {
-  "hr": "Kako bismo znali kako posjetitelji pronalaze stranicu i koriste je te koliko su uspješni naši oglasi, koristimo Google Analytics i Google Ads tvrtke Google Ireland Limited. Oni postavljaju kolačiće i bilježe, primjerice, koje ste stranice posjetili, s kojeg ste oglasa došli te jeste li nam poslali upit ili nas nazvali.",
+  "hr": "Kako bismo znali kako posjetitelji pronalaze stranicu i koriste je te koliko su uspješni naši oglasi, koristimo Google Analytics i Google Ads poslovnog subjekta Google Ireland Limited. Oni postavljaju kolačiće i bilježe, primjerice, koje ste stranice posjetili, s kojeg ste oglasa došli te jeste li nam poslali upit ili nas nazvali.",
   "where": [
    "/zastita-privatnosti/"
   ]
@@ -4440,7 +4434,7 @@
   ]
  },
  {
-  "hr": "Ako se ne nalazite u Rijeci ili bližoj okolici, odnosno ne planirate dolazak u Rijeku, sve možemo obaviti putem pošte. Ako je potreban uvez prijevoda s originalom ili javnobilježnički ovjerenom kopijom, dokumente nam u takvom obliku možete poslati običnom poštom na našu adresu, u protivnom prijevod možemo uvezati i s elektroničkom verzijom dokumenta, odnosno s kopijom te uvezani ovjereni prijevod poslati na Vašu adresu.",
+  "hr": "Ako se ne nalazite u Rijeci ili bližoj okolici, odnosno ne planirate dolazak u Rijeku, sve možemo obaviti putem pošte. Ako je prijevod potrebno uvezati s izvornikom ili javnobilježnički ovjerenom preslikom, pošaljite nam odgovarajući primjerak običnom poštom. U protivnom prijevod možemo uvezati i s elektroničkom verzijom dokumenta, odnosno s kopijom te uvezani ovjereni prijevod poslati na Vašu adresu.",
   "where": [
    "/prijevodi-rijeka/"
   ]
@@ -4482,7 +4476,7 @@
   ]
  },
  {
-  "hr": "Ako se ne nalazite u Zagrebu ili bližoj okolici, odnosno ne planirate dolazak u Zagreb, sve možemo obaviti putem pošte. Ako je potreban uvez prijevoda s originalom ili javnobilježnički ovjerenom kopijom, dokumente nam u takvom obliku možete poslati običnom poštom na našu adresu, u protivnom prijevod možemo uvezati i s elektroničkom verzijom dokumenta, odnosno s kopijom te uvezani ovjereni prijevod poslati na Vašu adresu.",
+  "hr": "Ako se ne nalazite u Zagrebu ili bližoj okolici, odnosno ne planirate dolazak u Zagreb, sve možemo obaviti putem pošte. Ako je prijevod potrebno uvezati s izvornikom ili javnobilježnički ovjerenom preslikom, pošaljite nam odgovarajući primjerak običnom poštom. U protivnom prijevod možemo uvezati i s elektroničkom verzijom dokumenta, odnosno s kopijom te uvezani ovjereni prijevod poslati na Vašu adresu.",
   "where": [
    "/prijevodi-zagreb/"
   ]
@@ -4626,7 +4620,7 @@
   ]
  },
  {
-  "hr": "Tekstove pišemo s pažnjom prema identitetu Vaše tvrtke i mediju u kojem se objavljuju. Poslovnim subjektima pomažemo i u daljnjem predstavljanju na tržištu, od pisanja projekata do reklamnih tekstova.",
+  "hr": "Tekstove pišemo s pažnjom prema identitetu Vašeg poslovnog subjekta i mediju u kojem se objavljuju. Poslovnim subjektima pomažemo i u daljnjem predstavljanju na tržištu, od pisanja projekata do reklamnih tekstova.",
   "where": [
    "content.js"
   ]
@@ -4944,7 +4938,7 @@
   ]
  },
  {
-  "hr": "Hvala! Upit je poslan, a ponudu ćemo Vam poslati najkasnije unutar ${within}.",
+  "hr": "Hvala! Upit je poslan, a ponudu ćemo Vam poslati u roku od ${within}.",
   "where": [
    "scripts"
   ]

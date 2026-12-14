@@ -32,7 +32,7 @@ document.querySelectorAll(".send-form").forEach((form) => {
       form.reset();
       openedAt = Date.now();
       const within = form.dataset.quote || "pol ure";
-      say(`Hvala! Vaše povpraševanje je bilo poslano. Ponudbo vam bomo poslali najpozneje v ${within}.`, true);
+      say(`Hvala! Vaše povpraševanje je bilo poslano. Ponudbo vam bomo poslali v ${within}.`, true);
       if (window.orbitaTrack) window.orbitaTrack("generate_lead", { form: form.id || "landing" });
     } catch (err) {
       say(err.message && err.message !== "send" && !/JSON/.test(err.message) ? err.message

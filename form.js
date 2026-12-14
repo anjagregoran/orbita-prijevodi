@@ -32,7 +32,7 @@ document.querySelectorAll(".send-form").forEach((form) => {
       form.reset();
       openedAt = Date.now();
       const within = form.dataset.quote || "pola sata";
-      say(`Hvala! Upit je poslan, a ponudu ćemo Vam poslati najkasnije unutar ${within}.`, true);
+      say(`Hvala! Upit je poslan, a ponudu ćemo Vam poslati u roku od ${within}.`, true);
       if (window.orbitaTrack) window.orbitaTrack("generate_lead", { form: form.id || "landing" });
     } catch (err) {
       say(err.message && err.message !== "send" && !/JSON/.test(err.message) ? err.message
