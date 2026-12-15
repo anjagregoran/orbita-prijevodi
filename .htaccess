@@ -11,7 +11,7 @@ RewriteEngine On
 
 # One address for everything: https and www
 RewriteCond %{HTTPS} off [OR]
-RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteCond %{HTTP_HOST} !^www\.orbitaprijevodi\.com$ [NC]
 RewriteRule ^ https://www.orbitaprijevodi.com%{REQUEST_URI} [R=301,L,NE]
 
 # WordPress is gone: its admin, feeds and files answer "gone" so bots stop asking
