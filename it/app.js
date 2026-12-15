@@ -197,20 +197,10 @@ function placeLamp() {
   range.setEnd(word, word.length);
   const o = range.getBoundingClientRect();
   const glass = bulb.querySelector("svg").getBoundingClientRect(), box = bulb.getBoundingClientRect();
-  // A little left of the letter, but never over the slogan line above the headline in any language
-  const line = typed.parentElement, probe = document.createElement("span");
-  probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap";
-  line.appendChild(probe);
-  let slogan = 0;
-  for (const t of Object.values(HERO_I18N)) { probe.textContent = t.typed; slogan = Math.max(slogan, probe.getBoundingClientRect().width); }
-  probe.remove();
-  const lineBox = line.getBoundingClientRect(), clear = lineBox.left + slogan + 14;
+  // A little left of the letter, hanging just above the headline (the slogan now sits under the globe)
+  const headTop = $("#hHead").getBoundingClientRect().top;
   let glassLeft = o.left + o.width / 2 - 66 - glass.width / 2, bottom = o.top;
-  // Left of the slogan's end, the glass hangs above the slogan line instead, so it never covers text in any language
-  if (glassLeft < clear) {
-    if (cord.offsetHeight + lineBox.top - 10 - glass.bottom >= 40) bottom = lineBox.top - 10;
-    else glassLeft = clear;
-  }
+  if (cord.offsetHeight + headTop - 10 - glass.bottom >= 40) bottom = headTop - 10;
   // Lengthen the cord so the glass ends just above that line, clear of tall letters in every language
   const cordH = Math.max(40, cord.offsetHeight + bottom - glass.bottom);
   // On short screens the shortest cord still reaches the headline: then hang the glass just right of the text on that line
