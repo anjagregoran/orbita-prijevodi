@@ -233,7 +233,18 @@ function placeHeroBg() {
   const fade = left > 0 ? `linear-gradient(90deg, transparent ${left}px, #000 ${left + 140}px)` : "";
   heroBg.style.maskImage = heroBg.style.webkitMaskImage = fade;
 }
-function placeHero() { placeHeroBg(); placeLamp(); }
+// The six hero facts stay on one line on computers: tighten the spacing, then the letters, until they fit
+const facts = $(".hero-foot");
+function fitFacts() {
+  if (!facts) return;
+  facts.style.letterSpacing = facts.style.fontSize = "";
+  if (innerWidth <= 900) return;
+  const lines = () => { const t = [...facts.children].map(c => c.getBoundingClientRect().top); return Math.max(...t) - Math.min(...t) > 12 ? 2 : 1; };
+  let fs = parseFloat(getComputedStyle(facts).fontSize);
+  for (const ls of [0.12, 0.1, 0.08]) { if (lines() === 1) return; facts.style.letterSpacing = ls + "em"; }
+  while (lines() > 1 && fs > 9.5) { fs -= 0.5; facts.style.fontSize = fs + "px"; }
+}
+function placeHero() { placeHeroBg(); placeLamp(); fitFacts(); }
 heroImg.addEventListener("load", placeHeroBg);
 document.fonts.ready.then(placeHero);
 addEventListener("resize", placeHero);
