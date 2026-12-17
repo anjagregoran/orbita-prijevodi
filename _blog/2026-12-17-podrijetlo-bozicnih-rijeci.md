@@ -2,6 +2,8 @@ SEO naslov: Podrijetlo božićnih riječi: advent, badnjak, fritule
 Meta opis: Podrijetlo božićnih riječi koje svi koristimo: što znače advent i Božić, odakle badnjak i koleda te kako su fritule i bakalar stigli na naš stol.
 Adresa (slug): podrijetlo-bozicnih-rijeci
 Prijedlog fotografije: tanjur fritula posutih šećerom na drvenom stolu uz upaljenu adventsku svijeću i grančicu bora, toplo večernje svjetlo, bez ljudi.
+Fotografija: blog/podrijetlo-bozicnih-rijeci.webp | 50% 55%
+Izvor fotografije: Pexels, Gustavo Fring, https://www.pexels.com/photo/6050490/ (Pexels licenca, besplatno i za poslovnu upotrebu)
 Ključne riječi: podrijetlo božićnih riječi (glavna); podrijetlo riječi Božić, što znači advent, badnjak značenje, koleda podrijetlo, fritule podrijetlo riječi, božićne čestitke na stranom jeziku
 Zašto ova tema: prva adventska nedjelja pada 29. studenoga, a na hrvatskom o podrijetlu božićnih riječi pišu uglavnom kratki novinski popisi bez izvora; nakon četiri praktična vodiča na redu je i jezična tema koju ljudi rado dijele.
 

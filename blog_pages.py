@@ -41,7 +41,9 @@ for fn in sorted(os.listdir("_blog"), reverse=True):
     lines = body.strip().split("\n")
     y, m, d = map(int, fn[:10].split("-"))
     posts.append(dict(slug=meta["Adresa (slug)"], title=lines[0].lstrip("# ").strip(), seo=meta["SEO naslov"], desc=meta["Meta opis"],
-        date=fn[:10], date_hr=f"{d}. {MONTHS[m - 1]} {y}.", body=md_html("\n".join(lines[1:]))))
+        date=fn[:10], date_hr=f"{d}. {MONTHS[m - 1]} {y}.", body=md_html("\n".join(lines[1:])),
+        # "Fotografija: blog/<slug>.webp | 50% 40%" puts a photo behind the title (assets/blog/, with a .jpg twin for link previews)
+        photo=[x.strip() for x in meta["Fotografija"].split("|")] if meta.get("Fotografija") else None))
 
 # Short contact line above every article, so a reader can get in touch without scrolling
 POST_CONTACT = '''<aside class="post-contact" aria-label="Kontakt">
@@ -58,8 +60,10 @@ for p in posts:
         {"@type": "BlogPosting", "headline": p["title"], "description": p["desc"], "datePublished": p["date"], "inLanguage": "hr",
          "mainEntityOfPage": f"{SITE}/{path}", "author": {"@type": "Organization", "name": "Orbita prijevodi"},
          "publisher": {"@type": "Organization", "name": "Orbita prijevodi", "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/orbita-logo.png"}}}]}
-    html_out = (head(p["seo"] + " | Orbita", p["desc"], path, ld).replace('content="website"', 'content="article"') + NAV + "<main>\n  "
-        + page_hero([("Početna", "../"), ("Blog", "../blog/"), (p["title"], None)], (p["title"], ""), f"Objavljeno {p['date_hr']}")
+    html_out = (head(p["seo"] + " | Orbita", p["desc"], path, ld).replace('content="website"', 'content="article"')
+        .replace("/assets/hero-desk.jpg", "/assets/" + p["photo"][0].rsplit(".", 1)[0] + ".jpg" if p["photo"] else "/assets/hero-desk.jpg") + NAV + "<main>\n  "
+        + page_hero([("Početna", "../"), ("Blog", "../blog/"), (p["title"], None)], (p["title"], ""), f"Objavljeno {p['date_hr']}",
+            photo=("local:" + p["photo"][0], p["photo"][1] if len(p["photo"]) > 1 else "50% 50%") if p["photo"] else None)
         + f'''  <section class="section">
     {POST_CONTACT}
     <article class="prose blog-prose">{p["body"]}</article>
@@ -73,7 +77,7 @@ for p in posts:
   </section>
   ''' + cta_band() + "</main>\n" + footer())
     # Article pages sit two folders deep, so every relative link needs one more step up
-    write(path, html_out.replace('"../', '"../../').replace('"../../blog/"', '"../"'))
+    write(path, html_out.replace('"../', '"../../').replace('url(../', 'url(../../').replace('"../../blog/"', '"../"'))
     pages.append(path)
 
 path = "blog/"
