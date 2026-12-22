@@ -551,6 +551,7 @@ mark.todo { background: #ffe58a; color: #5a4300; padding: 1px 6px; border-radius
 .dark .contact-row p span { color: var(--ink-soft); }
 .dark .pill-cream { border-color: var(--ink); color: var(--ink); }
 .dark .pill-msg { background: #fff; }
+.dark .pill-msg:hover { background: var(--accent); color: #fff; } /* 21 Dec: the white background used to win, so white text vanished on hover */
 .dark .form { box-shadow: 0 10px 30px rgba(28, 31, 36, 0.06); }
 
 /* Court interpreter languages at the bottom of every page */
