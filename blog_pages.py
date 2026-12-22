@@ -43,7 +43,10 @@ for fn in sorted(os.listdir("_blog"), reverse=True):
     posts.append(dict(slug=meta["Adresa (slug)"], title=lines[0].lstrip("# ").strip(), seo=meta["SEO naslov"], desc=meta["Meta opis"],
         date=fn[:10], date_hr=f"{d}. {MONTHS[m - 1]} {y}.", body=md_html("\n".join(lines[1:])),
         # "Fotografija: blog/<slug>.webp | 50% 40%" puts a photo behind the title (assets/blog/, with a .jpg twin for link previews)
-        photo=[x.strip() for x in meta["Fotografija"].split("|")] if meta.get("Fotografija") else None))
+        photo=[x.strip() for x in meta["Fotografija"].split("|")] if meta.get("Fotografija") else None,
+        photo_alt=meta.get("Opis fotografije", ""),
+        photo_credit=", ".join(x.strip() for x in meta.get("Izvor fotografije", "").split(",")[:2][::-1]) if meta.get("Izvor fotografije") else "",
+        minutes=max(1, round(len(re.sub(r"<[^>]+>", " ", md_html("\n".join(lines[1:]))).split()) / 200))))
 
 # Short contact line above every article, so a reader can get in touch without scrolling
 POST_CONTACT = '''<aside class="post-contact" aria-label="Kontakt">
@@ -54,19 +57,32 @@ POST_CONTACT = '''<aside class="post-contact" aria-label="Kontakt">
       </ul>
     </aside>'''
 
+def photo_pos(p):
+    return p["photo"][1] if len(p["photo"]) > 1 else "50% 50%"
+
 for p in posts:
     path = f"blog/{p['slug']}/"
+    photo_html = (f'<figure class="j-photo"><img src="../assets/{p["photo"][0]}?v={V}" alt="{e(p["photo_alt"] or p["title"])}" width="1600" height="1067" style="object-position:{photo_pos(p)}">'
+        + (f'<figcaption>Fotografija: {e(p["photo_credit"])}</figcaption>' if p["photo_credit"] else "") + "</figure>") if p["photo"] else ""
     ld = {"@context": "https://schema.org", "@graph": [crumbs_ld([("Početna", ""), ("Blog", "blog/"), (p["title"], path)]),
         {"@type": "BlogPosting", "headline": p["title"], "description": p["desc"], "datePublished": p["date"], "inLanguage": "hr",
          "mainEntityOfPage": f"{SITE}/{path}", "author": {"@type": "Organization", "name": "Orbita prijevodi"},
          "publisher": {"@type": "Organization", "name": "Orbita prijevodi", "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/orbita-logo.png"}}}]}
     html_out = (head(p["seo"] + " | Orbita", p["desc"], path, ld).replace('content="website"', 'content="article"')
         .replace("/assets/hero-desk.jpg", "/assets/" + p["photo"][0].rsplit(".", 1)[0] + ".jpg" if p["photo"] else "/assets/hero-desk.jpg") + NAV + "<main>\n  "
-        + page_hero([("Početna", "../"), ("Blog", "../blog/"), (p["title"], None)], (p["title"], ""), f"Objavljeno {p['date_hr']}",
-            photo=("local:" + p["photo"][0], p["photo"][1] if len(p["photo"]) > 1 else "50% 50%") if p["photo"] else None)
-        + f'''  <section class="section">
-    {POST_CONTACT}
-    <article class="prose blog-prose">{p["body"]}</article>
+        + f'''<section class="journal j-article">
+    <header class="j-head">
+      <nav class="crumbs j-crumbs" aria-label="Putanja"><a href="../">Početna</a> <span>/</span> <a href="../blog/">Blog</a></nav>
+      <p class="j-kicker">Blog Orbite <i>✦</i> <span class="nw">{p["date_hr"]}</span> <i>✦</i> {p["minutes"]}&nbsp;min&nbsp;čitanja</p>
+      <h1>{e(p["title"])}</h1>
+      <p class="j-dek">{e(p["desc"])}</p>
+    </header>
+    {photo_html}
+    <div class="j-body">
+      {POST_CONTACT}
+      <article class="j-prose">{p["body"]}</article>
+      <p class="j-sign">Vaš tim Orbite, iz Kastva i Zagreba</p>
+    </div>
   </section>
   <section class="section">
     <div class="section-head"><p class="label">Kontakt</p><h2>Javite nam se, <em>rado ćemo pomoći</em></h2></div>
@@ -81,9 +97,12 @@ for p in posts:
     pages.append(path)
 
 path = "blog/"
-cards = "".join(f'''<a class="svc-card" href="{p["slug"]}/"><p class="post-date">{p["date_hr"]}</p><h3>{e(p["title"])}</h3><p>{e(p["desc"])}</p><span>Pročitajte</span></a>''' for p in posts)
+def entry_photo(p):
+    return f'<span class="j-entry-photo"><img src="../assets/{p["photo"][0]}?v={V}" alt="" loading="lazy" style="object-position:{photo_pos(p)}"></span>' if p["photo"] else ""
+
+cards = "".join(f'''<a class="j-entry" href="{p["slug"]}/">{entry_photo(p)}<span class="j-entry-text"><span class="j-kicker">{p["date_hr"]} <i>✦</i> {p["minutes"]}&nbsp;min&nbsp;čitanja</span><h2>{e(p["title"])}</h2><span class="j-entry-dek">{e(p["desc"])}</span><span class="j-more">Pročitajte članak</span></span></a>''' for p in posts)
 if posts:
-    listing = f'<div class="svc-cards" lang="hr" translate="no">{cards}</div>'  # articles exist in Croatian only
+    listing = f'<div class="j-list" lang="hr" translate="no">{cards}</div>'  # articles exist in Croatian only
 else:
     listing = '''<div class="blog-empty">
       <h2>Prvi članci stižu uskoro</h2>
@@ -92,8 +111,13 @@ else:
     </div>'''
 ld = {"@context": "https://schema.org", "@graph": [crumbs_ld([("Početna", ""), ("Blog", path)])]}
 html_out = (head("Blog: savjeti o prijevodima, ovjerama i dokumentima | Orbita prijevodi", "Praktični savjeti o ovjerenim prijevodima, apostilleu i dokumentima za inozemstvo te zanimljivosti o jezicima, iz svakodnevnog rada prevoditeljske agencije Orbita.", path, ld)
-    + NAV + "<main>\n  " + page_hero([("Početna", "../"), ("Blog", None)], ("Savjeti iz ", "prevoditeljskog ureda"), "Praktični vodiči i savjeti vezani uz naše usluge nadahnuti našim svakodnevnim radom kao i odgovori na česta pitanja uz poneku jezičnu zanimljivost iz naše svakodnevne prakse.")
-    + f'''  <section class="section">
+    + NAV + "<main>\n  " + f'''<section class="journal j-index">
+    <header class="j-head">
+      <nav class="crumbs j-crumbs" aria-label="Putanja"><a href="../">Početna</a> <span>/</span> <span aria-current="page">Blog</span></nav>
+      <p class="j-kicker">Blog Orbite</p>
+      <h1>Savjeti iz <em>prevoditeljskog ureda</em></h1>
+      <p class="j-dek">Praktični vodiči i savjeti vezani uz naše usluge nadahnuti našim svakodnevnim radom kao i odgovori na česta pitanja uz poneku jezičnu zanimljivost iz naše svakodnevne prakse.</p>
+    </header>
     {listing}
   </section>
   ''' + cta_band() + "</main>\n" + footer())

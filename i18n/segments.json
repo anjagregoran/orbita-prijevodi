@@ -296,8 +296,7 @@
    "/pravne-informacije/",
    "/zastita-privatnosti/",
    "/prijevodi-rijeka/",
-   "/prijevodi-zagreb/",
-   "/blog/"
+   "/prijevodi-zagreb/"
   ]
  },
  {
@@ -319,8 +318,7 @@
    "/pravne-informacije/",
    "/zastita-privatnosti/",
    "/prijevodi-rijeka/",
-   "/prijevodi-zagreb/",
-   "/blog/"
+   "/prijevodi-zagreb/"
   ]
  },
  {
@@ -342,8 +340,7 @@
    "/pravne-informacije/",
    "/zastita-privatnosti/",
    "/prijevodi-rijeka/",
-   "/prijevodi-zagreb/",
-   "/blog/"
+   "/prijevodi-zagreb/"
   ]
  },
  {
@@ -365,8 +362,7 @@
    "/pravne-informacije/",
    "/zastita-privatnosti/",
    "/prijevodi-rijeka/",
-   "/prijevodi-zagreb/",
-   "/blog/"
+   "/prijevodi-zagreb/"
   ]
  },
  {
@@ -388,8 +384,7 @@
    "/pravne-informacije/",
    "/zastita-privatnosti/",
    "/prijevodi-rijeka/",
-   "/prijevodi-zagreb/",
-   "/blog/"
+   "/prijevodi-zagreb/"
   ]
  },
  {
@@ -411,8 +406,7 @@
    "/pravne-informacije/",
    "/zastita-privatnosti/",
    "/prijevodi-rijeka/",
-   "/prijevodi-zagreb/",
-   "/blog/"
+   "/prijevodi-zagreb/"
   ]
  },
  {
@@ -434,8 +428,7 @@
    "/pravne-informacije/",
    "/zastita-privatnosti/",
    "/prijevodi-rijeka/",
-   "/prijevodi-zagreb/",
-   "/blog/"
+   "/prijevodi-zagreb/"
   ]
  },
  {
@@ -2579,8 +2572,7 @@
    "/pravne-informacije/",
    "/zastita-privatnosti/",
    "/prijevodi-rijeka/",
-   "/prijevodi-zagreb/",
-   "/blog/"
+   "/prijevodi-zagreb/"
   ]
  },
  {
@@ -4532,6 +4524,12 @@
  },
  {
   "hr": "Praktični savjeti o ovjerenim prijevodima, apostilleu i dokumentima za inozemstvo te zanimljivosti o jezicima, iz svakodnevnog rada prevoditeljske agencije Orbita.",
+  "where": [
+   "/blog/"
+  ]
+ },
+ {
+  "hr": "Blog Orbite",
   "where": [
    "/blog/"
   ]

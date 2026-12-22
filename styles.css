@@ -802,3 +802,52 @@ body:not(.subpage) .hero .lp-offices a:hover { color: #fff; border-bottom-color:
   .nav:not(.nav-lp) .nav-links a.nav-sister span::after { content: " ↗"; }
   .nav:not(.nav-lp) .nav-links a.nav-sister:hover { background: none; color: var(--accent); }
 }
+
+/* 21 Dec: the blog has its own look, like a calm printed journal (paper, serif reading text, a photo print) */
+.journal { position: relative; padding: clamp(130px, 16vh, 170px) var(--pad) clamp(56px, 8vw, 96px); background-color: #f6f0e4;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .18 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.j-head { max-width: 820px; margin: 0 auto; text-align: center; }
+.j-crumbs { justify-content: center; color: var(--ink-soft); }
+.j-crumbs a:hover { color: var(--ink); }
+.j-kicker { display: block; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #8a6f55; margin-bottom: 22px; }
+.j-kicker i { font-style: normal; color: var(--accent); margin: 0 .55em; font-size: 10px; vertical-align: 1px; }
+.journal h1 { font-size: clamp(38px, 5.2vw, 68px); line-height: 1.06; text-wrap: balance; margin: 0 auto 24px; max-width: 18ch; }
+.j-dek { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.5; color: #5d5148; max-width: 40ch; margin: 0 auto; text-wrap: balance; }
+.j-head::after { content: "✦"; display: block; margin-top: 30px; color: var(--accent); font-size: 13px; letter-spacing: 1.4em; padding-left: 1.4em; content: "✦ ✦ ✦"; }
+.j-photo { max-width: 980px; margin: clamp(36px, 5vw, 56px) auto 0; padding: 12px 12px 0; background: #fffdf8; box-shadow: 0 1px 2px rgba(60, 40, 20, .08), 0 22px 50px -18px rgba(60, 40, 20, .28); transform: rotate(-.6deg); }
+.j-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.j-photo figcaption { padding: 12px 4px 14px; font-family: var(--serif); font-style: italic; font-size: 14px; color: #8a7b6c; text-align: right; }
+.j-body { max-width: 690px; margin: clamp(44px, 6vw, 72px) auto 0; }
+.j-body .post-contact { max-width: none; background: transparent; border: 1px dashed rgba(138, 111, 85, .45); border-radius: 14px; margin-bottom: 48px; }
+.j-prose { font-family: var(--serif); font-weight: 300; font-size: clamp(18px, 1.35vw, 20px); line-height: 1.78; color: #2b2620; }
+.j-prose p, .j-prose ul, .j-prose ol { margin-bottom: 1.15em; }
+.j-prose > p:first-child::first-letter { float: left; font-size: 4.3em; line-height: .82; padding: .06em .1em 0 0; color: var(--accent); font-weight: 400; }
+.j-prose h2 { font-style: italic; font-weight: 400; font-size: clamp(26px, 2.4vw, 32px); line-height: 1.2; letter-spacing: -.01em; margin: 2.1em 0 .7em; max-width: none; }
+.j-prose h2::before { content: ""; display: block; width: 42px; height: 1px; background: var(--accent); margin-bottom: 22px; }
+.j-prose ul, .j-prose ol { padding-left: 1.3em; }
+.j-prose ul { list-style: disc; } .j-prose ol { list-style: decimal; }
+.j-prose li { margin-bottom: .45em; padding-left: .2em; }
+.j-prose li::marker { color: var(--accent); }
+.j-prose strong { font-weight: 400; color: var(--ink); }
+.j-prose a { text-decoration: underline; text-decoration-color: rgba(214, 90, 61, .5); text-underline-offset: 4px; }
+.j-prose a:hover { color: var(--accent); }
+.j-prose .post-note { margin-top: 2.4em; padding-top: 1.2em; border-top: 1px solid rgba(138, 111, 85, .3); font-size: .82em; color: #6f6357; }
+.j-sign { margin-top: 2.6em; font-family: var(--serif); font-style: italic; font-size: 20px; color: #8a6f55; text-align: right; }
+.j-sign::before { content: "✦ "; color: var(--accent); font-style: normal; font-size: 12px; vertical-align: 3px; }
+/* Blog list: entries like pages of a journal */
+.j-list { max-width: 1040px; margin: clamp(48px, 6vw, 72px) auto 0; display: grid; gap: clamp(36px, 5vw, 56px); }
+.j-entry { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 52px); align-items: center; }
+.j-entry-photo { display: block; padding: 10px 10px 30px; background: #fffdf8; box-shadow: 0 1px 2px rgba(60, 40, 20, .08), 0 18px 40px -16px rgba(60, 40, 20, .26); transform: rotate(-1deg); transition: transform .4s ease; }
+.j-entry:nth-child(even) .j-entry-photo { transform: rotate(1deg); }
+.j-entry:hover .j-entry-photo { transform: rotate(0) translateY(-4px); }
+.j-entry-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.j-entry h2 { font-size: clamp(28px, 2.8vw, 40px); line-height: 1.12; margin: 0 0 14px; max-width: none; }
+.j-entry-dek { display: block; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 18px; line-height: 1.55; color: #5d5148; margin-bottom: 20px; }
+.j-more { font-size: 14px; letter-spacing: .04em; border-bottom: 1px solid var(--accent); padding-bottom: 3px; }
+.j-more::after { content: " →"; color: var(--accent); }
+@media (max-width: 760px) {
+  .j-entry { grid-template-columns: 1fr; }
+  .j-photo { transform: none; padding: 8px 8px 0; }
+  .j-sign { text-align: left; }
+}
+.j-kicker .nw { white-space: nowrap; }
