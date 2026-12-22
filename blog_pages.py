@@ -57,6 +57,14 @@ POST_CONTACT = '''<aside class="post-contact" aria-label="Kontakt">
       </ul>
     </aside>'''
 
+def journal_bar():
+    # Both offices across the top of every blog page (Diana wants them visible at the top), in the journal style
+    cells = ""
+    for key, (city, mob, no) in zip(("rijeka", "zagreb"), PHONES):
+        o = OFFICES[key]
+        cells += f'''<p><strong>{city}</strong><span>{o["street"]}, {o["city"]}</span><a href="tel:+{no}">{mob}</a><a href="mailto:{o["email"]}">{o["email"]}</a></p>'''
+    return f'<div class="j-bar" aria-label="Naši uredi">{cells}</div>'
+
 def photo_pos(p):
     return p["photo"][1] if len(p["photo"]) > 1 else "50% 50%"
 
@@ -71,6 +79,7 @@ for p in posts:
     html_out = (head(p["seo"] + " | Orbita", p["desc"], path, ld).replace('content="website"', 'content="article"')
         .replace("/assets/hero-desk.jpg", "/assets/" + p["photo"][0].rsplit(".", 1)[0] + ".jpg" if p["photo"] else "/assets/hero-desk.jpg") + NAV + "<main>\n  "
         + f'''<section class="journal j-article">
+    {journal_bar()}
     <header class="j-head">
       <nav class="crumbs j-crumbs" aria-label="Putanja"><a href="../">Početna</a> <span>/</span> <a href="../blog/">Blog</a></nav>
       <p class="j-kicker">Blog Orbite <i aria-hidden="true"></i> <span class="nw">{p["date_hr"]}</span> <i aria-hidden="true"></i> {p["minutes"]}&nbsp;min&nbsp;čitanja</p>
@@ -79,7 +88,6 @@ for p in posts:
     </header>
     {photo_html}
     <div class="j-body">
-      {POST_CONTACT}
       <article class="j-prose">{p["body"]}</article>
       <p class="j-sign">Vaš tim Orbite, iz Kastva i Zagreba</p>
     </div>
@@ -112,6 +120,7 @@ else:
 ld = {"@context": "https://schema.org", "@graph": [crumbs_ld([("Početna", ""), ("Blog", path)])]}
 html_out = (head("Blog: savjeti o prijevodima, ovjerama i dokumentima | Orbita prijevodi", "Praktični savjeti o ovjerenim prijevodima, apostilleu i dokumentima za inozemstvo te zanimljivosti o jezicima, iz svakodnevnog rada prevoditeljske agencije Orbita.", path, ld)
     + NAV + "<main>\n  " + f'''<section class="journal j-index">
+    {journal_bar()}
     <header class="j-head">
       <nav class="crumbs j-crumbs" aria-label="Putanja"><a href="../">Početna</a> <span>/</span> <span aria-current="page">Blog</span></nav>
       <p class="j-kicker">Blog Orbite</p>
