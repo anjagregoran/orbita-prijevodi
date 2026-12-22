@@ -92,13 +92,6 @@ for p in posts:
       <p class="j-sign">Vaš tim Orbite, iz Kastva i Zagreba</p>
     </div>
   </section>
-  <section class="section">
-    <div class="section-head"><p class="label">Kontakt</p><h2>Javite nam se, <em>rado ćemo pomoći</em></h2></div>
-    <div class="offices">
-      {office_card("rijeka")}
-      {office_card("zagreb")}
-    </div>
-  </section>
   ''' + cta_band() + "</main>\n" + footer())
     # Article pages sit two folders deep, so every relative link needs one more step up
     write(path, html_out.replace('"../', '"../../').replace('url(../', 'url(../../').replace('"../../blog/"', '"../"'))
