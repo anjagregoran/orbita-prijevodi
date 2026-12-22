@@ -851,3 +851,5 @@ body:not(.subpage) .hero .lp-offices a:hover { color: #fff; border-bottom-color:
   .j-sign { text-align: left; }
 }
 .j-kicker .nw { white-space: nowrap; }
+/* Wider title on computer screens; phones keep the narrow centred title */
+@media (min-width: 900px) { .j-article .j-head { max-width: 1100px; } .j-article h1 { max-width: 26ch; } .j-article .j-dek { max-width: 54ch; } }
