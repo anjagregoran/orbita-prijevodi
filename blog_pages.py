@@ -65,6 +65,24 @@ def journal_bar():
         cells += f'''<p><strong>{city}</strong><span>{o["street"]}, {o["city"]}</span><a href="tel:+{no}">{mob}</a><a href="mailto:{o["email"]}">{o["email"]}</a></p>'''
     return f'<div class="j-bar" aria-label="Naši uredi">{cells}</div>'
 
+# Diana, 22 Dec: "ispeci pa reci", a hand cooking letters in a little pot, at the end of the line above the title
+POT = """<svg class="j-pot" viewBox="0 -8 144 106" fill="none" stroke="#5f4b3a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M27 66 5 60.500c-3.400-.8-4.400 4.200-1 5.200l24 7" fill="#d9a184"/>
+<path d="M26 62c0 13 2 23 7 29 3 3.500 7 5 12 5h22c5 0 9-1.500 12-5 5-6 7-16 7-29Z" fill="#b9cfe0"/>
+<ellipse cx="56" cy="62" rx="30" ry="8" fill="#fbf3e4"/>
+<path d="M62 63 93 27" stroke="#5f4b3a" stroke-width="6.600"/><path d="M62 63 93 27" stroke="#d9a184" stroke-width="2.600"/>
+<path d="M107 9 119-4c1-1 2-1 3 0l18 17c1 1 1 2 0 3l-13 13Z" fill="#cf6a47"/>
+<path d="M98 11 104 6.500c1-.8 2-.7 3 .2L127.500 26c1 1 1 2 .1 3L121 34Z" fill="#fbf3e4"/>
+<path d="M98 11c-6 1-11 4-15 9-2.500 3-1.500 6 1.500 6.500-2.500 3-1 6 2 6.500-1.500 3 .5 5.700 3.500 5.500-.5 3 2 5 5 4 9-1 18-5 26-10.500Z" fill="#f6dcc6"/>
+<path d="M84.500 26.500c3 .3 6-1.300 8.500-3.500M86.500 33c3.300.2 6.300-1.300 8.800-3.500M90 38.500c3 .1 5.500-1 7.700-3"/>
+<g fill="#cf6a47" stroke="none" font-family="Fraunces, Georgia, serif" font-weight="600" text-anchor="middle">
+<text x="42" y="66" font-size="13" transform="rotate(-10 42 66)">b</text>
+<text x="36" y="46" font-size="19" transform="rotate(-14 36 46)">ž</text>
+<text x="58" y="36" font-size="22" fill="#5b8db8" transform="rotate(10 58 36)">a</text>
+<text x="40" y="21" font-size="18" fill="#5f4b3a" transform="rotate(-8 40 21)">č</text></g>
+</svg>"""
+BLOG_NAME = 'Orbita <i class="j-br" aria-hidden="true"></i> <span class="nw">Ispeci pa reci - kutak za blog</span>'
+
 def photo_pos(p):
     return p["photo"][1] if len(p["photo"]) > 1 else "50% 50%"
 
@@ -82,14 +100,14 @@ for p in posts:
     {journal_bar()}
     <header class="j-head">
       <nav class="crumbs j-crumbs" aria-label="Putanja"><a href="../">Početna</a> <span>/</span> <a href="../blog/">Blog</a></nav>
-      <p class="j-kicker">Blog Orbite <i aria-hidden="true"></i> <span class="nw">{p["date_hr"]}</span> <i aria-hidden="true"></i> {p["minutes"]}&nbsp;min&nbsp;čitanja</p>
+      <p class="j-kicker">{BLOG_NAME} <i class="j-br" aria-hidden="true"></i> <span class="nw">{p["date_hr"]}</span> <i aria-hidden="true"></i> <span class="nw">{p["minutes"]} min čitanja</span> {POT}</p>
       <h1>{e(p["title"])}</h1>
       <p class="j-dek">{e(p["desc"])}</p>
     </header>
     {photo_html}
     <div class="j-body">
       <article class="j-prose">{p["body"]}</article>
-      <p class="j-sign">Vaš tim Orbite, iz Kastva i Zagreba</p>
+      <p class="j-sign">Vaš Orbita tim iz Kastva i Zagreba</p>
     </div>
   </section>
   ''' + cta_band() + "</main>\n" + footer())
@@ -116,7 +134,7 @@ html_out = (head("Blog: savjeti o prijevodima, ovjerama i dokumentima | Orbita p
     {journal_bar()}
     <header class="j-head">
       <nav class="crumbs j-crumbs" aria-label="Putanja"><a href="../">Početna</a> <span>/</span> <span aria-current="page">Blog</span></nav>
-      <p class="j-kicker">Blog Orbite</p>
+      <p class="j-kicker">{BLOG_NAME} {POT}</p>
       <h1>Savjeti iz <em>prevoditeljskog ureda</em></h1>
       <p class="j-dek">Praktični vodiči i savjeti vezani uz naše usluge nadahnuti našim svakodnevnim radom kao i odgovori na česta pitanja uz poneku jezičnu zanimljivost iz naše svakodnevne prakse.</p>
     </header>

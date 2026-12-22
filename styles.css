@@ -864,3 +864,8 @@ body:not(.subpage) .hero .lp-offices a:hover { color: #fff; border-bottom-color:
 .j-bar a { color: var(--ink); }
 .j-bar a:hover { color: var(--accent); }
 @media (max-width: 760px) { .j-bar { flex-direction: column; align-items: center; gap: 8px; padding-top: 12px; padding-bottom: 12px; font-size: 13px; } .j-bar p { gap: 2px 0; } .j-bar strong { flex-basis: 100%; text-align: center; margin: 0; } .j-bar span { display: none; } .j-bar span + a::before { display: none; } }
+/* Diana, 22 Dec: little "ispeci pa reci" drawing at the end of the line above the blog title */
+.j-pot { display: inline-block; width: 68px; height: auto; vertical-align: middle; margin: -26px 0 -10px 12px; position: relative; top: -8px; overflow: visible; }
+.j-pot text { letter-spacing: 0; text-transform: none; }
+@media (max-width: 760px) { .j-head .j-kicker { font-size: 11px; line-height: 1.9; letter-spacing: .16em; } .j-kicker .j-br { display: block; width: 0; height: 0; margin: 0; } }
+@media (max-width: 1000px) { .j-pot { display: block; width: 76px; margin: 14px auto 0; top: 0; } }
