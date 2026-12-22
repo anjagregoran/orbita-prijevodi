@@ -73,7 +73,7 @@ for p in posts:
         + f'''<section class="journal j-article">
     <header class="j-head">
       <nav class="crumbs j-crumbs" aria-label="Putanja"><a href="../">Početna</a> <span>/</span> <a href="../blog/">Blog</a></nav>
-      <p class="j-kicker">Blog Orbite <i>✦</i> <span class="nw">{p["date_hr"]}</span> <i>✦</i> {p["minutes"]}&nbsp;min&nbsp;čitanja</p>
+      <p class="j-kicker">Blog Orbite <i aria-hidden="true"></i> <span class="nw">{p["date_hr"]}</span> <i aria-hidden="true"></i> {p["minutes"]}&nbsp;min&nbsp;čitanja</p>
       <h1>{e(p["title"])}</h1>
       <p class="j-dek">{e(p["desc"])}</p>
     </header>
@@ -100,7 +100,7 @@ path = "blog/"
 def entry_photo(p):
     return f'<span class="j-entry-photo"><img src="../assets/{p["photo"][0]}?v={V}" alt="" loading="lazy" style="object-position:{photo_pos(p)}"></span>' if p["photo"] else ""
 
-cards = "".join(f'''<a class="j-entry" href="{p["slug"]}/">{entry_photo(p)}<span class="j-entry-text"><span class="j-kicker">{p["date_hr"]} <i>✦</i> {p["minutes"]}&nbsp;min&nbsp;čitanja</span><h2>{e(p["title"])}</h2><span class="j-entry-dek">{e(p["desc"])}</span><span class="j-more">Pročitajte članak</span></span></a>''' for p in posts)
+cards = "".join(f'''<a class="j-entry" href="{p["slug"]}/">{entry_photo(p)}<span class="j-entry-text"><span class="j-kicker">{p["date_hr"]} <i aria-hidden="true"></i> {p["minutes"]}&nbsp;min&nbsp;čitanja</span><h2>{e(p["title"])}</h2><span class="j-entry-dek">{e(p["desc"])}</span><span class="j-more">Pročitajte članak</span></span></a>''' for p in posts)
 if posts:
     listing = f'<div class="j-list" lang="hr" translate="no">{cards}</div>'  # articles exist in Croatian only
 else:

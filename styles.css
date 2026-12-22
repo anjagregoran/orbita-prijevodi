@@ -810,7 +810,7 @@ body:not(.subpage) .hero .lp-offices a:hover { color: #fff; border-bottom-color:
 .j-crumbs { justify-content: center; color: var(--ink-soft); }
 .j-crumbs a:hover { color: var(--ink); }
 .j-kicker { display: block; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #8a6f55; margin-bottom: 22px; }
-.j-kicker i { font-style: normal; color: var(--accent); margin: 0 .55em; font-size: 10px; vertical-align: 1px; }
+.j-kicker i { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); margin: 0 1em; vertical-align: 2px; }
 .journal h1 { font-size: clamp(38px, 5.2vw, 68px); line-height: 1.06; text-wrap: balance; margin: 0 auto 24px; max-width: 18ch; }
 .j-dek { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.5; color: #5d5148; max-width: 40ch; margin: 0 auto; text-wrap: balance; }
 .j-head::after { content: "✦"; display: block; margin-top: 30px; color: var(--accent); font-size: 13px; letter-spacing: 1.4em; padding-left: 1.4em; content: "✦ ✦ ✦"; }
